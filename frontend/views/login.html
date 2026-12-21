@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Masuk — Sisa Kulkas</title>
+  <link rel="icon" href="../assets/logo-sisa-kulkas.png">
+  <link rel="preload" href="../assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/auth.css">
+  <script defer src="../services/session.js"></script>
+  <script defer src="../services/auth.js"></script>
+</head>
+<body>
+  <main>
+    <div class="photo"><img src="../assets/login-food.jpg" width="450" height="675" fetchpriority="high" alt=""></div>
+    <form id="login" action="/backend/login.php" method="post" aria-labelledby="title">
+      <h1 id="title">Selamat Datang Kembali!</h1>
+      <p class="intro">Silakan masuk ke akun Anda untuk melanjutkan.</p>
+      <div class="field">
+        <label for="email">Email</label>
+        <div class="control">
+          <input id="email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" required aria-describedby="email-hint">
+        </div>
+        <p class="hint" id="email-hint" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="password">Kata Sandi</label>
+        <div class="control">
+          <input id="password" name="password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required aria-describedby="password-hint">
+          <button type="button" class="eye" aria-controls="password" aria-label="Tampilkan kata sandi">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg>
+          </button>
+        </div>
+        <p class="hint" id="password-hint" aria-live="polite"></p>
+      </div>
+      <div class="options">
+        <label><input type="checkbox" id="remember" aria-describedby="remember-note">Ingat Saya</label>
+        <a href="forgot_password.html">Lupa Kata Sandi?</a>
+        <p id="remember-note">Hanya email yang diingat di perangkat ini.</p>
+      </div>
+      <button class="primary" type="submit">Masuk</button>
+      <p class="hint" id="status" role="alert"></p>
+      <p class="switch">Belum punya akun? <a href="register.html">Daftar sekarang</a></p>
+      <div class="divider">atau</div>
+      <button type="button" class="google" aria-describedby="google-note">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3h3.86c2.26-2.09 3.68-5.17 3.68-9.1z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.31 21.36 7.37 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.31 2.64 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+        Masuk dengan Google
+      </button>
+      <p id="google-note" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>

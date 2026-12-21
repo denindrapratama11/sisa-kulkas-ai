@@ -1,0 +1,43 @@
+{
+  "action": "add",
+  "title": "Tumis Kangkung Terasi Gurih",
+  "slug": "tumis-kangkung-terasi-gurih",
+  "category": "Aneka Tumisan",
+  "description": "Kangkung tumis dengan terasi bakar dan irisan cabai merah.",
+  "photo": "/public/images/dish-1.jpg",
+  "prep_time_minutes": 15,
+  "difficulty": "Mudah",
+  "servings": 2,
+  "featured": false,
+  "ingredient_groups": {
+    "main": [
+      {"name": "kangkung", "quantity": 250, "unit": "g", "notes": "petik dan cuci bersih"},
+      {"name": "cabai merah", "quantity": 2, "unit": "buah", "notes": "iris tipis"},
+      {"name": "bawang putih", "quantity": 2, "unit": "siung"},
+      {"name": "bawang merah", "quantity": 3, "unit": "butir"}
+    ],
+    "seasonings": [
+      {"name": "terasi bakar", "quantity": 0.5, "unit": "sdt"},
+      {"name": "garam", "quantity": 0.25, "unit": "sdt"},
+      {"name": "gula pasir", "quantity": 0.25, "unit": "sdt"},
+      {"name": "minyak goreng", "quantity": 2, "unit": "sdm"}
+    ],
+    "aromatics": [],
+    "ground_spices": [],
+    "extras": []
+  },
+  "ingredient_tags": ["kangkung", "cabai merah", "bawang putih", "bawang merah"],
+  "steps": [
+    "Tiriskan kangkung. Iris bawang merah dan bawang putih.",
+    "Panaskan minyak dan tumis bawang, cabai serta terasi hingga harum.",
+    "Masukkan kangkung, garam dan gula. Aduk selama 2–3 menit lalu angkat."
+  ],
+  "substitutions": [
+    {"ingredient": "kangkung", "alternatives": ["bayam", "sawi hijau"]}
+  ],
+  "cooking_tips": ["Siapkan seluruh bumbu sebelum memanaskan wajan agar kangkung tidak terlalu lama dimasak."],
+  "calories": null,
+  "protein": null,
+  "nutrition_basis": null,
+  "nutrition_source": null
+}

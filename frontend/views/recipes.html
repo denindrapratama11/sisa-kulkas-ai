@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kumpulan Resep Nusantara — Sisa Kulkas</title>
+  <link rel="icon" href="../assets/logo-sisa-kulkas.png">
+  <link rel="preload" href="../assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <link rel="stylesheet" href="../assets/css/logout.css">
+  <link rel="stylesheet" href="../assets/css/chef.css">
+  <link rel="stylesheet" href="../assets/css/recipe.css">
+  <script defer src="../services/session.js"></script>
+  <script defer src="../services/auth.js"></script>
+  <script defer src="../services/auth-modal.js"></script>
+  <script defer src="../services/home.js"></script>
+  <script defer src="../services/chef.js"></script>
+</head>
+<body data-confirm-logout>
+  <a class="skip" href="#koleksi">Langsung ke resep</a>
+  <aside>
+    <a class="brand" href="../../" aria-label="Beranda Sisa Kulkas"><img src="../../public/images/72619e8f-eb41-4385-a17c-1d376648737d.png" width="2172" height="724" alt="Sisa Kulkas"></a>
+    <nav aria-label="Menu utama">
+      <a href="#home" aria-current="page"><i data-icon="home"></i>Kumpulan Resep</a>
+      <button data-panel="scan"><i data-icon="upload"></i>Unggah Bahan</button>
+      <a href="#favorit"><i data-icon="heart"></i>Resep Favorit <span id="saved-count" hidden></span></a>
+      <button data-panel="chat"><i data-icon="chef"></i>Chef SisaKulkas</button>
+    </nav>
+    <svg class="botany" viewBox="0 0 240 210" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M-5 215Q15 119 94 53M36 128Q17 46 130 8Q133 127 36 128ZM54 100L58 61M55 100L94 89M21 157Q-20 115 -6 68Q43 104 21 157M12 185Q39 133 100 151Q70 192 12 185"/>
+      <g transform="translate(80 50) scale(1.55)"><path d="M49 33C38 39 14 82 11 90Q10 95 17 92C33 86 64 65 71 55C84 38 62 22 49 33ZM62 30C55 4 69 0 67 26C81 -6 92 3 73 27C103 9 101 28 76 33C100 33 89 46 74 40M44 39L54 48M33 55L39 60M55 69L49 63M23 74L28 78"/></g>
+    </svg>
+  </aside>
+  <main id="home">
+    <section id="chef" hidden aria-label="Chef SikulKas AI"></section>
+    <header>
+      <div class="search" role="search"><label for="query"><i data-icon="search"></i></label>
+        <input type="search" id="query" aria-label="Cari resep, bahan, atau masakan" placeholder="Cari resep, bahan, atau masakan...">
+        <button id="clear-query" aria-label="Hapus pencarian" hidden><i data-icon="close"></i></button>
+      </div>
+      <div id="account">
+        <button class="outline" data-panel="login" aria-haspopup="dialog">Masuk</button>
+        <button class="solid" data-panel="register" aria-haspopup="dialog">Daftar</button>
+      </div>
+    </header>
+    <section id="scanner" hidden aria-labelledby="scan-heading">
+      <h1 id="scan-heading">Unggah <span>Bahan</span></h1>
+      <p>Foto bahan yang kamu punya atau pilih kombinasi di bawah untuk mencari ide masakan.</p>
+      <div class="scan-layout">
+        <div class="scan-source">
+          <input type="file" hidden id="photo-file" accept="image/jpeg,image/png,image/webp">
+          <input type="file" hidden id="camera-file" accept="image/*" capture="environment">
+          <div id="drop">
+            <button id="choose"><i data-icon="photo"></i><strong>Pilih foto bahan</strong>
+              <span>atau seret foto ke sini</span><small>JPG, PNG, WebP · Maks. 10 MB</small></button>
+            <img id="preview" alt="Pratinjau foto bahan" hidden>
+            <div id="photo-labels" aria-hidden="true"></div>
+            <div id="photo-tools" hidden>
+              <button id="replace"><i data-icon="upload"></i>Ganti foto</button>
+              <button id="remove" aria-label="Hapus foto"><i data-icon="close"></i></button>
+            </div>
+          </div>
+          <div id="cam-box" hidden>
+            <video muted autoplay playsinline></video>
+            <div><button class="outline" id="cancel-cam">Batal</button><button class="solid" id="snap">Ambil foto</button></div>
+          </div>
+          <button id="camera" class="outline"><i data-icon="camera"></i>Buka Kamera</button>
+          <p id="photo-error" role="alert"></p>
+        </div>
+        <div class="scan-options">
+          <h2>Pilihan bahan</h2>
+          <p>Tanpa foto? Pilih satu kombinasi.</p>
+          <div id="presets">
+            <button aria-pressed="false"><i data-icon="cube"></i>Tahu &amp; Tempe</button>
+            <button aria-pressed="false"><i data-icon="soup"></i>Sayur Sop</button>
+            <button aria-pressed="false"><i data-icon="meat"></i>Ayam &amp; Bumbu</button>
+          </div>
+          <div class="sensitivity">
+            <label for="threshold">Kepekaan <output for="threshold">50%</output></label>
+            <input id="threshold" type="range" min="0" max="100" value="50" aria-describedby="sensitivity-note">
+            <p id="sensitivity-note">Makin tinggi nilainya, makin banyak saran bahan yang ditampilkan.</p>
+          </div>
+          <button id="start-scan" class="solid" disabled><i data-icon="scan"></i><span>Scan Bahan</span></button>
+          <p id="scan-note">Pastikan bahan terlihat jelas dan tidak saling menutupi.</p>
+        </div>
+      </div>
+      <div id="ingredients" hidden>
+        <h2 aria-live="polite"></h2>
+        <div id="chips"></div>
+        <form id="add-ingredient"><input aria-label="Tambah bahan" maxlength="60" required placeholder="Misalnya, telur"><button class="outline">Tambah</button></form>
+      </div>
+      <p id="scan-message" role="status"></p>
+    </section>
+    <div id="intro">
+      <section class="hero">
+        <div class="copy">
+          <h1><span><span>Foto Bahannya,</span></span> <span><span>Dapat Resepnya!</span></span></h1>
+          <p>Solusi masak praktis tanpa ribet. Scan bahanmu sekarang, temukan ide masakan lezat, hemat, dan anti mubazir.</p>
+          <button class="solid" data-panel="scan">Coba Sekarang! <i data-icon="arrow"></i></button>
+        </div>
+        <div class="scene" aria-hidden="true"><div class="photo">
+          <img src="../../public/images/scan-home.jpg" width="1536" height="1024" alt="" fetchpriority="high">
+          <div class="focus"><span></span><small>Wortel</small><small>Tomat</small><small>Bawang</small></div>
+        </div></div>
+        <svg class="vegetable" aria-hidden="true" viewBox="0 0 100 100"><path d="M43 27C12 17 1 56 19 76Q34 93 52 87C83 95 104 42 76 29Q65 23 54 27M49 28Q47 16 55 8M48 29Q36 18 24 23L41 31L30 43L49 35L62 46L58 32L79 29Q66 22 53 28M27 46Q21 53 24 62"/></svg>
+        <i class="leaf" data-icon="leaf"></i><i class="leaf" data-icon="leaf"></i>
+      </section>
+      <div class="line"><h2>Resep Populer <i data-icon="sprout"></i></h2><a id="all" href="#koleksi">Lihat Semua <i data-icon="arrow"></i></a></div>
+      <section class="carousel" aria-label="Resep populer" aria-roledescription="karusel">
+        <div class="viewport"><div id="popular"></div></div>
+        <div class="controls">
+          <button id="prev" aria-label="Resep sebelumnya"><i data-icon="left"></i></button>
+          <div id="dots"></div>
+          <button id="next" aria-label="Resep berikutnya"><i data-icon="right"></i></button>
+          <button id="autoplay" aria-controls="popular">Jeda putaran otomatis</button>
+        </div>
+      </section>
+    </div>
+    <section id="koleksi" tabindex="-1">
+      <h2 id="heading">Jelajahi Resep Nusantara</h2>
+      <p id="sub">Koleksi resep rumahan lezat, lengkap dengan nilai gizi &amp; estimasi waktu.</p>
+      <div class="filters" role="group" aria-label="Kategori resep">
+        <button aria-pressed="true" data-key="">Semua</button>
+        <button aria-pressed="false" data-key="meat"><i data-icon="meat"></i>Resep Daging</button>
+        <button aria-pressed="false" data-key="Aneka Tumisan"><i data-icon="pan"></i>Aneka Tumisan</button>
+        <button aria-pressed="false" data-key="Sup &amp; Kuah"><i data-icon="soup"></i>Sup &amp; Kuah Gurih</button>
+        <button aria-pressed="false" data-key="Aneka Gorengan"><i data-icon="fries"></i>Aneka Gorengan</button>
+      </div>
+      <p id="status" role="status">Memuat resep…</p>
+      <div id="no-favorites" hidden>
+        <i data-icon="heart"></i><h3>Belum ada resep favorit</h3>
+        <p>Ketuk ikon hati di foto resep untuk menyimpannya di sini.</p>
+        <a class="solid" href="#home">Jelajahi Resep <i data-icon="arrow"></i></a>
+      </div>
+      <div id="grid"></div>
+      <div id="save-notice" role="status"></div>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="title">
+    <button class="close" aria-label="Tutup"><i data-icon="close"></i></button>
+    <h2 id="title"></h2>
+    <div id="content"></div>
+  </dialog>
+  <dialog id="auth-modal" aria-modal="true" aria-label="Masuk">
+    <button class="auth-close" aria-label="Tutup formulir" autofocus><i data-icon="close"></i></button>
+    <div id="auth-shell"></div>
+  </dialog>
+  <dialog id="recipe-page" aria-labelledby="recipe-name"></dialog>
+  <dialog id="recipe-zoom" aria-label="Foto resep"><img alt=""><form method="dialog"><button aria-label="Tutup foto"><i data-icon="close"></i></button></form></dialog>
+</body>
+</html>

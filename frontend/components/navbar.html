@@ -1,0 +1,61 @@
+<!-- Komponen Navbar Sisa Kulkas AI (Polos Tanpa CSS Rumit) -->
+<nav style="background-color: #eee; padding: 12px 20px; border-bottom: 2px solid #ccc; display: flex; justify-content: space-between; align-items: center;">
+    
+    <!-- Sisi Kiri: Logo & Menu Halaman -->
+    <div style="display: flex; align-items: center; gap: 20px;">
+        <a href="/frontend/views/recipes.html" style="font-size: 18px; font-weight: bold; text-decoration: none; color: #2e5a27;">
+            🍳 Sisa Kulkas AI
+        </a>
+
+        <a href="/frontend/views/recipes.html" style="text-decoration: none; color: #333;">Katalog Resep</a>
+        <a href="/frontend/views/favorites.html" id="nav-fav-link" style="text-decoration: none; color: #333; display: none;">Resep Favorit</a>
+        <a href="/frontend/views/scanner.html" style="text-decoration: none; color: #333;">Pindai Kulkas (AI)</a>
+    </div>
+
+    <!-- Sisi Kanan: Status Login Akun Pengguna -->
+    <div id="nav-auth-section" style="display: flex; align-items: center; gap: 15px;">
+        <span style="font-size: 13px; color: #777;">Memeriksa akun...</span>
+    </div>
+
+</nav>
+
+<!-- Script Otomatis Mengatur Tampilan Navbar Berdasarkan Sesi -->
+<script src="/frontend/services/session.js"></script>
+<script>
+    async function initNavbar() {
+        try {
+            const res = await fetch('/backend/user_session.php');
+            const data = await res.json();
+            const authSection = document.getElementById('nav-auth-section');
+            const favLink = document.getElementById('nav-fav-link');
+
+            if (data.logged_in) {
+                // JIKA PENGGUNA SUDAH LOGIN:
+                if (favLink) favLink.style.display = 'inline';
+
+                let adminBadge = '';
+                if (data.user.role === 'admin') {
+                    adminBadge = `<a href="/frontend/views/admin.php" style="background: #ffecb3; color: #856404; padding: 3px 8px; border-radius: 4px; text-decoration: none; font-size: 12px; font-weight: bold; border: 1px solid #ffeeba;">🛡️ Portal Admin</a>`;
+                }
+
+                authSection.innerHTML = `
+                    <span>Halo, <strong>${String(data.user.name).replaceAll('&','&amp;').replaceAll('<','&lt;')}</strong></span>
+                    ${adminBadge}
+                    <a href="/backend/logout.php" style="color: red; text-decoration: none; font-size: 13px;">Keluar (Logout)</a>
+                `;
+            } else {
+                // JIKA PENGGUNA BELUM LOGIN (TAMU):
+                if (favLink) favLink.style.display = 'none';
+
+                authSection.innerHTML = `
+                    <a href="/frontend/views/login.html" style="text-decoration: none; color: #2e5a27; font-weight: bold;">Masuk Akun</a> | 
+                    <a href="/frontend/views/register.html" style="text-decoration: none; color: #333;">Daftar</a>
+                `;
+            }
+        } catch (e) {
+            console.error("Gagal memuat status navbar", e);
+        }
+    }
+
+    initNavbar();
+</script>

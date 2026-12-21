@@ -1,0 +1,112 @@
+{
+  "santan": {
+    "original": "Santan Kelapa",
+    "substitutes": [
+      {
+        "name": "Susu Cair Full Cream + Sedikit Mentega",
+        "ratio": "1 : 1 (Setara takaran santan cair)",
+        "notes": "Cocok untuk sayur lodeh, opor, atau soto Betawi. Memberikan gurih yang mirip tanpa aroma kelapa."
+      },
+      {
+        "name": "Fiber Creme / Krimer Nabati",
+        "ratio": "3 sdm dilarutkan dalam 150ml air hangat",
+        "notes": "Pilihan rendah kolesterol yang menjaga kekentalan kuah gulai dan tumisan bersantan."
+      },
+      {
+        "name": "Kemiri Halus Sangrai + Air",
+        "ratio": "3-4 butir kemiri dihaluskan per 200ml air",
+        "notes": "Tradisional untuk mengentalkan kuah soto dan gulai saat darurat kehabisan kelapa."
+      }
+    ]
+  },
+  "minyak wijen": {
+    "original": "Minyak Wijen",
+    "substitutes": [
+      {
+        "name": "Minyak Goreng Biasa + Biji Wijen Sangrai Halus",
+        "ratio": "1 sdm minyak + 1/2 sdt biji wijen ulek",
+        "notes": "Menghasilkan aroma nutty sangrai khas masakan oriental/capcay."
+      },
+      {
+        "name": "Minyak Zaitun (Olive Oil) + Sedikit Bawang Putih Goreng",
+        "ratio": "1 : 1",
+        "notes": "Cocok sebagai sentuhan akhir pada tumisan atau kuah sop."
+      }
+    ]
+  },
+  "saus tiram": {
+    "original": "Saus Tiram",
+    "substitutes": [
+      {
+        "name": "Kecap Manis + Kecap Asin + Kaldu Jamur",
+        "ratio": "1 sdm kecap manis + 1/2 sdt kecap asin + sejumput kaldu",
+        "notes": "Meniru rasa manis gurih umami kental saus tiram untuk aneka tumisan kangkung/capcay."
+      }
+    ]
+  },
+  "jeruk nipis": {
+    "original": "Jeruk Nipis / Limau",
+    "substitutes": [
+      {
+        "name": "Cuka Makan Putih Encer",
+        "ratio": "1/2 sdt cuka dilarutkan 1 sdt air per 1 buah jeruk nipis",
+        "notes": "Menghilangkan bau amis pada ayam/ikan dan memberi keasaman segar."
+      },
+      {
+        "name": "Air Asam Jawa",
+        "ratio": "1 sdm air larutan asam jawa",
+        "notes": "Cocok untuk masakan berkuah sup asam atau sambal terasi."
+      }
+    ]
+  },
+  "kemiri": {
+    "original": "Kemiri",
+    "substitutes": [
+      {
+        "name": "Kacang Mede / Almond Sangrai",
+        "ratio": "Jumlah butir yang setara",
+        "notes": "Sangat efektif mengentalkan dan melezatkan bumbu soto, rawon, dan opor ayam."
+      },
+      {
+        "name": "Kacang Tanah Sangrai Tanpa Kulit",
+        "ratio": "1 sdm kacang halus per 3 butir kemiri",
+        "notes": "Solusi ekonomis untuk memberikan tekstur gurih padat pada bumbu halus."
+      }
+    ]
+  },
+  "terasi": {
+    "original": "Terasi Bakar",
+    "substitutes": [
+      {
+        "name": "Ebi Kering Sangrai Halus",
+        "ratio": "1 sdt ebi bubuk per 1/2 sdt terasi",
+        "notes": "Memberikan aroma gurih laut yang harum untuk sambal dan tumis kangkung."
+      },
+      {
+        "name": "Kecap Ikan (Fish Sauce)",
+        "ratio": "1 sdt kecap ikan",
+        "notes": "Menggantikan rasa asin fermentasi umami pada masakan tumisan."
+      }
+    ]
+  },
+  "tepung maizena": {
+    "original": "Tepung Maizena (Pati Jagung)",
+    "substitutes": [
+      {
+        "name": "Tepung Tapioka / Tepung Sagu",
+        "ratio": "1 : 1 dilarutkan air dingin",
+        "notes": "Memberikan efek kuah kental kenyal berkilau pada capcay atau saus asam manis."
+      }
+    ]
+  },
+  "daun salam": {
+    "original": "Daun Salam",
+    "substitutes": [
+      {
+        "name": "Daun Jeruk Purut (Sobek Tulang Daunnya)",
+        "ratio": "1 lembar daun jeruk per 2 lembar salam",
+        "notes": "Memberikan kesegaran aromatik yang mengangkat masakan tumis dan lodeh."
+      }
+    ]
+  }
+}

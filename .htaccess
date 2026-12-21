@@ -1,0 +1,9 @@
+# Apache 2.4. Keep application secrets and tooling outside the public URL space.
+Options -Indexes
+RewriteEngine On
+RewriteRule "(^|/)\." - [F,NC]
+RewriteRule "^(tests|database|ai_service|docs|scripts|tools)(/|$)" - [F,NC]
+RewriteRule "^[^/]+\.(json|txt|pdf|pt|onnx|zip|rar|7z|gz|ipynb|log|ini|toml|lock|gguf)$" - [F,NC]
+RewriteRule "^backend/(?!login\.php$|register\.php$|logout\.php$|check_email\.php$|forgot_password\.php$|user_session\.php$|profile\.php$|csrf\.php$|[a-z]+_api\.php$)" - [F,NC]
+RewriteRule "^backend/(db\.php|security\.php|catalog\.php|profile_storage\.php|recipes\.json|.*\.(md|ini|log))$" - [F,NC]
+RewriteRule "^(router\.php|.*\.(py|sql|sqlite|bak|env|md))$" - [F,NC]

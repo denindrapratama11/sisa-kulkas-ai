@@ -1,0 +1,97 @@
+# .gitignore - Sisa Kulkas AI
+
+# 1. Environment & Credentials
+.env
+backend/.profiles/
+*.env.local
+
+# 2. Python & Virtual Environment
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+.pytest_cache/
+runs/
+*.log
+
+# 3. Model Weights & Large Datasets (> 100MB)
+# File model YOLOv8 (jika ukurannya besar, simpan di Google Drive/Releases)
+*.weights
+*.onnx
+
+# 4. OS & IDE System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# 5. Scratch & Cache Temporary
+scratch/
+tmp/
+*.tmp
+
+# Private configuration and application state
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+service-account*.json
+secrets.*
+id_rsa
+id_ed25519
+/backend/.catalog-backups/
+/backend/.profiles/
+/.agents/skills/
+/.codex/
+/ai_service/scratch/
+
+# Local models, training and exports
+*.pt
+*.pth
+*.gguf
+*.part
+*.download
+*.bak
+*.backup
+*.sqlite*
+*.db
+*.sql
+!/database/schema/*.sql
+!/database/migrations/**/*.sql
+*.sql.gz
+*.sql.zip
+*.dump
+dumps/
+backups/
+dataset/
+datasets/
+training_data/
+training_results/
+wandb/
+*.cache
+.cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+node_modules/
+*.code-workspace
+.vs/
+
+# Private coursework, screenshots and handoff archives
+/docs/akademik/
+/docs/screenshots/
+/docs/arsip/
+/docs/sesi-11/
+/docs/computer-vision/*.pdf
+/docs/resep/*.zip
+/docs/resep/fase-3b/
+/skills-lock.json

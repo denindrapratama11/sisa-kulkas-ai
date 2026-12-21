@@ -1,0 +1,218 @@
+@font-face {
+  font-family:"Plus Jakarta Sans";
+  src:url(../plus-jakarta-sans.woff2) format("woff2");
+  font-weight:200 800;
+  font-display:swap;
+}
+:root,:host {
+  --green:#587D36; --deep:#23451C; --line:#D1D5DB; --muted:#666;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(12px,1.45vw,26px);
+  --space:clamp(16px,2.3vh,24px);
+}
+* { box-sizing:border-box }
+body { margin:0; color:#171717; background:white; font:400 15px/1.55 "Plus Jakarta Sans",sans-serif }
+main { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:var(--pad); min-height:100vh; min-height:100svh; border-radius:28px }
+.photo { position:relative; overflow:hidden; border-radius:22px; background:#f4f5ef }
+.photo img { position:absolute; inset:0; height:100%; width:100%; object-fit:cover }
+form { width:min(440px,86%); margin:auto; padding:24px 0 }
+#register { --space:clamp(13px,1.85vh,20px) }
+h1,p { margin:0 }
+h1 { font-size:clamp(28px,2.55vw,35px); line-height:1.2; letter-spacing:-.045em; font-weight:760; text-wrap:balance }
+.intro { color:var(--muted); margin:10px 0 calc(var(--space) * 1.5); text-wrap:pretty }
+.field,.options,.primary,.switch,.divider,.google { margin-top:var(--space) }
+label { display:block; font-size:14px; font-weight:600 }
+input,button { font:inherit; color:inherit; background:white; border:1px solid var(--line); border-radius:10px }
+button,a,label,input[type=checkbox] { cursor:pointer; touch-action:manipulation }
+button { display:flex; justify-content:center; align-items:center; gap:11px; width:100%; min-height:50px; font-weight:650; padding:0 14px }
+:focus-visible { outline:3px solid var(--green); outline-offset:3px }
+.control { position:relative; margin-top:7px }
+.control input { width:100%; height:50px; padding:0 15px; caret-color:var(--green) }
+.control input::placeholder { color:#73777c; font-size:14px }
+.control input:focus { border-color:var(--green); box-shadow:0 0 0 3px #587d3620; outline:none }
+.control:has(.eye) input { padding-right:50px }
+.eye { position:absolute; top:0; right:0; width:50px; padding:0; border:0; background:transparent; color:var(--muted) }
+.eye svg { width:21px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round }
+.slash { stroke-dasharray:24; stroke-dashoffset:24 }
+.eye.visible .slash { stroke-dashoffset:0 }
+.eye.visible,.eye:hover { color:var(--deep) }
+.options { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:14px }
+.options label { display:flex; gap:9px; align-items:flex-start; font-weight:500 }
+.options strong,a { font-weight:650; color:var(--green); text-decoration:none }
+.options strong { color:var(--deep) }
+a:hover { text-decoration:underline; text-underline-offset:3px; color:var(--deep) }
+input[type=checkbox] { appearance:none; flex:none; display:grid; place-content:center; width:18px; height:18px; border-radius:5px; margin:2px 0 0; border-color:#92998e }
+input[type=checkbox]:checked { background:var(--green); border-color:var(--green) }
+input[type=checkbox]::after { content:""; width:8px; height:4px; border:solid white; border-width:0 0 2px 2px; transform:translateY(-1px) rotate(-45deg) scale(0) }
+input[type=checkbox]:checked::after { transform:translateY(-1px) rotate(-45deg) scale(1) }
+#remember-note { display:none; width:100%; font-size:13px; color:var(--muted) }
+.options:has(#remember:checked) #remember-note { display:block }
+.primary { background:var(--green); border-color:transparent; color:white }
+.primary:disabled { cursor:wait; opacity:.8 }
+.switch,.divider,#google-note { text-align:center; font-size:14px; color:var(--muted) }
+.divider { display:flex; align-items:center; gap:16px; font-size:13px }
+.divider::before,.divider::after { content:""; height:1px; flex:1; background:var(--line) }
+.hint,#google-note:not(:empty) { color:#a12a21; font-size:13px; margin-top:5px }
+.hint:empty { display:none }
+.hint.info { color:var(--muted) }
+input[aria-invalid=true] { border-color:#b34232 }
+@media(max-height:800px) {
+  form { padding:12px 0 }
+  #register { --space:12px }
+  #register .control input,#register button { height:46px; min-height:46px }
+}
+@media(max-width:1000px) {
+  main { grid-template-columns:43% 57% }
+  .intro { font-size:14px }
+}
+@media(max-width:740px) {
+  main { display:flex; flex-direction:column; gap:18px; padding:12px 20px 18px }
+  .photo { height:clamp(88px,calc(100svh - 752px),152px); border-radius:16px }
+  #register { --space:12px }
+  #register .control input,#register button { height:46px; min-height:46px }
+  .photo img { object-position:50% 60% }
+  form { width:min(100%,440px); padding:0 }
+  .control input { font-size:16px }
+  .options,.options label,.switch { font-size:13px }
+  h1 { font-size:clamp(23px,6.9vw,30px) }
+}
+@media(max-width:740px) and (max-height:770px) {
+  .photo { display:none }
+  main { padding-top:26px }
+}
+@media(forced-colors:active) { input[type=checkbox] { appearance:auto } }
+@keyframes rise { from {opacity:0; transform:translateY(7px)} }
+@keyframes reveal { from {opacity:.1} }
+@keyframes zoom { from {transform:scale(1.04)} }
+@keyframes leave { to {opacity:0; transform:translateX(-9px)} }
+@keyframes enter { from {opacity:0; transform:translateX(9px)} }
+@media(prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto }
+  .photo { view-transition-name:food; animation:reveal .48s ease-out }
+  .photo img { animation:zoom 4.8s var(--ease) }
+  form { view-transition-name:auth }
+  ::view-transition-old(auth) { animation:leave .22s ease both }
+  ::view-transition-new(auth) { animation:enter .32s var(--ease) both }
+  ::view-transition-group(food) { animation-duration:.32s }
+  form>:not(.hint,#google-note) { animation:rise .38s var(--ease) var(--delay,0ms) backwards }
+  .intro { --delay:45ms }
+  .field { --delay:85ms }
+  .field+.field { --delay:125ms }
+  .field+.field+.field { --delay:165ms }
+  .field+.field+.field+.field { --delay:205ms }
+  .options,.primary { --delay:220ms }
+  .divider,.switch,.google { --delay:255ms }
+  form.interacted>:not(.hint,#google-note) { animation:none }
+  .switching .photo,.switching .photo img,.switching form>:not(.hint,#google-note) { animation:none }
+  .hint:not(:empty),#google-note:not(:empty) { animation:reveal .18s ease-out }
+  button,input,a { transition:transform .2s var(--ease),background-color .2s,border-color .2s,box-shadow .2s,color .2s }
+  .slash { transition:stroke-dashoffset .2s var(--ease) }
+  input[type=checkbox]::after { transition:transform .18s var(--ease) }
+  button:active { transform:scale(.98) }
+  @media(hover:hover) {
+    button:not(.eye,:disabled,:active):hover { transform:translateY(-2px); box-shadow:0 6px 16px #23451c17 }
+  }
+}
+.primary:hover:not(:disabled) { background:var(--deep) }
+.google:hover { background:#f8faf5; border-color:var(--green) }
+
+/* Home mounts this stylesheet in a shadow root to isolate the original form. */
+:host {
+  display:grid;
+  height:min(810px,var(--auth-limit));
+  grid-template-rows:minmax(0,1fr);
+  grid-template-columns:1fr 1fr;
+  max-height:var(--auth-limit);
+  color:#171717;
+  font:400 15px/1.55 "Plus Jakarta Sans",sans-serif;
+}
+:host .photo { margin:12px; border-radius:14px; height:auto; view-transition-name:none }
+.auth-pane {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  overflow-x:hidden;
+  scrollbar-width:thin;
+  min-width:0;
+  max-height:var(--auth-limit);
+  overflow:auto;
+  overscroll-behavior:contain;
+  scroll-padding-block:50px 20px;
+}
+.auth-pane form { flex:none; width:min(440px,86%); padding:48px 0 12px; view-transition-name:none }
+.auth-pane .outgoing { position:absolute; inset:0 0 auto; pointer-events:none }
+.auth-pane .swapped>:not(.hint,#google-note) { animation:none }
+.auth-pane .control input { font-size:16px }
+.auth-pane #register { --space:12px; padding-block:42px 0 }
+.auth-pane #register .divider { margin-top:9px }
+@media(max-width:1000px) {
+  :host { grid-template-columns:40% 60% }
+  .auth-pane h1 { font-size:clamp(24px,3.2vw,30px) }
+}
+@media(max-width:740px) {
+  :host { grid-template-columns:100% }
+  :host .photo { display:none }
+  .auth-pane form { width:min(440px,calc(100% - 36px)); padding-block:48px 12px }
+}
+
+/* Keep feedback in the space between controls, including when the slot is empty. */
+.auth-pane :is(.hint,#google-note,#remember-note) {
+  display:block;
+  flex-basis:100%;
+  height:20px;
+  margin:2px 0 0;
+  font-size:13px;
+  line-height:18px;
+  overflow:auto;
+  overflow-wrap:anywhere;
+}
+.auth-pane .options { row-gap:0 }
+.auth-pane #remember-note { visibility:hidden }
+.auth-pane .options:has(:checked) #remember-note { visibility:visible }
+.auth-pane .field+.field,.auth-pane .options,.auth-pane .primary,.auth-pane .switch { margin-top:4px }
+.auth-pane .intro { margin-bottom:0 }
+.auth-pane #status { text-align:center }
+.hint.success { color:var(--deep) }
+.auth-pane .control input[aria-invalid=true],.auth-pane input[type=checkbox][aria-invalid=true] {
+  border-color:#b34232;
+  box-shadow:0 0 0 3px #b3423214;
+}
+@media(max-width:900px) {
+  .auth-pane :is(#status,#google-note,#remember-note) { height:38px }
+}
+@media(max-width:360px) {
+  .auth-pane .hint:not(:empty),.auth-pane .hint:empty { height:38px }
+}
+
+@keyframes food-pan {
+  from { transform:translate(0,0) scale(1) }
+  to { transform:translate(-.55%,.6%) scale(1.05) }
+}
+@keyframes correct-field {
+  0%,100% { translate:0 }
+  22% { translate:-3px }
+  46% { translate:3px }
+  72% { translate:-1px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  :host .photo img {
+    transform-origin:var(--origin,50% 50%);
+    transition:transform-origin .7s var(--ease);
+    animation:food-pan 15s ease-in-out infinite alternate;
+  }
+  .auth-pane .eye svg { transition:transform .2s var(--ease) }
+  .auth-pane .eye.visible svg { transform:scale(1.08) }
+  .auth-pane .control:has([aria-invalid=true]) { animation:correct-field .26s ease-out }
+  .auth-pane .hint:not(:empty) { animation:rise .2s var(--ease) }
+  .auth-pane .intro { --delay:50ms }
+  .auth-pane .field { --delay:100ms }
+  .auth-pane .field+.field { --delay:150ms }
+  .auth-pane .field+.field+.field { --delay:200ms }
+  .auth-pane .field+.field+.field+.field { --delay:250ms }
+  .auth-pane .options { --delay:200ms }
+  .auth-pane .primary { --delay:250ms }
+  .auth-pane :is(.switch,.divider,.google) { --delay:300ms }
+  .auth-pane #register .options { --delay:300ms }
+  .auth-pane #register .primary { --delay:350ms }
+  .auth-pane #register :is(.switch,.divider,.google) { --delay:400ms }
+}

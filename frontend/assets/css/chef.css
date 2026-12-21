@@ -1,0 +1,104 @@
+main:has(#chef:not([hidden])){padding-block:0}
+#chef{height:var(--view-height,100dvh);display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);color:var(--deep);padding-bottom:clamp(16px,4vh,44px)}
+.chef-bar,.chef-row,#chef-form,.chef-recipe{display:flex;align-items:center;gap:12px}
+.chef-bar{padding:21px 0;border-bottom:1px solid var(--line)}
+.chef-bar b{font-size:18px;letter-spacing:-.04em}
+.chef-bar p,.chef-ideas small{font-size:13px;font-weight:450;color:#616b5e}
+.chef-face{width:50px;flex:none}
+#chef-new{margin-left:auto;border-radius:40px;border:1px solid #c9dabd;font-size:14px;background:white;padding:0 18px;gap:5px}
+.chef-scroll{display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cfddc4 transparent}
+.chef-start,.chef-log,#chef-form{width:min(100%,790px);margin-inline:auto}
+.chef-start{margin-block:auto;text-align:center;padding:26px 6px 34px}
+.chef-start .chef-face{width:clamp(86px,15vh,144px)}
+.chef-start h1{font-size:clamp(29px,3vw,46px);margin:12px 0}
+.chef-start>p{max-width:480px;margin:auto;font-size:16px;text-wrap:balance}
+.chef-ideas{margin:clamp(20px,4vh,42px) auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chef-ideas button{background:white;border:1px solid var(--line);border-radius:18px;text-align:left;justify-content:start;padding:18px;gap:14px;box-shadow:0 4px 12px #23451c04;font-weight:700}
+.chef-ideas i{background:#eaf3e1;color:#527936;padding:11px;border-radius:15px}
+.chef-ideas button:nth-child(2) i{background:#fff3d8;color:#a56819}
+.chef-ideas button:nth-child(3) i{background:#ffebe1;color:#b4502c}
+.chef-ideas button:nth-child(4) i{background:#e1f1ed;color:#277567}
+.chef-ideas button>svg{margin-left:auto;width:17px;color:#84937d;flex:none}
+.chef-ideas small{display:block;margin-top:2px}
+#chef-form{margin-top:10px;padding:10px 12px 10px 23px;border:1px solid #cad9be;background:white;border-radius:28px;box-shadow:0 8px 28px #31591f0d;align-items:flex-end}
+#chef-form:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #587d3617}
+#chef-form textarea{flex:1;min-width:0;padding:0;margin:10px 0;resize:none;border:none;outline:none;font:500 16px/24px "Plus Jakarta Sans",sans-serif;max-height:min(144px,24dvh);color:#253120;background:none}
+#chef-form button{width:44px;border-radius:50%;color:white;background:var(--green)}
+#chef-form button:disabled{cursor:default;background:#e7efdf;color:#57764b;opacity:1}
+.chef-log{padding:24px 5px;color:#263422}
+.chef-row{align-items:start;margin-bottom:20px;gap:9px}
+.chef-row .chef-face{width:38px}
+.chef-text{background:white;border:1px solid var(--line);border-radius:4px 20px 20px;padding:14px 20px;max-width:87%;overflow-wrap:anywhere;line-height:1.75;scroll-margin:14px}
+.chef-row.mine{justify-content:end}
+.mine .chef-text{background:#e3efd9;border-color:transparent;border-radius:20px 4px 20px 20px;white-space:pre-wrap}
+.chef-text p{color:inherit;margin-bottom:6px}
+.chef-text h3{font-size:18px;margin:12px 0}
+.chef-text ul,.chef-text ol{padding-left:22px;margin:4px 0 14px}
+.chef-text li::marker{color:var(--green);font-weight:700}
+.chef-text time{display:block;font-size:11px;text-align:right;color:#63705c;margin-top:5px}
+.chef-copy,.chef-retry,.chef-recipe button{font-size:13px;color:var(--green);gap:5px}
+.chef-copy svg{width:16px}
+.chef-text button+time{display:inline-block;margin-left:18px}
+.chef-retry{display:block;text-decoration:underline}
+.chef-recipe{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:15px;flex-wrap:wrap}
+.chef-recipe img{width:112px;height:100px;object-fit:cover;border-radius:12px}
+.chef-recipe div{flex:1 1 150px}
+.chef-recipe [data-save]{position:relative;inset:auto;width:44px}
+.chef-recipe [aria-pressed=true] svg{fill:currentColor}
+.chef-dots{display:inline-flex;gap:5px;padding:7px}
+.chef-dots i{background:var(--green);height:7px;width:7px;border-radius:50%}
+@media(max-width:960px){
+  #chef{height:calc(var(--view-height,100dvh) - 63px - var(--nav-height,88px));padding-bottom:12px}
+  #chef.typing{height:calc(var(--view-height) - 63px)}
+  body:has(#chef.typing:not([hidden])) nav{visibility:hidden}
+  .chef-bar{padding:10px 0}
+}
+@media(max-width:680px){
+  #chef{margin-inline:-6px}
+  .chef-bar{gap:6px}
+  .chef-bar b{font-size:14px}
+  .chef-bar p{font-size:10px}
+  .chef-bar .chef-face{width:34px}
+  #chef-new{font-size:12px;padding:0 10px;min-height:38px}
+  #chef-new svg{width:16px}
+  .chef-start{padding:16px 4px}
+  .chef-start .chef-face{width:76px}
+  .chef-start h1{font-size:clamp(21px,6vw,29px);margin:6px 0 10px}
+  .chef-start>p{font-size:13px}
+  .chef-ideas{gap:9px;margin-top:18px}
+  .chef-ideas button{display:block;padding:11px;font-size:13px;line-height:1.35;border-radius:14px}
+  .chef-ideas button>svg{display:none}
+  .chef-ideas i{padding:7px;border-radius:11px;margin-bottom:5px}
+  .chef-ideas span{display:block}
+  .chef-ideas small{font-size:11px}
+  #chef-form{padding:6px 7px 6px 15px;gap:4px}
+  #chef-form textarea::placeholder{font-size:12px}
+  .chef-text{padding:10px 13px;font-size:14px;max-width:calc(100% - 36px)}
+  .chef-row .chef-face{width:27px}
+}
+@media(max-width:680px) and (max-height:710px){
+  .chef-start{padding-block:8px}
+  .chef-start .chef-face{width:51px}
+  .chef-start h1{margin:0 0 4px}
+  .chef-ideas{margin-top:10px}
+  .chef-ideas button{padding:7px;font-size:12px}
+  .chef-ideas i{padding:4px;margin:0}
+  .chef-ideas svg{width:16px;height:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  nav:has([data-panel=chat][aria-current])::before{transform:translateY(192px)}
+  @media(max-width:960px){nav:has([data-panel=chat][aria-current])::before{transform:translateX(calc(300% + 6px))}}
+  @keyframes chef-in{from{opacity:0;transform:translateY(7px)}}
+  @keyframes chef-float{to{transform:translateY(-5px)}}
+  .chef-start,.chef-row,.chef-ideas button{animation:chef-in .26s var(--ease) backwards;animation-delay:calc(var(--i,0)*45ms)}
+  .chef-start .chef-face{animation:chef-float 3s ease-in-out infinite alternate}
+  .chef-dots i{animation:chef-float .48s ease-in-out infinite alternate}
+  .chef-dots i:nth-child(2){animation-delay:.13s}
+  .chef-dots i:nth-child(3){animation-delay:.26s}
+  #chef button,#chef-form button svg{transition:transform .2s var(--ease),border-color .2s,box-shadow .2s}
+  @media(hover:hover){
+    #chef-new:hover,.chef-ideas button:hover{transform:translateY(-2px);border-color:#a2bc8e;box-shadow:0 7px 20px #23451c0c}
+    #chef-form button:enabled:hover svg{transform:translateY(-2px)}
+  }
+  #chef button:enabled:active{transform:scale(.97)}
+}

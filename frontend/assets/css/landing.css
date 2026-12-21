@@ -1,0 +1,291 @@
+@font-face {
+  font-family: Poppins;
+  src: url(../poppins.ttf);
+  font-display: swap;
+}
+@font-face {
+  font-family: Poppins;
+  src: url(../poppins-semibold.ttf);
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fredoka;
+  src: url(../fredoka-bold.ttf);
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --leaf: #587D36;
+  --paper: #fcfdf9;
+  --sage: #cedfba;
+  --accent: var(--leaf);
+  --button-bg: var(--accent);
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: black;
+  font: clamp(15px, 1.6vw, 21px)/1.5 Poppins, sans-serif;
+}
+header, nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header { padding: min(2.3vw, 32px) 10.5% 0 5.2%; }
+.brand {
+  --logo-width: clamp(148px, 14vw, 208px);
+  width: var(--logo-width);
+  height: clamp(51px, 5.715vw, 86px);
+  overflow: hidden;
+}
+/* Center the artwork within the original transparent PNG canvas. */
+.brand img {
+  flex: none;
+  width: 150%;
+  height: auto;
+  position: relative;
+  top: 2%;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .brand img { transition: transform 240ms var(--ease); }
+  .brand:hover img { transform: scale(1.015); }
+}
+nav { gap: max(14px, 1.3vw); }
+a, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  min-height: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+main {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  padding-top: clamp(50px, min(10.6vw, 15vh), 170px);
+}
+/* Keep the texture stationary while the two pools of light drift. */
+.garden {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+.garden::before, .garden::after {
+  content: "";
+  position: absolute;
+  width: 60vw;
+  height: max(55vw, 480px);
+  top: -10vw;
+  left: -32vw;
+  background: radial-gradient(ellipse, var(--sage), transparent 70%);
+  opacity: .52;
+}
+.garden::after { left: auto; right: -29vw; top: -5vw; }
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.055' d='M0 0h128v128H0z'/%3E%3C/svg%3E");
+}
+.garden svg {
+  position: absolute;
+  fill: none;
+  stroke: #294d1b;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .06;
+}
+.tomato { width: 8vw; left: 5%; top: 5vw; rotate: -21deg; --tempo: 13s; }
+.chilli { width: 8vw; right: 10%; top: 2vw; rotate: 14deg; --tempo: 10s; }
+.carrot { width: 7vw; right: 11%; top: 19vw; rotate: -19deg; --tempo: 16s; }
+.onion { width: 6vw; left: 11%; top: 19vw; rotate: 20deg; --tempo: 11s; }
+.garden .herb { width: 3.6vw; left: 25%; top: 2vw; fill: var(--leaf); --tempo: 7s; }
+.garden .second { left: auto; right: 23%; top: 22vw; rotate: 82deg; --tempo: 9s; }
+h1 {
+  font: 700 clamp(28px, 3.55vw, 66px)/1.16 Fredoka, sans-serif;
+  letter-spacing: -.035em;
+  margin: 0 4%;
+  text-wrap: balance;
+}
+h1 span { display: inline-block; }
+.accent, h2, form button { color: var(--accent); }
+.accent { position: relative; }
+.accent svg {
+  position: absolute;
+  width: .68em;
+  right: -.18em;
+  top: -.32em;
+  fill: #94b86a;
+}
+.accent path:first-child { fill: #c4dca1; }
+::selection { background: #deefc9; }
+main p { margin: .55em auto 1.95em; max-width: min(90%, 41em); }
+.cta {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.15em;
+  min-height: max(44px, 3.15em);
+  background: var(--button-bg);
+  border-radius: 1em;
+  box-shadow: 0 4px 6px #18270d38;
+  color: white;
+  font-size: max(14px, .84em);
+  font-weight: 600;
+}
+dialog { width: min(24em, 75%); padding: 1.5em; border: none; border-radius: 1em; }
+dialog::backdrop { background: #10190855; }
+h2 { margin: 0; }
+.showcase {
+  position: relative;
+  --depth: max(112px, min(25.5vw, 32vh));
+  margin-top: -1.25em;
+}
+.gallery {
+  --gap: 1.1vw;
+  --radius: max(6px, 1vw);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: repeat(7, 15.8%);
+  justify-content: center;
+  gap: var(--gap);
+  overflow: hidden;
+  height: clamp(calc(var(--depth) + 25.3vw), 64svh, 75vw);
+}
+.gallery > div {
+  overflow: hidden;
+  border-radius: var(--radius);
+  min-height: 0;
+}
+.gallery > div:nth-child(2), .gallery > div:nth-child(6) {
+  margin-top: calc(var(--depth) * .19);
+  --delay: 190ms;
+}
+.gallery > div:nth-child(3), .gallery > div:nth-child(5) {
+  margin-top: calc(var(--depth) * .56);
+  --delay: 245ms;
+}
+.gallery > div:nth-child(4) { margin-top: var(--depth); --delay: 285ms; }
+.gallery > div:nth-child(1) { --period: 27s; }
+.gallery > div:nth-child(2) { --period: 32s; }
+.gallery > div:nth-child(3) { --period: 25s; }
+.gallery > div:nth-child(4) { --period: 35s; }
+.gallery > div:nth-child(5) { --period: 29s; }
+.gallery > div:nth-child(6) { --period: 31s; }
+.gallery > div:nth-child(7) { --period: 26s; }
+.track { display: grid; gap: var(--gap); padding-bottom: var(--gap); }
+/* Each background selects one portrait from the 4 by 3 photo sheet. */
+.gallery i {
+  display: block;
+  aspect-ratio: 5 / 8;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.gallery i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: url(../masakan.jpg) var(--x) var(--y, .6%) / 486% 304% no-repeat;
+}
+.sate, .gulai, .rendang { --x: 2.8%; }
+.nasi, .ayam, .gado { --x: 34.25%; }
+.pangsit, .ikan, .soto { --x: 65.75%; }
+.bubur, .mie, .tempe { --x: 97.2%; }
+.gulai, .ayam, .ikan, .mie { --y: 50%; }
+.rendang, .gado, .soto, .tempe { --y: 99.4%; }
+.gallery .local::before { background: url(../login-food.jpg) center / cover; }
+@media (min-width: 651px) and (max-width: 900px) {
+  body { font-size: max(13px, 1.6vw); }
+  .brand { --logo-width: 144px; height: max(46px, 5.715vw); }
+  main { padding-top: 9vw; }
+  main p { margin-bottom: 1.45em; }
+  .cta { font-size: 12px; }
+}
+@media (max-width: 650px) {
+  .garden svg { width: 12vw; top: 1vh; }
+  .garden .onion, .garden .carrot { top: auto; bottom: calc(clamp(68vw, 48svh, 112vw) + 27px); }
+  .garden .carrot { right: 17%; }
+  .garden .herb { width: 6vw; top: 2vh; }
+  .garden::before, .garden::after { top: 0; }
+  header { flex-direction: column; padding: 20px 3% 0; gap: 10px; }
+  nav { gap: 0; width: 100%; font-size: clamp(12px, 3.48vw, 16px); flex-wrap: wrap; }
+  main { padding-top: 9vh; }
+  h1 { font-size: clamp(31px, 8.6vw, 42px); }
+  main p { margin: 1em auto 1.6em; text-wrap: balance; }
+  .showcase { margin-top: 24px; --depth: 30vw; }
+  .gallery { height: clamp(68vw, 48svh, 112vw); }
+  .gallery i { height: 38vw; aspect-ratio: auto; }
+  .gallery i::before { background-size: 730% 304%; }
+  .gallery .local::before { background-size: cover; }
+  .accent svg { right: 95%; top: -.08em; width: .52em; transform: rotate(-50deg); }
+  .sate, .gulai, .rendang { --x: 6.55%; }
+  .nasi, .ayam, .gado { --x: 35.5%; }
+  .pangsit, .ikan, .soto { --x: 64.5%; }
+  .bubur, .mie, .tempe { --x: 93.45%; }
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@keyframes slide { to { transform: translateY(-50%); } }
+@keyframes drift {
+  from { transform: translate(-3%, 5%) rotate(-5deg); }
+  to { transform: translate(5%, -8%) rotate(6deg); }
+}
+@keyframes glow { to { transform: translate(6%, 7%); opacity: .36; } }
+@keyframes parallax { to { translate: 0 -1vw; } }
+@keyframes fade { from { opacity: 0; } }
+@media (hover: hover) and (pointer: fine) {
+  nav :hover { color: var(--accent); }
+  .cta:hover { background: #49692d; }
+  form button:hover { text-decoration: underline; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  header, h1 span, .gallery > div { animation: enter 480ms var(--ease) backwards; }
+  h1 span:nth-child(1) { animation-delay: 60ms; }
+  h1 span:nth-child(2) { animation-delay: 115ms; }
+  h1 span:nth-child(3) { animation-delay: 165ms; }
+  h1 span:nth-child(4) { animation-delay: 210ms; }
+  h1 span:nth-child(5) { animation-delay: 250ms; }
+  main p span { animation: fade 420ms ease 270ms backwards; }
+  main p span + span { animation-delay: 355ms; }
+  .garden svg { animation: drift var(--tempo) ease-in-out infinite alternate; }
+  .garden svg:nth-child(even) { animation-direction: alternate-reverse; }
+  .garden::before { animation: glow 12s ease-in-out infinite alternate; }
+  .garden::after { animation: glow 17s ease-in-out infinite alternate-reverse; }
+  @supports (animation-timeline: scroll()) {
+    .gallery {
+      animation: parallax linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  .gallery > div { animation-delay: var(--delay, 125ms); }
+  :where(.gallery.ready) .track { animation: slide var(--period) linear infinite; }
+  .gallery > div:nth-child(even) .track { animation-direction: reverse; }
+  body:has(dialog[open]) :is(.gallery, .track, .garden svg),
+  body:has(dialog[open]) .garden::before,
+  body:has(dialog[open]) .garden::after {
+    animation-play-state: paused;
+  }
+  .cta { transition: transform 160ms var(--ease), background-color 180ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .gallery i::before { transition: transform 400ms var(--ease); }
+    .gallery i:hover::before { transform: scale(1.03); }
+    .cta:hover { transform: translateY(-2px); }
+  }
+  .cta:active { transform: scale(.97); }
+}
