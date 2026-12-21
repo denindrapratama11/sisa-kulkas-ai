@@ -55,7 +55,7 @@ const openAuth = (() => {
     if (field?.matches('input')) field.scrollIntoView({block:'nearest',behavior:'instant'});
   }
 
-  async function show(mode) {
+  async function show(mode, intent) {
     controller?.abort();
     controller = new AbortController();
     const {signal} = controller;
@@ -70,9 +70,11 @@ const openAuth = (() => {
     pane.replaceChildren();
     modal.setAttribute('aria-label',labels[mode]);
     if (form) {
+      if (mode==='login' && intent) form.querySelector('.intro').textContent=intent.message;
       pane.append(form);
-      bindAuthForm(form,url=>{
-        if (mode==='register') show('login');
+      bindAuthForm(form,(url,account)=>{
+        if (mode==='register') show('login',intent);
+        else if (intent && account) return intent.onLogin(account);
         else location.assign(url);
       },signal);
       for (const link of form.querySelectorAll('a[href]')) {
@@ -80,7 +82,7 @@ const openAuth = (() => {
         if (!Object.hasOwn(labels,next)) continue;
         link.onclick = event=>{
           event.preventDefault();
-          if (!form.hasAttribute('aria-busy')) show(next);
+          if (!form.hasAttribute('aria-busy')) show(next,intent);
         };
       }
     } else {
@@ -136,8 +138,8 @@ const openAuth = (() => {
       (event.shiftKey ? items.at(-1) : close).focus();
     }
   };
-  return mode=>{
+  return (mode,intent)=>{
     opener = document.activeElement;
-    show(mode);
+    show(mode,intent);
   };
 })();

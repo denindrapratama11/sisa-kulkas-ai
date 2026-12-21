@@ -43,7 +43,7 @@ const query = $('#query');
 const statusLine = $('#status');
 const saved = new Set();
 let recipes = [], category = '', user, loading = true, warning = '';
-const guestKey = id => 'sisa:guest:'+id;
+const guestAccount = $('#account').innerHTML;
 const image = r => {
   return r.photo || '../assets/login-food.jpg';
 };
@@ -61,6 +61,9 @@ async function api(path, data) {
     }
   }
   const response = await (data?sessionPost:fetch)('/backend/' + path + '.php', options);
+  if (response.status===401 || (path==='favorites_api' && response.status===409)) {
+    throw Object.assign(new Error('Sesi berubah.'),{status:response.status});
+  }
   const result = await response.json().catch(() => null);
   if (!response.ok || !result || result.success === false) throw new Error(result?.message || 'Layanan sedang tidak tersedia.');
   return result;
@@ -356,7 +359,7 @@ scan.onclick=async()=>{
 function render() {
   resetPointer();
   $('#clear-query').hidden = !query.value;
-  const favorites = location.hash === '#favorit';
+  const favorites = !!user && location.hash === '#favorit';
   const scanning = !!user && location.hash === '#unggah';
   const chatting = !!user && location.hash === '#chef';
   $('#chef').hidden=!chatting;
@@ -659,19 +662,74 @@ function updateCount(){
   count.textContent=saved.size;
 }
 const pending = new Set();
+function requireFavoriteLogin(id, owner, save=true) {
+  if (location.hash==='#favorit') history.replaceState(null,'','#home');
+  return openAuth('login',{
+    message:'Masuk dulu untuk menyimpan resep favoritmu.',
+    async onLogin(account){
+      // Resume only this modal's action. A stale tab must not change another account.
+      if (id && (!owner || String(owner)===String(account.id))) {
+        try {
+          await api('favorites_api',{recipe_id:Number(id),user_id:account.id,save});
+        } catch {
+          sessionStorage.setItem('favoriteNotice','Perubahan favorit gagal. Silakan coba lagi.');
+        }
+      }
+      if (!id) history.replaceState(null,'','#favorit');
+      location.reload();
+    }
+  });
+}
+
+let expiryTimer;
+function clearFavorites(){
+  clearTimeout(expiryTimer);
+  user=null;
+  saved.clear();
+  $('#account').innerHTML=guestAccount;
+  $('#save-notice').textContent='';
+  document.querySelectorAll('[data-save]').forEach(el=>{
+    el.setAttribute('aria-pressed','false');
+    el.classList.remove('added','removed');
+    if(el.querySelector('span')) el.querySelector('span').textContent='Simpan';
+  });
+  if($('#recipe-feedback')) $('#recipe-feedback').textContent='';
+  render();
+}
+function checkExpiry(seconds){
+  clearTimeout(expiryTimer);
+  expiryTimer=setTimeout(checkAccount,(seconds || 1801)*1000);
+}
+async function checkAccount(){
+  if (!user || loading) return;
+  const owner=user;
+  try {
+    const session=await api('user_session');
+    if(user!==owner) return;
+    if(session.user?.id===owner.id) return checkExpiry(session.expires_in);
+    clearFavorites();
+    if(session.user) location.reload();
+    else if(location.hash==='#favorit') requireFavoriteLogin();
+  } catch {
+    if(user===owner) clearFavorites();
+  }
+}
+window.addEventListener('sisa-logout',clearFavorites);
+window.accountUpdates?.addEventListener('message',()=>{
+  clearFavorites();
+  location.reload();
+});
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) checkAccount(); });
+
 async function favorite(id) {
   if (loading || pending.has(id)) return;
+  if (!user) return requireFavoriteLogin(id);
+  const owner=user, save=!saved.has(id);
   pending.add(id);
   try {
-    let active;
-    if (!user) {
-      active = !saved.has(id);
-      if (active) localStorage.setItem(guestKey(id), 'true');
-      else localStorage.removeItem(guestKey(id));
-    } else {
-      const result = await api('favorites_api',{recipe_id:Number(id)});
-      active = result.is_favorite;
-    }
+    const result=await api('favorites_api',{recipe_id:Number(id),user_id:owner.id,save});
+    if(user!==owner) return;
+    const active=result.is_favorite;
     if (active) saved.add(id);
     else saved.delete(id);
     document.querySelectorAll('[data-save]').forEach(el=>{
@@ -701,7 +759,13 @@ async function favorite(id) {
       }
       if(location.hash==='#favorit') render();
     }
-  } catch {
+  } catch (err) {
+    if (user!==owner) return;
+    if (err.status===401 || err.status===409) {
+      clearFavorites();
+      if(err.status===409) return location.reload();
+      return requireFavoriteLogin(id,owner.id,save);
+    }
     const error = 'Gagal memperbarui favorit. Coba masuk lagi atau periksa koneksi.';
     if (recipePage.open) $('#recipe-feedback').textContent = error;
     else show('Favorit belum berubah',error);
@@ -738,6 +802,7 @@ document.addEventListener('click',event=>{
   }
   if (button.hash==='#favorit') {
     event.preventDefault();
+    if(!user) return requireFavoriteLogin();
     location.hash='favorit';
     reset();
     window.scrollTo(0,0);
@@ -745,7 +810,13 @@ document.addEventListener('click',event=>{
 });
 dialog.addEventListener('close',()=>sessionStorage.removeItem('homePanel'));
 query.addEventListener('input',render);
-window.addEventListener('hashchange',routeRecipe);
+window.addEventListener('hashchange',()=>{
+  routeRecipe();
+  if(!loading && location.hash==='#favorit'){
+    if(user) checkAccount();
+    else requireFavoriteLogin();
+  }
+});
 
 function initCarousel(items) {
   const root = $('.carousel');
@@ -944,29 +1015,38 @@ async function init() {
         profile.querySelector('summary').focus();
       }
     });
+    const owner=user;
+    checkExpiry(session.value.expires_in);
     try {
-      const result = await api('favorites_api');
+      const result=await api('favorites_api');
+      if(user!==owner || String(result.user_id)!==String(owner.id)) return location.reload();
       result.recipes.forEach(r=>saved.add(String(r.id)));
-    } catch { warning='Favorit belum dapat dimuat. Muat ulang untuk mencoba lagi.'; }
-  }
-  try {
-    const local = new Map();
-    for (const {id} of recipes) {
-      const keys = [guestKey(id)];
-      if (user && id >= 13 && id <= 18) keys.push('sisa:'+user.id+':demo-'+id);
-      const matches = keys.filter(key => localStorage.getItem(key)==='true');
-      if (matches.length) local.set(String(id), matches);
-    }
-    if (user && local.size) {
-      const result = await api('favorites_api',{merge:[...local.keys()],user_id:user.id});
-      for (const id of result.merged) {
-        saved.add(id);
-        for (const key of local.get(id)) localStorage.removeItem(key);
+      // Only account-scoped legacy keys are attributable. Leave anonymous keys untouched.
+      const legacy=new Map();
+      for (const {id} of recipes) {
+        const keys=['sisa:'+owner.id+':'+id];
+        if(id>=13 && id<=18) keys.push('sisa:'+owner.id+':demo-'+id);
+        const matches=keys.filter(k=>localStorage.getItem(k)==='true' && !localStorage.getItem(k+':migrated'));
+        if(matches.length) legacy.set(String(id),matches);
       }
-    } else if (!user) {
-      local.forEach((_,id)=>saved.add(id));
+      if(legacy.size){
+        const merged=await api('favorites_api',{merge:[...legacy.keys()],user_id:owner.id});
+        if(user!==owner) return;
+        for(const id of merged.merged){
+          saved.add(String(id));
+          for(const k of legacy.get(String(id))) localStorage.setItem(k+':migrated','1');
+        }
+      }
+    } catch(err) {
+      if(err.status===409) return location.reload();
+      if(err.status===401) clearFavorites();
+      else warning='Favorit belum dapat disinkronkan. Muat ulang untuk mencoba lagi.';
     }
-  } catch { warning='Favorit lokal belum tersinkron. Muat ulang untuk mencoba lagi.'; }
+  }
+  if(sessionStorage.getItem('favoriteNotice')){
+    warning=sessionStorage.getItem('favoriteNotice');
+    sessionStorage.removeItem('favoriteNotice');
+  }
   if (examples.length) initCarousel(examples);
   loading=false;
   if (!examples.length) {
@@ -982,6 +1062,7 @@ async function init() {
     }
     return routeRecipe();
   }
+  if (!user && location.hash==='#favorit') return requireFavoriteLogin();
   const next = sessionStorage.getItem('homePanel');
   if (!user && location.hash==='#chef') panel('chat');
   if (!user && location.hash==='#unggah') panel('scan');

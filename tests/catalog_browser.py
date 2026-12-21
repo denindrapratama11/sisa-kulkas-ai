@@ -25,10 +25,9 @@ with sandbox() as (port,db,pw,web), sync_playwright() as p:
         return req.post(origin+'/backend/'+path+'.php',data=data,headers={'X-CSRF-Token':token})
     home=origin+'/frontend/views/recipes.html'
     page.goto(home)
-    page.click('#grid [data-save="1"]')
-    page.wait_for_selector('#grid [data-save="1"][aria-pressed=true]')
+    page.evaluate("localStorage.setItem('sisa:guest:1','true')")
     page.reload()
-    page.wait_for_selector('#grid [data-save="1"][aria-pressed=true]')
+    page.wait_for_selector('#grid [data-save="1"][aria-pressed=false]')
     assert post('login',dict(email='admin@example.invalid',password=pw)).ok
     uid=req.get(origin+'/backend/user_session.php').json()['user']['id']
     page.evaluate("id=>localStorage.setItem('sisa:'+id+':demo-13','true')",uid)
@@ -39,7 +38,8 @@ with sandbox() as (port,db,pw,web), sync_playwright() as p:
     page.unroute('**/favorites_api.php')
     page.reload()
     page.wait_for_selector('#grid [data-save="13"][aria-pressed=true]')
-    assert page.evaluate("id=>!localStorage.getItem('sisa:guest:1') && !localStorage.getItem('sisa:'+id+':demo-13')",uid)
+    assert page.evaluate("id=>localStorage.getItem('sisa:guest:1')==='true' && localStorage.getItem('sisa:'+id+':demo-13')==='true' && localStorage.getItem('sisa:'+id+':demo-13:migrated')==='1'",uid)
+    assert req.get(origin+'/backend/favorites_api.php').json()['total']==1
     assert post('favorites_api',dict(merge=[1,13],user_id=uid)).ok
     assert post('favorites_api',dict(merge=[2,99999],user_id=uid)).status==422
     assert post('favorites_api',dict(merge=[2],user_id=int(uid)+1)).status==409

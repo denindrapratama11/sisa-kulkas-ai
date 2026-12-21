@@ -28,6 +28,6 @@ $_SESSION=[
 $redirect='/frontend/views/'.($user['role']==='admin'?'admin.php':'recipes.html');
 if (str_contains($_SERVER['HTTP_ACCEPT']??'','application/json') ||
     str_contains($_SERVER['CONTENT_TYPE']??'','application/json')) {
-    respond(200,['success'=>true,'user'=>['name'=>$user['name'],'email'=>$email,'role'=>$user['role']],'redirect'=>$redirect]);
+    respond(200,['success'=>true,'user'=>['id'=>(int)$user['id'],'name'=>$user['name'],'email'=>$email,'role'=>$user['role']],'redirect'=>$redirect]);
 }
 header('Location: '.$redirect,true,303);

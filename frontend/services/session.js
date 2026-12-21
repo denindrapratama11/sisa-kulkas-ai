@@ -9,6 +9,8 @@ async function sessionPost(url, options={}) {
     headers:{...options.headers,'X-CSRF-Token':csrf}});
 }
 
+if ('BroadcastChannel' in window) window.accountUpdates=new BroadcastChannel('sisa-account');
+
 document.addEventListener('click',async event=>{
   const link=event.target.closest('a[href="/backend/logout.php"]');
   if (!link) return;
@@ -32,6 +34,8 @@ document.addEventListener('click',async event=>{
   try {
     const response=await sessionPost(link.href);
     if (!response.ok) throw new Error();
+    window.accountUpdates?.postMessage('changed');
+    window.dispatchEvent(new Event('sisa-logout'));
     location.replace('/frontend/views/login.html');
   } catch {
     alert('Gagal keluar. Silakan coba lagi.');

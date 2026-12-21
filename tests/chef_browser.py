@@ -69,6 +69,13 @@ def run():
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                 page.click('#chef-new')
             assert len(calls)==count
+            send('Aku punya telur dan tahu, bisa masak apa?')
+            page.wait_for_selector('.chef-recipe [data-save]')
+            csrf=r.get(url+'/backend/csrf.php').json()['csrf']
+            assert r.post(url+'/backend/logout.php',data={},headers={'X-CSRF-Token':csrf}).ok
+            page.locator('.chef-recipe [data-save]').first.click()
+            assert page.inner_text('#auth-modal[open] #login .intro')=='Masuk dulu untuk menyimpan resep favoritmu.'
+            assert r.get(url+'/backend/favorites_api.php').status==401
             login('admin')
             status=r.get(url+'/backend/admin_api.php').json()
             assert status['providers']['gemini']=='ok'

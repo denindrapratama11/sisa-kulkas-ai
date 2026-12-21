@@ -19,7 +19,7 @@ Sering kali kita membeli bahan baru karena belum tahu cara mengolah sisa sayur, 
 - **Katalog resep Indonesia.** Cari berdasarkan judul atau bahan, saring menurut kategori, lalu lihat takaran, porsi, tips, dan langkah memasak. Snapshot ini berisi 142 resep. Sebagian foto masih memakai ilustrasi sementara.
 - **Pemindai bahan.** Ambil foto dengan kamera atau pilih gambar. Periksa label dan kotak deteksi sebelum meminta rekomendasi. Bahan juga bisa ditambahkan atau dihapus secara manual.
 - **Chef SikulKas.** Tanyakan menu berdasarkan stok, batas waktu, atau jumlah porsi. Jawaban yang bersumber langsung dari katalog diberi label.
-- **Akun dan favorit.** Favorit tamu tersimpan di peramban. Setelah masuk, pengguna dapat menyinkronkan favorit dan mengelola profil.
+- **Akun dan favorit.** Favorit tersimpan di akun masing-masing. Jika tamu memilih resep untuk disimpan, aplikasi membuka formulir masuk dan melanjutkan penyimpanan setelah login.
 - **Portal Admin.** Administrator mengelola resep dan pengguna serta memantau status layanan AI. Server memeriksa peran pengguna saat mengakses fungsi admin.
 
 ## Pratinjau
@@ -216,6 +216,7 @@ python -B -m unittest discover -s tests
 python -B tests/auth_flow.py
 python -B tests/auth_browser.py
 python -B tests/catalog_browser.py
+python -B tests/favorites_browser.py
 python -B tests/chef_browser.py
 ```
 

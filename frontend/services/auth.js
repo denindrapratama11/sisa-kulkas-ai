@@ -103,6 +103,7 @@ function bindAuthForm(form,navigate,signal) {
     });
   }
 
+  let account;
   async function send(data) {
     if (resetToken) data.set('token',resetToken);
     const response=await sessionPost(form.action,{signal,body:data,headers:{Accept:'application/json'}});
@@ -122,6 +123,7 @@ function bindAuthForm(form,navigate,signal) {
       if (remember.checked) localStorage.setItem(emailKey,data.get('email'));
       else localStorage.removeItem(emailKey);
     } catch { /* An optional preference must not block login. */ }
+    account=result.user;
     return result.redirect || 'recipes.html';
   }
 
@@ -149,7 +151,9 @@ function bindAuthForm(form,navigate,signal) {
           document.head.appendChild(rule);
           await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
         }
-        navigate(destination);
+        if (signal?.aborted) return;
+        if (account) window.accountUpdates?.postMessage('changed');
+        await navigate(destination,account);
       }
     } catch {
       statusLine.textContent = 'Layanan akun belum dapat dihubungi. Silakan coba lagi.';
