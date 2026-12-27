@@ -20,8 +20,28 @@ if (stripos($_SERVER['CONTENT_TYPE']??'','multipart/form-data')===0) {
 }
 if (array_intersect(['id','user_id','role'],array_keys($input))) reject(422);
 $action=field($input,'action');
-if (!in_array($action,['profile','password'],true)) reject(422);
+if (!in_array($action,['profile','password','notifications','cooking'],true)) reject(422);
 throttle('profile',(string)$id,20,600);
+if ($action==='notifications') {
+    $prefs=[];
+    foreach(PROFILE_ALERTS as $key) $prefs[$key]=field($input,$key)==='1';
+    profileOptions($id,$action,$prefs);
+    respond(200,['success'=>true]);
+}
+if ($action==='cooking') {
+    $categories=$input['categories']??[];
+    $avoid=$input['avoid']??[];
+    $heat=field($input,'heat');
+    if (!is_array($categories) || !is_array($avoid) || count($avoid)>20 ||
+        !in_array($heat,array_merge([''],PROFILE_HEAT),true)) reject(422);
+    foreach ($categories as $item) if (!in_array($item,PROFILE_CATEGORIES,true)) reject(422);
+    foreach ($avoid as $item) {
+        if (!is_string($item) || !preg_match("/^[\p{L}\p{N}][\p{L}\p{N} .'-]{0,39}$/uD",$item))
+            reject(422,'Periksa nama bahan yang dihindari.');
+    }
+    profileOptions($id,$action,['categories'=>array_values(array_unique($categories)),'heat'=>$heat,'avoid'=>array_values(array_unique($avoid))]);
+    respond(200,['success'=>true]);
+}
 $email=$action==='profile'?emailField($input):$user['email'];
 $changingEmail=$email!==$user['email'];
 $secretChange=$changingEmail || $action==='password';
@@ -45,6 +65,9 @@ if ($action==='password') {
     $_SESSION['binding']=hash('sha256',$newHash);
 } else {
     $name=trim(field($input,'name',400));
+    $phone=trim(field($input,'phone',30));
+    if ($phone!=='' && !preg_match('/^\+?[0-9]{8,15}$/D',str_replace([' ','-'],'',$phone)))
+        reject(422,'Masukkan nomor telepon dengan 8–15 digit.');
     if ($name==='' || mb_strlen($name)>100 || preg_match('/[<>[:cntrl:]]/u',$name))
         reject(422,'Periksa nama lengkapmu.');
     $remove=($input['remove']??'')==='1';
@@ -64,6 +87,7 @@ if ($action==='password') {
         if ($changingEmail && !$update->rowCount()) throw new RuntimeException();
         if ($tmp && !rename($tmp,$path)) throw new RuntimeException();
         if (!$tmp && $remove && is_file($path) && !unlink($path)) throw new RuntimeException();
+        if (isset($input['phone'])) profileOptions($id,'contact',['phone'=>$phone]);
         $pdo->commit();
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) $pdo->rollBack();
@@ -75,7 +99,7 @@ if ($action==='password') {
     $_SESSION['user_email']=$email;
 }
 if ($secretChange) {
-    securityStore()->prepare('DELETE FROM recovery WHERE uid=?')->execute([$id]);
+    $pdo->prepare('DELETE FROM auth_recovery WHERE uid=?')->execute([$id]);
     session_regenerate_id(true);
     unset($_SESSION['csrf']);
 }

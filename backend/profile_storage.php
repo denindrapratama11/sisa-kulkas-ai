@@ -4,6 +4,28 @@ function profilePhoto(int $id): string {
     return $dir.'/'.hash('sha256','avatar:'.$id).'.jpg';
 }
 
+const PROFILE_CATEGORIES=['Lauk Utama','Sup & Kuah','Tumisan','Gorengan','Sambal & Pelengkap'];
+const PROFILE_HEAT=['Tidak Pedas','Ringan','Sedang','Pedas'];
+const PROFILE_ALERTS=['new_recipe','recommendation','reminder','app','email_alert'];
+
+function profileOptions(int $id,string $group,?array $data=null): array {
+    $dir=dirname(profilePhoto($id));
+    $path=$dir.'/'.hash('sha256',$group.':'.$id).'.json';
+    if ($data===null) {
+        if (!is_file($path)) return [];
+        $result=json_decode(file_get_contents($path),true);
+        if (!is_array($result)) reject(503);
+        return $result;
+    }
+    if (!is_dir($dir) && !mkdir($dir,0700,true) && !is_dir($dir)) reject(503);
+    $tmp=tempnam($dir,'prefs-');
+    if (!$tmp || file_put_contents($tmp,json_encode($data,JSON_THROW_ON_ERROR))===false || !rename($tmp,$path)) {
+        if ($tmp && is_file($tmp)) unlink($tmp);
+        throw new RuntimeException('Gagal menyimpan pengaturan.');
+    }
+    return $data;
+}
+
 function preparePhoto(array $upload,string $path): string {
     $file=$upload['tmp_name']??'';
     if (($upload['error']??null)!==UPLOAD_ERR_OK || !is_uploaded_file($file)

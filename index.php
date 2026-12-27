@@ -16,9 +16,9 @@
     </a>
     <nav aria-label="Navigasi utama">
       <a href="frontend/views/recipes.html">Beranda</a>
-      <button data-info="Ketik bahan yang kamu punya di kolom pencarian katalog. Pilih resep yang cocok, lalu buka Lihat Cara Memasak untuk mengikuti langkahnya.">Cara Kerja</button>
-      <button data-info="Cari resep berdasarkan bahan, pilih kategori masakan, dan lihat tips pengganti bahan di detail resep.">Fitur</button>
-      <button data-info="Sisa Kulkas membantu kamu mengolah bahan yang sudah ada di rumah menjadi masakan Nusantara agar lebih sedikit makanan terbuang.">Tentang Kami</button>
+      <a href="#cara" data-info="cara">Cara Kerja</a>
+      <a href="#fitur" data-info="fitur">Fitur</a>
+      <a href="#tentang" data-info="tentang">Tentang Kami</a>
     </nav>
   </header>
   <main>
@@ -55,11 +55,38 @@
       </div>
     </div>
   </main>
-  <dialog aria-labelledby="info-title">
-    <h2 id="info-title"></h2>
-    <p></p>
-    <form method="dialog"><button>Tutup</button></form>
-  </dialog>
+  <section id="info" aria-labelledby="info-title" hidden></section>
+  <template id="cara">
+    <h2 id="info-title" tabindex="-1">Cara Kerja <span>SisaKulkas</span></h2>
+    <p>Dari bahan di kulkas jadi masakan dalam tiga langkah.</p>
+    <ol class="steps">
+      <li><div class="picture scan"></div><strong>Foto bahanmu</strong>Ambil foto atau unggah gambar bahan yang kamu punya.</li>
+      <li><div class="picture choose"></div><strong>Pilih Resep</strong>Cek bahan yang terdeteksi, lalu pilih resep yang cocok.</li>
+      <li><div class="picture cook"></div><strong>Mulai Memasak</strong>Ikuti takaran dan langkah memasak di resep pilihanmu.</li>
+    </ol>
+    <a class="cta" href="frontend/views/recipes.html#unggah">Coba Sekarang →</a>
+  </template>
+  <template id="fitur">
+    <h2 id="info-title" tabindex="-1">Fitur <span>SisaKulkas</span></h2>
+    <p>Temukan ide masak, simpan resep, dan tanyakan langsung ke Chef AI.</p>
+    <div class="feature-links">
+      <a href="frontend/views/recipes.html#unggah"><span><strong>Pemindai Bahan</strong>Kenali bahan dari foto dan dapatkan rekomendasi resep.</span><span class="picture scan"></span></a>
+      <a href="frontend/views/recipes.html"><span><strong>Kumpulan Resep</strong>Cari resep Nusantara berdasarkan bahan atau kategori.</span><span class="picture choose"></span></a>
+      <a href="frontend/views/recipes.html#favorit"><span><strong>Resep Favorit</strong>Simpan resep pilihanmu agar mudah ditemukan lagi.</span><span class="picture favorite"></span></a>
+      <a href="frontend/views/recipes.html#chef"><span><strong>Chef AI</strong>Tanya soal cara memasak atau bahan pengganti.</span><span class="picture chef"></span></a>
+    </div>
+  </template>
+  <template id="tentang">
+    <div class="about">
+      <div class="picture kitchen" role="img" aria-label="Memasak sayuran di dapur"></div>
+      <div>
+        <h2 id="info-title" tabindex="-1">Masak dari<br><span>yang ada</span></h2>
+        <p>Kami membuat SisaKulkas untuk menjawab pertanyaan sederhana.<br>Apa yang bisa dimasak dari bahan yang ada di rumah?</p>
+        <p>Lewat pemindai bahan dan resep Nusantara, kami ingin membantumu merencanakan menu, menghemat belanja, dan mengurangi makanan yang terbuang.</p>
+        <a class="cta" href="frontend/views/recipes.html">Jelajahi Resep →</a>
+      </div>
+    </div>
+  </template>
   <script>
     const gallery = document.querySelector('.gallery');
     // Two equal runs keep the halfway point identical to the first frame.
@@ -69,14 +96,25 @@
     }
     gallery.classList.add('ready');
 
-    const info = document.querySelector('dialog');
-    for (const button of document.querySelectorAll('[data-info]')) {
-      button.addEventListener('click', () => {
-        info.querySelector('h2').textContent = button.textContent;
-        info.querySelector('p').textContent = button.dataset.info;
-        info.showModal();
-      });
+    const info = document.getElementById('info');
+    const links = document.querySelectorAll('[data-info]');
+    function showPage() {
+      const active = Array.from(links).find(link => link.hash === location.hash);
+      for (const link of links) {
+        if (link === active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+      document.querySelector('main').hidden = !!active;
+      info.hidden = !active;
+      info.replaceChildren();
+      if (active) {
+        info.append(document.getElementById(active.dataset.info).content.cloneNode(true));
+        info.querySelector('h2').focus({preventScroll:true});
+      }
+      window.scrollTo({top:0,behavior:'instant'});
     }
+    window.addEventListener('hashchange', showPage);
+    showPage();
   </script>
 </body>
 </html>

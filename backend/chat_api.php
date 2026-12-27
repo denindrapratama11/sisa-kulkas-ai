@@ -29,6 +29,8 @@ if ($stream) {
     header('X-Accel-Buffering: no');
     while (ob_get_level()>0 && @ob_end_flush()) {}
 }
+$memory=$input['memory']??null;
+if ($memory!==null && (!is_array($memory) || strlen(json_encode($memory))>8192)) reject(422);
 $port = (int)(getenv('SK_AI_PORT') ?: 8001);
 $ch = curl_init("http://127.0.0.1:$port/api/chat");
 $buffer = $reply = '';
@@ -37,7 +39,7 @@ curl_setopt_array($ch,[
     CURLOPT_POST=>true, CURLOPT_CONNECTTIMEOUT=>2, CURLOPT_TIMEOUT=>27,
     CURLOPT_PROXY=>'', CURLOPT_FAILONERROR=>true,
     CURLOPT_HTTPHEADER=>['Content-Type: application/json','X-Chef-Service: php'],
-    CURLOPT_POSTFIELDS=>json_encode(['message'=>$message,'history'=>$turns,'ingredients'=>array_values($ingredients)]),
+    CURLOPT_POSTFIELDS=>json_encode(['message'=>$message,'history'=>$turns,'ingredients'=>array_values($ingredients),'memory'=>$memory]),
     CURLOPT_WRITEFUNCTION=>function($ch,$chunk) use (&$buffer,&$reply,&$final,$stream){
         $buffer.=$chunk;
         while (($end=strpos($buffer,"\n"))!==false) {
@@ -69,6 +71,7 @@ if (!$ok || empty($final['done']) || trim($reply)==='') {
     exit;
 }
 $result=['success'=>true,'source'=>$final['source'],'recommended_recipes'=>$final['recommended_recipes']];
+$result['memory']=$final['memory']??null;
 if ($stream) {
     echo json_encode($result+['done'=>true])."\n";
 } else {

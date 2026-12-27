@@ -5,6 +5,7 @@ const icons = {
   check:'M4 12l5 5L20 6',
   expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
   share:'M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2',
+  shareRecipe:'M8 11l8-5M8 13l8 5M8 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
   star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z',
   settings:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm6 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
   profile:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4.5 21a7.5 6 0 0 1 15 0',
@@ -71,6 +72,14 @@ async function api(path, data) {
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+// Fetch grid photos a little before they scroll into view.
+const gridPhotos = new IntersectionObserver(entries=>{
+  for (const {target,isIntersecting} of entries) {
+    if (!isIntersecting || !target.isConnected) continue;
+    target.src = target.dataset.src;
+    gridPhotos.unobserve(target);
+  }
+}, {rootMargin:'480px 0px'});
 const reveal = new IntersectionObserver(entries=>{
   let order = 0;
   for (const {target,isIntersecting} of entries) {
@@ -275,6 +284,7 @@ function showIngredients(){
   }).join('');
   drawLabels();
   $('#scan-message').textContent=ingredients.size?'':candidates?'Belum ada bahan yang terlihat. Coba naikkan kepekaan, ganti foto, atau tambahkan bahan sendiri.':'Tambahkan bahan untuk mencari resep.';
+  if(ingredients.size>30) $('#scan-message').textContent='Pilih maksimal 30 bahan untuk bertanya kepada Chef AI.';
   render();
 }
 $('#chips').onclick=e=>{
@@ -362,14 +372,16 @@ function render() {
   const favorites = !!user && location.hash === '#favorit';
   const scanning = !!user && location.hash === '#unggah';
   const chatting = !!user && location.hash === '#chef';
-  $('#chef').hidden=!chatting;
+  $('#chef').hidden=!chatting && !$('#chef').closest('dialog[open]');
   $('main>header').hidden=chatting;
   $('.skip').textContent=chatting?'Langsung ke pesan':'Langsung ke resep';
-  const term = query.value.trim().toLowerCase();
+  const term = query.value.trim().replace(/\s+/g, ' ').toLowerCase();
   const showingUpload = scanning && !term;
   $('.skip').onclick=e=>{if(scanning || favorites){e.preventDefault();(showingUpload?$('#choose').hidden?$('#camera'):$('#choose'):$('#koleksi')).focus();}};
   if (!showingUpload) stopCamera();
   $('#scanner').hidden=!showingUpload;
+  $('#ask-chef').hidden=location.hash==='#chef' || !!window.frameElement;
+  $('#ask-chef').disabled=showingUpload && ingredients.size>30;
   if(chatting) $('.skip').onclick=e=>{e.preventDefault();$('#chef textarea')?.focus();};
   $('#intro').hidden = chatting || scanning || favorites || !!term;
   $('#koleksi').hidden = chatting || (showingUpload && !ingredients.size);
@@ -387,11 +399,12 @@ function render() {
   });
   document.querySelectorAll('[data-key]').forEach(btn => btn.setAttribute('aria-pressed',btn.dataset.key === category));
   const scores=new Map();
+  const total=showingUpload ? new Set([...ingredients].map(ingredientKey)).size : 0;
   const matches = recipes.filter(r => {
     if (showingUpload) {
 
-      const {matched,percentage}=ingredientMatch(r);
-      scores.set(r,percentage/100);
+      const {matched,missing}=ingredientMatch(r);
+      scores.set(r,{hits:matched.length,needed:missing.length});
       return matched.length>0;
     }
     if (favorites && !saved.has(String(r.id))) return false;
@@ -399,26 +412,34 @@ function render() {
     if (category && category !== 'meat' && r.category !== category) return false;
     return [r.title,r.category,...r.main_ingredients,...(r.seasonings || [])].join(' ').toLowerCase().includes(term);
   });
-  if(showingUpload) matches.sort((a,b)=>scores.get(b)-scores.get(a));
+  if(showingUpload && matches.length){
+    matches.sort((a,b)=>scores.get(b).hits-scores.get(a).hits || scores.get(a).needed-scores.get(b).needed);
+    const best=scores.get(matches[0]).hits;
+    $('#sub').textContent=best===total
+      ? 'Resep yang memakai semua bahan pilihanmu tampil lebih dulu.'
+      : `Belum ada resep yang memakai semua bahan. Pilihan teratas memakai ${best} dari ${total} bahanmu.`;
+  }
   const empty = favorites && !saved.size ? '' : showingUpload ? 'Belum ada resep yang cocok. Coba tambahkan bahan lain.' : 'Tidak ada resep yang cocok. Coba bahan atau kategori lain.';
   statusLine.textContent = [warning,loading ? 'Memuat resep…' : matches.length ? '' : empty].filter(Boolean).join(' ');
+  gridPhotos.disconnect();
   for (const card of grid.children) reveal.unobserve(card);
   grid.innerHTML = matches.map(r => {
     const title = escapeHTML(r.title), id = escapeHTML(r.id);
     return `<article>
       <div class="cover">
-        <img src="${image(r)}" alt="" width="617" height="406" loading="lazy">
+        <img data-src="${escapeHTML(image(r))}" alt="" width="617" height="406" decoding="async">
         <button class="heart" data-save="${id}" aria-label="Favoritkan ${title}" aria-pressed="${saved.has(String(r.id))}"><i data-icon="heart">${icon('heart')}</i></button>
         <span class="time"><i>${icon('clock')}</i>${escapeHTML(r.prep_time_minutes)} menit</span>
       </div>
       <div class="details">
         <h3>${title}</h3>
         <p>${escapeHTML(r.main_ingredients.slice(0,favorites ? 5 : 3).join(', '))}</p>
-        <div class="meta"><span>${showingUpload ? Math.round(scores.get(r)*100)+'% cocok' : escapeHTML(r.difficulty || 'Kesulitan belum dinilai')}</span>
+        <div class="meta"><span>${showingUpload ? scores.get(r).hits+' dari '+total+' bahan' : escapeHTML(r.difficulty || 'Kesulitan belum dinilai')}</span>
           <button data-detail="${id}" aria-label="Lihat Resep ${title}">Lihat Resep <i data-icon="arrow">${icon('arrow')}</i></button>
         </div>
       </div></article>`;
   }).join('');
+  for (const photo of grid.querySelectorAll('img[data-src]')) gridPhotos.observe(photo);
   if (!term) for (const card of grid.children) reveal.observe(card);
 }
 
@@ -429,20 +450,15 @@ function show(title, html) {
   dialog.scrollTop = 0;
   $('.close').focus();
 }
-const alternatives = {
-  kangkung:'bayam, sawi hijau, atau pokcoy', ayam:'tahu, tempe, bakso sapi, atau sosis',
-  terasi:'saus tiram atau kecap asin dan kaldu udang', kubis:'sawi putih atau kol ungu', wortel:'labu siam atau buncis'
-};
+function ingredientKey(name){
+  const aliases={toge:'tauge',kubis:'kol',cabe:'cabai','daging ayam':'ayam','telur ayam':'telur',mie:'mi'};
+  return name.trim().replace(/\s+/g, ' ').toLowerCase().replace(/\b(toge|kubis|cabe|daging ayam|telur ayam|mie)\b/g,key=>aliases[key]);
+}
 function ingredientMatch(recipe){
-  const aliases={toge:'tauge',kubis:'kol',cabe:'cabai','daging ayam':'ayam'};
-  const tokens=value=>(aliases[value.toLowerCase().trim()]||value.toLowerCase().trim()).split(/\s+/);
-  const available=[...ingredients].map(tokens);
-  const tags=recipe.ingredient_tags;
-  const matched=tags.filter(tag=>{
-    const words=tokens(tag);
-    return available.some(item=>words.every(w=>item.includes(w)) || item.every(w=>words.includes(w)));
-  });
-  return {matched,missing:tags.filter(tag=>!matched.includes(tag)),percentage:Math.round(100*matched.length/tags.length)};
+  const available=new Set([...ingredients].map(ingredientKey));
+  const tags=[...new Set(recipe.ingredient_tags.map(ingredientKey))];
+  const matched=tags.filter(tag=>available.has(tag));
+  return {matched,missing:tags.filter(tag=>!available.has(tag)),percentage:Math.round(100*matched.length/tags.length)};
 }
 const recipePage = $('#recipe-page');
 const homeTitle = document.title;
@@ -481,6 +497,8 @@ function routeRecipe() {
   recipePage.classList.add('closing');
   closeTimer=setTimeout(()=>{
     recipePage.close();
+    if(recipePage.contains($('#ask-chef'))) $('#home').append($('#ask-chef'));
+    $('#ask-chef').hidden=location.hash==='#chef' || !!window.frameElement;
     recipePage.replaceChildren();
     document.title=homeTitle;
     if(origin?.hash===location.hash){
@@ -566,6 +584,7 @@ function amount(item,ratio) {
 }
 
 function showRecipe(r,origin) {
+  const shortcut=$('#ask-chef');
   recipePage.origin=origin;
   recipePage.dataset.id=r?.id||'';
   recipePage.classList.remove('closing');
@@ -576,20 +595,15 @@ function showRecipe(r,origin) {
     <img alt="Sisa Kulkas" src="${$('.brand img').src}"><button id="recipe-close" aria-label="Tutup resep"><i>${icon('close')}</i></button></div>`;
   $('#recipe-back').onclick=$('#recipe-close').onclick=dismissRecipe;
   if(!recipePage.open) recipePage.showModal();
+  if(!window.frameElement){
+    shortcut.hidden=false;
+    recipePage.append(shortcut);
+  }
   if (!r) {
     recipePage.insertAdjacentHTML('beforeend','<h1 id="recipe-name">'+(warning?'Katalog belum terhubung. Coba muat ulang.':'Resep tidak ditemukan.')+'</h1>');
     return;
   }
   const score=origin?.hash==='#unggah' && ingredients.size?ingredientMatch(r):null;
-  const swaps = r.substitutions?.length
-    ? r.substitutions.map(s=>s.ingredient+' bisa diganti dengan '+s.alternatives.join(' atau ')+'.')
-    : r.main_ingredients.filter(x=>alternatives[x.toLowerCase()]).map(x=>x+' bisa diganti dengan '+alternatives[x.toLowerCase()]+'.');
-  const nutrition=[r.calories!=null && r.calories+' kkal',r.protein && r.protein+' protein'].filter(Boolean);
-  if(nutrition.length){
-    if(r.nutrition_basis) nutrition.push(r.nutrition_basis);
-    if(!r.nutrition_basis || !r.nutrition_source) nutrition.push('Gizi belum terverifikasi');
-    if(r.nutrition_source) nutrition.push('Sumber: '+r.nutrition_source);
-  }
   const esc=escapeHTML;
   const items=[];
   const labels={main:'Bahan Utama',aromatics:'Bumbu Aromatik (Cemplung)',ground_spices:'Bumbu Halus',seasonings:'Bumbu Pelengkap',extras:'Bahan Tambahan'};
@@ -603,16 +617,27 @@ function showRecipe(r,origin) {
   }).join('');
   const note=(title,lines)=>lines?.length?`<section><h2>${title}</h2>${lines.map(line=>'<p>'+esc(line)+'</p>').join('')}</section>`:'';
   const base=Number(r.servings);
-  const stat=(name,text)=>text?`<span><i>${icon(name)}</i>${esc(text)}</span>`:'';
+  const stat=(name,text,label)=>text?`<span><i>${icon(name).repeat(name==='chef'?2:1)}</i>${esc(text)}<small>${label}</small></span>`:'';
+  const rating=Number(r.rating);
+  const stars=rating>0 && rating<=5
+    ? `<span class="recipe-rating"><i style="--score:${rating*20}%">${icon('star').repeat(5)}</i>${rating.toLocaleString('id-ID')}</span>` : '';
   recipePage.insertAdjacentHTML('beforeend',`<div class="recipe-body"><div class="recipe-columns">
-    <div class="recipe-side"><button class="recipe-photo" aria-label="Perbesar foto"><img src="${esc(image(r))}" alt="${esc(r.title)}"><i>${icon('expand')}</i></button><div class="recipe-notes">${note('Tips memasak',r.cooking_tips)}${note('Alternatif bahan',swaps)}${note('Informasi nutrisi',nutrition)}</div></div>
+    <div class="recipe-side"><button class="recipe-photo" aria-label="Perbesar foto"><img src="${esc(image(r))}" alt="${esc(r.title)}"><i>${icon('expand')}</i></button></div>
     <div class="recipe-copy">
       <span class="recipe-category">${esc(r.category)}</span><h1 id="recipe-name" tabindex="-1">${esc(r.title)}</h1>
       ${r.description?'<p>'+esc(r.description)+'</p>':''}
-      <div class="recipe-stats">${stat('clock',r.prep_time_minutes && r.prep_time_minutes+' menit')}${stat('chef',r.difficulty)}${base?'<span><i>'+icon('soup')+'</i><span id="portion-stat">'+base+' porsi</span></span>':''}${r.calories!=null && r.nutrition_basis && r.nutrition_source?stat('leaf',r.calories+' kkal · '+r.nutrition_basis):''}${stat('star',r.rating)}</div>
-      ${base>0?`<div class="serving"><div><button aria-label="Kurangi porsi" id="minus">−</button><output aria-live="polite">${base} Porsi</output><button aria-label="Tambah porsi" id="plus">+</button></div><button id="restore">Reset</button></div>`:''}
+      <div class="recipe-stats">
+        ${stat('clock',r.prep_time_minutes && r.prep_time_minutes+' Menit','Waktu Masak')}
+        ${stat('chef',r.difficulty,'Tingkat Kesulitan')}
+        ${base>0?`<span class="serving"><i>${icon('profile')}</i>
+          <span class="portion-controls"><button aria-label="Kurangi porsi" id="minus">−</button>
+          <output id="portion-stat" aria-label="Jumlah porsi" aria-live="polite">${base}</output>
+          <button aria-label="Tambah porsi" id="plus">+</button></span><small>Porsi Saji</small></span>`:''}
+        ${stars}
+      </div>
+      ${base>0?`<button id="restore" hidden>Kembali ke ${base} porsi</button>`:''}
       <div class="recipe-actions"><button class="outline" data-save="${esc(r.id)}" aria-pressed="${saved.has(String(r.id))}"><i>${icon('heart')}</i><span>${saved.has(String(r.id))?'Tersimpan':'Simpan'}</span></button>
-      <button class="outline" id="share-recipe"><i>${icon('share')}</i>Bagikan</button></div>
+      <button class="outline" id="share-recipe"><i>${icon('shareRecipe')}</i>Bagikan</button></div>
       <div id="recipe-feedback" role="status"></div>
       ${score?note('Bahan tersedia ('+score.percentage+'% cocok)',[score.matched.join(', ')||'Belum ada','Bahan yang kurang: '+(score.missing.join(', ')||'Semua bahan tersedia')]):''}
       <section class="prep"><h2>Persiapan Bahan</h2><button id="clear-prep">Reset checklist</button><output></output><div class="track"><i></i></div></section>${groups}
@@ -621,6 +646,12 @@ function showRecipe(r,origin) {
       <button id="method-next" class="solid"><span>Selanjutnya</span><i></i></button>
     </section>
     </div>`);
+  const body = recipePage.querySelector('.recipe-body');
+  const method = body.querySelector('.method');
+  method.querySelector('h2').textContent = 'Cara Membuat';
+  method.querySelector('ol').after(method.querySelector('output'), method.querySelector('.track'));
+  body.append(body.querySelector('.prep'), $('#recipe-close'));
+  $('#recipe-name').focus({preventScroll:true});
   recipeInteractions(r);
   if(base>0){
     const output=$('.serving output');
@@ -628,10 +659,9 @@ function showRecipe(r,origin) {
     function change(n){
       const delta=n-count;
       count=Math.max(1,n);
-      output.textContent=count+' Porsi';
-      $('#portion-stat').textContent=count+' porsi';
+      output.textContent=count;
       $('#minus').disabled=count===1;
-      $('#restore').disabled=count===base;
+      $('#restore').hidden=count===base;
       recipePage.querySelectorAll('.measure').forEach((el,i)=>{
         const next=amount(items[i],count/base);
         if(el.textContent===next) return;
@@ -991,30 +1021,7 @@ async function init() {
   if (!catalog.value) warning='Katalog belum terhubung.';
   user = session.value?.user;
   if (user) {
-    $('#account').innerHTML = `<details id="profile-menu">
-      <summary aria-label="Menu profil" title="Menu profil">${user.has_photo?'<img src="/backend/profile.php" alt="">':escapeHTML(([...user.name.trim()][0]||'?').toUpperCase())}</summary>
-      <div>
-        <div class="owner"><strong>${escapeHTML(user.name)}</strong><small>${escapeHTML(user.email)}</small></div>
-        <a href="dashboard.php"><i>${icon('profile')}</i>Profil Saya</a>
-        <a href="dashboard.php#pengaturan"><i>${icon('settings')}</i>Pengaturan Akun</a>
-        <a href="#favorit"><i>${icon('heart')}</i>Resep Favorit</a>
-        ${user.role==='admin'?'<a href="admin.php">Portal Admin</a>':''}
-        <a href="/backend/logout.php"><i>${icon('logout')}</i>Keluar</a>
-      </div>
-    </details>`;
-    const profile=$('#profile-menu');
-    profile.querySelector('div').addEventListener('click',e=>{
-      if(e.target.closest('a')) profile.open=false;
-    });
-    const closeOutside=e=>{if(!profile.contains(e.target)) profile.open=false;};
-    document.addEventListener('click',closeOutside);
-    document.addEventListener('focusin',closeOutside);
-    profile.addEventListener('keydown',e=>{
-      if(e.key==='Escape' && profile.open){
-        profile.open=false;
-        profile.querySelector('summary').focus();
-      }
-    });
+    $('#account').innerHTML = `<a id="profile-menu" href="dashboard.php" aria-label="Profil Saya" title="Profil Saya">${user.has_photo?'<img src="/backend/profile.php" alt="">':escapeHTML(([...user.name.trim()][0]||'?').toUpperCase())}</a>`;
     const owner=user;
     checkExpiry(session.value.expires_in);
     try {

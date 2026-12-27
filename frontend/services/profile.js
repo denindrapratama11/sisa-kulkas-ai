@@ -26,14 +26,20 @@ function verifyEmail(){
   if(same) fields.current.value='';
 }
 function route(){
-  const tab=['#pengaturan','#keamanan'].includes(location.hash)?location.hash:'#profil';
-  document.querySelectorAll('nav a').forEach(link=>{
-    if(link.hash===tab) link.setAttribute('aria-current','page');
-    else link.removeAttribute('aria-current');
-  });
-  get('info').hidden=tab!=='#profil';
-  get('settings').hidden=tab!=='#pengaturan';
-  get('security').hidden=tab!=='#keamanan';
+  const id=location.hash.slice(1);
+  const panel=get(id==='pengaturan'?'editor':id);
+  for(const open of document.querySelectorAll('.panel[open]')) if(open!==panel) open.close();
+  if(!panel?.matches('dialog.panel') || panel.open) return;
+  panel.querySelector('form')?.reset();
+  if(panel===editor) {
+    showPhoto(original);
+    verifyEmail();
+  }
+  if(id==='masakan') renderFoods(JSON.parse(tags.dataset.items));
+  const form=panel.querySelector('form');
+  if(form) feedback(form,'');
+  panel.showModal();
+  panel.scrollTop=0;
   password.reset();
   strength();
   feedback(password,'');
@@ -46,19 +52,45 @@ function hideSecrets(){
   });
 }
 const editor=get('editor');
-get('edit').onclick=get('avatar-camera').onclick=get('manage').onclick=()=>{
-  personal.reset();
-  showPhoto(original);
-  verifyEmail();
-  feedback(personal,'');
-  editor.showModal();
-};
-get('cancel').onclick=()=>editor.close();
-editor.onclose=()=>{
-  personal.reset();
-  hideSecrets();
-  showPhoto(original);
-};
+get('avatar-camera').onclick=()=>location.hash='pengaturan';
+const tags=get('food-tags'), ingredient=get('avoid');
+let foods=[];
+function renderFoods(items){
+  foods=items;
+  tags.replaceChildren();
+  for(const item of foods){
+    const remove=document.createElement('button');
+    remove.type='button';
+    remove.textContent=item+' ×';
+    remove.setAttribute('aria-label','Hapus '+item);
+    remove.onclick=()=>renderFoods(foods.filter(v=>v!==item));
+    tags.append(remove);
+  }
+}
+function addFood(){
+  const value=ingredient.value.trim();
+  if(!value) return true;
+  if(!/^[\p{L}\p{N}][\p{L}\p{N} .'-]{0,39}$/u.test(value) || foods.length>=20){
+    feedback(ingredient.form,'Periksa nama bahan. Maksimal 20 bahan.',true);
+    return false;
+  }
+  if(!foods.some(v=>v.toLowerCase()===value.toLowerCase())) renderFoods([...foods,value]);
+  ingredient.value='';
+  feedback(ingredient.form,'');
+  return true;
+}
+get('add-food').onclick=addFood;
+ingredient.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addFood();}};
+for(const panel of document.querySelectorAll('dialog.panel')){
+  panel.setAttribute('aria-label',panel.querySelector('h2').textContent);
+  panel.querySelectorAll('.cancel,.back').forEach(b=>b.onclick=()=>panel.close());
+  panel.onclose=()=>{
+    if(!document.querySelector('.panel[open]')) history.replaceState(null,'',location.pathname+location.search);
+    panel.querySelector('form')?.reset();
+    hideSecrets();
+    if(panel===editor) showPhoto(original);
+  };
+}
 fields.email.oninput=verifyEmail;
 get('pick').onclick=()=>get('photo').click();
 get('photo').onchange=e=>{
@@ -93,13 +125,16 @@ function strength(){
   password.querySelector('.strength span').textContent=['Minimal 8 karakter','Terlalu pendek','Cukup','Baik','Kuat'][score];
 }
 password.elements.password.oninput=strength;
-for(const form of [personal,password]){
+for(const form of document.querySelectorAll(".panel form")){
   form.onsubmit=async e=>{
     e.preventDefault();
     if(form===personal && !fields.namedItem('name').value.trim()) return feedback(form,'Masukkan nama lengkap.',true);
     if(form===password && password.elements.confirm.value!==password.elements.password.value)
       return feedback(form,'Konfirmasi kata sandi belum sama.',true);
+    const cooking=form===ingredient.form;
+    if(cooking && !addFood()) return;
     const data=new FormData(form);
+    if(cooking) foods.forEach(item=>data.append('avoid[]',item));
     const buttons=[...form.querySelectorAll('button')];
     buttons.forEach(b=>b.disabled=true);
     feedback(form,'Menyimpan…');
@@ -111,6 +146,10 @@ for(const form of [personal,password]){
         try{sessionStorage.setItem('profileSaved',document.body.dataset.user);}catch{}
         history.scrollRestoration='manual';
         location.reload();
+      }else if(form!==password){
+        for(const input of form.querySelectorAll('input[type=checkbox],input[type=radio]')) input.defaultChecked=input.checked;
+        if(cooking) tags.dataset.items=JSON.stringify(foods);
+        feedback(form,'Preferensi tersimpan.');
       }else{
         password.reset();
         hideSecrets();

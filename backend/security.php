@@ -114,26 +114,13 @@ function requireAccount(bool $admin=false, bool $page=false): array {
     return $account;
 }
 
-// Short-lived throttle counters and reset digests, outside the public directory.
-function securityStore(): PDO {
-    static $store;
-    if ($store) return $store;
-    $dir=getenv('SK_STATE_DIR') ?: sys_get_temp_dir().'/sk-'.hash('sha256',__DIR__);
-    if (!is_dir($dir) && !mkdir($dir,0700,true) && !is_dir($dir)) reject(503);
-    $store=new PDO('sqlite:'.$dir.'/auth.sqlite',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
-    $store->exec('PRAGMA busy_timeout=3000');
-    $store->exec('CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, hits INTEGER, expiry INTEGER)');
-    $store->exec('CREATE TABLE IF NOT EXISTS recovery (digest TEXT PRIMARY KEY, uid INTEGER UNIQUE, binding TEXT, expiry INTEGER)');
-    return $store;
-}
-
 function throttle(string $scope,string $key,int $max,int $seconds=600): void {
-    $db=securityStore();
+    global $pdo;
     $id=hash('sha256',$scope.'|'.$key);
-    $db->prepare('DELETE FROM limits WHERE expiry<=?')->execute([time()]);
-    $db->prepare('INSERT INTO limits VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET hits=hits+1')
+    $pdo->prepare('DELETE FROM auth_limits WHERE expiry<=?')->execute([time()]);
+    $pdo->prepare('INSERT INTO auth_limits (key_hash,hits,expiry) VALUES(?,1,?) ON DUPLICATE KEY UPDATE hits=hits+1')
        ->execute([$id,time()+$seconds]);
-    $stmt=$db->prepare('SELECT hits,expiry FROM limits WHERE key=?');
+    $stmt=$pdo->prepare('SELECT hits,expiry FROM auth_limits WHERE key_hash=?');
     $stmt->execute([$id]);
     $limit=$stmt->fetch();
     if ($limit && $limit['hits']>$max) {

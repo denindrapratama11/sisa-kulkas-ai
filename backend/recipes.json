@@ -1,113 +1,5 @@
 [
     {
-        "id": 1,
-        "title": "Tumis Kangkung Terasi Gurih",
-        "category": "Aneka Tumisan",
-        "prep_time_minutes": 15,
-        "calories": 120,
-        "protein": "4g",
-        "servings": 2,
-        "difficulty": "Mudah",
-        "main_ingredients": [
-            "kangkung",
-            "cabai merah",
-            "bawang putih",
-            "bawang merah"
-        ],
-        "seasonings": [
-            "terasi bakar",
-            "garam",
-            "gula pasir",
-            "minyak goreng"
-        ],
-        "steps": [
-            "Tiriskan kangkung. Iris bawang merah dan bawang putih.",
-            "Panaskan minyak dan tumis bawang, cabai serta terasi hingga harum.",
-            "Masukkan kangkung, garam dan gula. Aduk selama 2–3 menit lalu angkat."
-        ],
-        "slug": "tumis-kangkung-terasi-gurih",
-        "photo": "/public/images/dish-1.jpg",
-        "description": "Kangkung ditumis cepat bersama terasi bakar dan irisan cabai merah.",
-        "ingredient_tags": [
-            "kangkung",
-            "cabai merah",
-            "bawang putih",
-            "bawang merah"
-        ],
-        "featured": false,
-        "ingredient_groups": {
-            "main": [
-                {
-                    "name": "kangkung",
-                    "quantity": 250,
-                    "unit": "g",
-                    "notes": "petik dan cuci bersih"
-                },
-                {
-                    "name": "cabai merah",
-                    "quantity": 2,
-                    "unit": "buah",
-                    "notes": "iris tipis"
-                },
-                {
-                    "name": "bawang putih",
-                    "quantity": 2,
-                    "unit": "siung",
-                    "notes": null
-                },
-                {
-                    "name": "bawang merah",
-                    "quantity": 3,
-                    "unit": "butir",
-                    "notes": null
-                }
-            ],
-            "seasonings": [
-                {
-                    "name": "terasi bakar",
-                    "quantity": 0.5,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "garam",
-                    "quantity": 0.25,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "gula pasir",
-                    "quantity": 0.25,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "minyak goreng",
-                    "quantity": 2,
-                    "unit": "sdm",
-                    "notes": null
-                }
-            ],
-            "aromatics": [],
-            "ground_spices": [],
-            "extras": []
-        },
-        "nutrition_basis": null,
-        "nutrition_source": null,
-        "cooking_tips": [
-            "Pisahkan batang dari daun. Masukkan batang lebih dulu agar keduanya matang bersamaan."
-        ],
-        "substitutions": [
-            {
-                "ingredient": "kangkung",
-                "alternatives": [
-                    "bayam",
-                    "sawi hijau"
-                ]
-            }
-        ]
-    },
-    {
         "id": 2,
         "title": "Sayur Sop Ayam Sayuran Komplit (Ayam + Wortel + Kentang + Kol)",
         "category": "Sup & Kuah",
@@ -637,505 +529,6 @@
         ]
     },
     {
-        "id": 6,
-        "title": "Tahu Balado Pedas Manis",
-        "category": "Aneka Tumisan",
-        "prep_time_minutes": 25,
-        "calories": 175,
-        "protein": "10g",
-        "servings": 3,
-        "difficulty": "Mudah",
-        "main_ingredients": [
-            "tahu",
-            "cabai merah",
-            "cabai rawit",
-            "tomat",
-            "bawang merah",
-            "bawang putih"
-        ],
-        "seasonings": [
-            "gula pasir",
-            "garam",
-            "daun jeruk",
-            "minyak goreng"
-        ],
-        "steps": [
-            "Potong tahu putih berbentuk dadu, goreng hingga berkulit keemasan, tiriskan.",
-            "Sisakan 2 sdm minyak di wajan untuk menumis.",
-            "Haluskan cabai merah, cabai rawit, bawang merah, bawang putih, dan tomat.",
-            "Tumis bumbu halus bersama daun jeruk hingga matang harum dan minyaknya terpisah.",
-            "Bumbui dengan garam dan gula pasir secukupnya, koreksi rasa.",
-            "Masukkan tahu goreng, aduk rata hingga terselimuti bumbu balado pedas manis."
-        ],
-        "slug": "tahu-balado-pedas-manis",
-        "photo": "/public/images/dish-6.jpg",
-        "description": "Tahu goreng berselimut sambal tomat dan cabai beraroma daun jeruk.",
-        "ingredient_tags": [
-            "tahu",
-            "cabai merah",
-            "cabai rawit",
-            "tomat",
-            "bawang merah",
-            "bawang putih"
-        ],
-        "featured": false,
-        "ingredient_groups": {
-            "main": [
-                {
-                    "name": "tahu",
-                    "quantity": 350,
-                    "unit": "g",
-                    "notes": "tahu putih padat"
-                },
-                {
-                    "name": "cabai merah",
-                    "quantity": 5,
-                    "unit": "buah",
-                    "notes": null
-                },
-                {
-                    "name": "cabai rawit",
-                    "quantity": 3,
-                    "unit": "buah",
-                    "notes": null
-                },
-                {
-                    "name": "tomat",
-                    "quantity": 1,
-                    "unit": "buah",
-                    "notes": null
-                },
-                {
-                    "name": "bawang merah",
-                    "quantity": 5,
-                    "unit": "butir",
-                    "notes": null
-                },
-                {
-                    "name": "bawang putih",
-                    "quantity": 2,
-                    "unit": "siung",
-                    "notes": null
-                }
-            ],
-            "seasonings": [
-                {
-                    "name": "gula pasir",
-                    "quantity": 1,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "garam",
-                    "quantity": 0.5,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "daun jeruk",
-                    "quantity": 2,
-                    "unit": "lembar",
-                    "notes": null
-                },
-                {
-                    "name": "minyak goreng",
-                    "quantity": 150,
-                    "unit": "ml",
-                    "notes": null
-                }
-            ],
-            "aromatics": [],
-            "ground_spices": [],
-            "extras": []
-        },
-        "nutrition_basis": null,
-        "nutrition_source": null,
-        "cooking_tips": [
-            "Keringkan permukaan tahu sebelum digoreng agar lebih cepat berkulit."
-        ],
-        "substitutions": [
-            {
-                "ingredient": "tahu",
-                "alternatives": [
-                    "tempe"
-                ]
-            }
-        ]
-    },
-    {
-        "id": 7,
-        "title": "Capcay Sayur Kuah Kental",
-        "category": "Sup & Kuah",
-        "prep_time_minutes": 25,
-        "calories": 160,
-        "protein": "9g",
-        "servings": 3,
-        "difficulty": "Mudah",
-        "main_ingredients": [
-            "wortel",
-            "kubis",
-            "ayam",
-            "bawang putih",
-            "daun bawang"
-        ],
-        "seasonings": [
-            "saus tiram",
-            "minyak wijen",
-            "tepung maizena",
-            "garam",
-            "merica",
-            "minyak goreng",
-            "air"
-        ],
-        "steps": [
-            "Tumis bawang putih cincang hingga harum, masukkan potongan daging ayam hingga berubah warna.",
-            "Tuangkan 200 ml air dan masukkan wortel. Masak hingga ayam matang sepenuhnya dan wortel mulai empuk.",
-            "Tambahkan irisan kubis dan daun bawang, beri saus tiram, garam, dan merica bubuk.",
-            "Larutkan 1 sendok teh maizena dengan 2 sendok makan air, tuang ke dalam wajan.",
-            "Aduk cepat hingga kuah mengental berkilau, beri tetesan minyak wijen sebelum diangkat."
-        ],
-        "slug": "capcay-sayur-kuah-kental",
-        "photo": "/public/images/dish-7.jpg",
-        "description": "Wortel, kubis, dan ayam dalam kuah ringan yang mengental dengan maizena.",
-        "ingredient_tags": [
-            "wortel",
-            "kubis",
-            "ayam",
-            "bawang putih",
-            "daun bawang"
-        ],
-        "featured": false,
-        "ingredient_groups": {
-            "main": [
-                {
-                    "name": "wortel",
-                    "quantity": 120,
-                    "unit": "g",
-                    "notes": "iris serong tipis"
-                },
-                {
-                    "name": "kubis",
-                    "quantity": 150,
-                    "unit": "g",
-                    "notes": null
-                },
-                {
-                    "name": "ayam",
-                    "quantity": 180,
-                    "unit": "g",
-                    "notes": "fillet iris tipis"
-                },
-                {
-                    "name": "bawang putih",
-                    "quantity": 3,
-                    "unit": "siung",
-                    "notes": null
-                },
-                {
-                    "name": "daun bawang",
-                    "quantity": 1,
-                    "unit": "batang",
-                    "notes": null
-                }
-            ],
-            "seasonings": [
-                {
-                    "name": "saus tiram",
-                    "quantity": 1,
-                    "unit": "sdm",
-                    "notes": null
-                },
-                {
-                    "name": "minyak wijen",
-                    "quantity": 0.5,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "tepung maizena",
-                    "quantity": 1,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "garam",
-                    "quantity": 0.25,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "merica",
-                    "quantity": 0.25,
-                    "unit": "sdt",
-                    "notes": null
-                }
-            ],
-            "aromatics": [],
-            "ground_spices": [],
-            "extras": [
-                {
-                    "name": "minyak goreng",
-                    "quantity": 1,
-                    "unit": "sdm",
-                    "notes": null
-                },
-                {
-                    "name": "air",
-                    "quantity": 230,
-                    "unit": "ml",
-                    "notes": "sisihkan 30 ml untuk melarutkan maizena"
-                }
-            ]
-        },
-        "nutrition_basis": null,
-        "nutrition_source": null,
-        "cooking_tips": [
-            "Aduk kembali larutan maizena sesaat sebelum dituang karena patinya cepat mengendap."
-        ],
-        "substitutions": [
-            {
-                "ingredient": "kubis",
-                "alternatives": [
-                    "sawi putih"
-                ]
-            }
-        ]
-    },
-    {
-        "id": 8,
-        "title": "Perkedel Kentang Lembut Gurih",
-        "category": "Aneka Gorengan",
-        "prep_time_minutes": 30,
-        "calories": 185,
-        "protein": "6g",
-        "servings": 4,
-        "difficulty": "Sedang",
-        "main_ingredients": [
-            "kentang",
-            "telur",
-            "bawang putih",
-            "daun bawang"
-        ],
-        "seasonings": [
-            "pala bubuk",
-            "merica bubuk",
-            "garam",
-            "minyak goreng"
-        ],
-        "steps": [
-            "Kupas kentang, potong tebal, goreng hingga empuk matang (jangan direbus agar tidak lembek).",
-            "Goreng bawang putih sampai kekuningan. Haluskan bersama kentang selagi hangat.",
-            "Setelah agak dingin, campurkan irisan daun bawang, kuning telur, garam, merica, dan pala.",
-            "Bentuk adonan menjadi bulatan pipih padat.",
-            "Celupkan ke putih telur kocok. Goreng dengan api sedang sampai kedua sisi keemasan dan bagian tengah matang."
-        ],
-        "slug": "perkedel-kentang-lembut-gurih",
-        "photo": "/public/images/dish-8.jpg",
-        "description": "Perkedel kentang berbumbu pala dengan lapisan telur keemasan.",
-        "ingredient_tags": [
-            "kentang",
-            "telur",
-            "bawang putih",
-            "daun bawang"
-        ],
-        "featured": false,
-        "ingredient_groups": {
-            "main": [
-                {
-                    "name": "kentang",
-                    "quantity": 500,
-                    "unit": "g",
-                    "notes": null
-                },
-                {
-                    "name": "telur",
-                    "quantity": 1,
-                    "unit": "butir",
-                    "notes": "pisahkan putih dan kuning"
-                },
-                {
-                    "name": "bawang putih",
-                    "quantity": 3,
-                    "unit": "siung",
-                    "notes": null
-                },
-                {
-                    "name": "daun bawang",
-                    "quantity": 1,
-                    "unit": "batang",
-                    "notes": null
-                }
-            ],
-            "seasonings": [
-                {
-                    "name": "pala bubuk",
-                    "quantity": 0.125,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "merica bubuk",
-                    "quantity": 0.25,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "garam",
-                    "quantity": 0.75,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "minyak goreng",
-                    "quantity": 300,
-                    "unit": "ml",
-                    "notes": null
-                }
-            ],
-            "aromatics": [],
-            "ground_spices": [],
-            "extras": []
-        },
-        "nutrition_basis": null,
-        "nutrition_source": null,
-        "cooking_tips": [
-            "Biarkan kentang halus agak dingin sebelum menambahkan kuning telur."
-        ],
-        "substitutions": [
-            {
-                "ingredient": "daun bawang",
-                "alternatives": [
-                    "seledri"
-                ]
-            }
-        ]
-    },
-    {
-        "id": 9,
-        "title": "Tumis Tauge Tahu Saus Tiram",
-        "category": "Aneka Tumisan",
-        "prep_time_minutes": 15,
-        "calories": 130,
-        "protein": "7g",
-        "servings": 2,
-        "difficulty": "Mudah",
-        "main_ingredients": [
-            "tauge",
-            "tahu",
-            "bawang merah",
-            "bawang putih",
-            "cabai merah"
-        ],
-        "seasonings": [
-            "saus tiram",
-            "kecap manis",
-            "garam",
-            "merica",
-            "minyak goreng"
-        ],
-        "steps": [
-            "Potong tahu dadu kecil, goreng hingga berkulit, tiriskan.",
-            "Sisakan 1 sdm minyak di wajan untuk menumis.",
-            "Tumis bawang merah, bawang putih, dan cabai merah hingga wangi.",
-            "Masukkan tauge segar yang sudah dicuci bersih dan tahu goreng.",
-            "Bumbui dengan saus tiram, sedikit kecap manis, garam, dan merica.",
-            "Aduk di atas api besar hingga tauge matang dan panas merata, lalu segera angkat."
-        ],
-        "slug": "tumis-tauge-tahu-saus-tiram",
-        "photo": "/public/images/dish-9.jpg",
-        "description": "Tauge dan tahu berkulit tipis ditumis dengan saus tiram dan sedikit kecap manis.",
-        "ingredient_tags": [
-            "tauge",
-            "tahu",
-            "bawang merah",
-            "bawang putih",
-            "cabai merah"
-        ],
-        "featured": false,
-        "ingredient_groups": {
-            "main": [
-                {
-                    "name": "tauge",
-                    "quantity": 200,
-                    "unit": "g",
-                    "notes": null
-                },
-                {
-                    "name": "tahu",
-                    "quantity": 150,
-                    "unit": "g",
-                    "notes": null
-                },
-                {
-                    "name": "bawang merah",
-                    "quantity": 3,
-                    "unit": "butir",
-                    "notes": null
-                },
-                {
-                    "name": "bawang putih",
-                    "quantity": 2,
-                    "unit": "siung",
-                    "notes": null
-                },
-                {
-                    "name": "cabai merah",
-                    "quantity": 1,
-                    "unit": "buah",
-                    "notes": "iris serong"
-                }
-            ],
-            "seasonings": [
-                {
-                    "name": "saus tiram",
-                    "quantity": 1,
-                    "unit": "sdm",
-                    "notes": null
-                },
-                {
-                    "name": "kecap manis",
-                    "quantity": 1,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "garam",
-                    "quantity": 0.125,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "merica",
-                    "quantity": 0.25,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "minyak goreng",
-                    "quantity": 3,
-                    "unit": "sdm",
-                    "notes": null
-                }
-            ],
-            "aromatics": [],
-            "ground_spices": [],
-            "extras": []
-        },
-        "nutrition_basis": null,
-        "nutrition_source": null,
-        "cooking_tips": [
-            "Tiriskan tauge sampai air cucian tidak menetes agar saus tidak encer."
-        ],
-        "substitutions": [
-            {
-                "ingredient": "tauge",
-                "alternatives": [
-                    "sawi putih"
-                ]
-            }
-        ]
-    },
-    {
         "id": 10,
         "title": "Sambal Tomat/Terasi Goreng Sedap",
         "category": "Sambal & Pelengkap",
@@ -1250,613 +643,6 @@
                 ]
             }
         ]
-    },
-    {
-        "id": 11,
-        "title": "Ayam Suwir Pedas Kemangi",
-        "category": "Lauk Pauk",
-        "prep_time_minutes": 35,
-        "calories": 220,
-        "protein": "22g",
-        "servings": 3,
-        "difficulty": "Sedang",
-        "main_ingredients": [
-            "ayam",
-            "cabai merah",
-            "cabai rawit",
-            "bawang merah",
-            "bawang putih"
-        ],
-        "seasonings": [
-            "daun jeruk",
-            "serai",
-            "garam",
-            "gula pasir",
-            "minyak goreng",
-            "kemangi",
-            "air"
-        ],
-        "steps": [
-            "Rebus ayam dalam air hingga matang sampai ke tengah. Sisihkan 75 ml kaldu. Setelah cukup dingin, suwir ayam.",
-            "Ulek kasar bawang merah, bawang putih, cabai merah, dan cabai rawit.",
-            "Tumis bumbu kasar bersama serai dan daun jeruk hingga harum matang.",
-            "Masukkan ayam suwir, kaldu yang disisihkan, garam, dan gula.",
-            "Masak hingga bumbu meresap sempurna dan sedikit mengering.",
-            "Masukkan kemangi, aduk sebentar hingga layu, lalu matikan api."
-        ],
-        "slug": "ayam-suwir-pedas-kemangi",
-        "photo": "/public/images/dish-11.jpg",
-        "description": "Suwiran ayam berbumbu cabai, serai, dan daun kemangi segar.",
-        "ingredient_tags": [
-            "ayam",
-            "cabai merah",
-            "cabai rawit",
-            "bawang merah",
-            "bawang putih"
-        ],
-        "featured": false,
-        "ingredient_groups": {
-            "main": [
-                {
-                    "name": "ayam",
-                    "quantity": 350,
-                    "unit": "g",
-                    "notes": "dada tanpa tulang"
-                },
-                {
-                    "name": "cabai merah",
-                    "quantity": 5,
-                    "unit": "buah",
-                    "notes": null
-                },
-                {
-                    "name": "cabai rawit",
-                    "quantity": 4,
-                    "unit": "buah",
-                    "notes": null
-                },
-                {
-                    "name": "bawang merah",
-                    "quantity": 5,
-                    "unit": "butir",
-                    "notes": null
-                },
-                {
-                    "name": "bawang putih",
-                    "quantity": 3,
-                    "unit": "siung",
-                    "notes": null
-                }
-            ],
-            "seasonings": [
-                {
-                    "name": "daun jeruk",
-                    "quantity": 3,
-                    "unit": "lembar",
-                    "notes": null
-                },
-                {
-                    "name": "serai",
-                    "quantity": 1,
-                    "unit": "batang",
-                    "notes": "memarkan"
-                },
-                {
-                    "name": "garam",
-                    "quantity": 0.75,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "gula pasir",
-                    "quantity": 0.5,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "minyak goreng",
-                    "quantity": 2,
-                    "unit": "sdm",
-                    "notes": null
-                }
-            ],
-            "aromatics": [],
-            "ground_spices": [],
-            "extras": [
-                {
-                    "name": "kemangi",
-                    "quantity": 20,
-                    "unit": "g",
-                    "notes": "daun yang sudah dipetik dan dicuci"
-                },
-                {
-                    "name": "air",
-                    "quantity": 700,
-                    "unit": "ml",
-                    "notes": null
-                }
-            ]
-        },
-        "nutrition_basis": null,
-        "nutrition_source": null,
-        "cooking_tips": [
-            "Suwir ayam mengikuti arah serat agar potongannya tetap panjang."
-        ],
-        "substitutions": [
-            {
-                "ingredient": "ayam",
-                "alternatives": [
-                    "paha ayam tanpa tulang"
-                ]
-            }
-        ]
-    },
-    {
-        "id": 12,
-        "title": "Sayur Lodeh Tahu Tempe Gurih",
-        "category": "Sup & Kuah",
-        "prep_time_minutes": 30,
-        "calories": 210,
-        "protein": "11g",
-        "servings": 4,
-        "difficulty": "Sedang",
-        "main_ingredients": [
-            "tahu",
-            "tempe",
-            "kangkung",
-            "cabai hijau",
-            "bawang merah",
-            "bawang putih"
-        ],
-        "seasonings": [
-            "santan encer",
-            "daun salam",
-            "lengkuas",
-            "garam",
-            "gula merah"
-        ],
-        "steps": [
-            "Potong dadu tahu dan tempe, iris serong cabai hijau. Iris kedua jenis bawang dan potong kangkung sepanjang 4 cm.",
-            "Didihkan santan encer bersama daun salam, lengkuas geprek, dan irisan bawang.",
-            "Masukkan tempe dan tahu, masak hingga bumbu meresap ke dalam kedelai.",
-            "Bumbui dengan garam dan gula merah, aduk perlahan agar santan tidak pecah.",
-            "Terakhir masukkan potongan sayuran kangkung, masak sebentar hingga layu dan sajikan."
-        ],
-        "slug": "sayur-lodeh-tahu-tempe-gurih",
-        "photo": "/public/images/dish-12.jpg",
-        "description": "Lodeh santan encer berisi tahu, tempe, dan kangkung dengan aroma lengkuas.",
-        "ingredient_tags": [
-            "tahu",
-            "tempe",
-            "kangkung",
-            "cabai hijau",
-            "bawang merah",
-            "bawang putih"
-        ],
-        "featured": false,
-        "ingredient_groups": {
-            "main": [
-                {
-                    "name": "tahu",
-                    "quantity": 200,
-                    "unit": "g",
-                    "notes": null
-                },
-                {
-                    "name": "tempe",
-                    "quantity": 150,
-                    "unit": "g",
-                    "notes": null
-                },
-                {
-                    "name": "kangkung",
-                    "quantity": 100,
-                    "unit": "g",
-                    "notes": null
-                },
-                {
-                    "name": "cabai hijau",
-                    "quantity": 3,
-                    "unit": "buah",
-                    "notes": null
-                },
-                {
-                    "name": "bawang merah",
-                    "quantity": 4,
-                    "unit": "butir",
-                    "notes": null
-                },
-                {
-                    "name": "bawang putih",
-                    "quantity": 2,
-                    "unit": "siung",
-                    "notes": null
-                }
-            ],
-            "seasonings": [
-                {
-                    "name": "santan encer",
-                    "quantity": 750,
-                    "unit": "ml",
-                    "notes": null
-                },
-                {
-                    "name": "daun salam",
-                    "quantity": 2,
-                    "unit": "lembar",
-                    "notes": null
-                },
-                {
-                    "name": "lengkuas",
-                    "quantity": 2,
-                    "unit": "cm",
-                    "notes": "memarkan"
-                },
-                {
-                    "name": "garam",
-                    "quantity": 1,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "gula merah",
-                    "quantity": 10,
-                    "unit": "g",
-                    "notes": null
-                }
-            ],
-            "aromatics": [],
-            "ground_spices": [],
-            "extras": []
-        },
-        "nutrition_basis": null,
-        "nutrition_source": null,
-        "cooking_tips": [
-            "Masukkan sayuran menjelang akhir agar tidak terlalu lunak."
-        ],
-        "substitutions": [
-            {
-                "ingredient": "kangkung",
-                "alternatives": [
-                    "bayam",
-                    "sawi hijau"
-                ]
-            }
-        ]
-    },
-    {
-        "id": 13,
-        "title": "Nasi Goreng",
-        "category": "Aneka Tumisan",
-        "main_ingredients": [
-            "nasi",
-            "telur",
-            "daun bawang"
-        ],
-        "seasonings": [
-            "bawang putih",
-            "kecap manis",
-            "minyak",
-            "garam"
-        ],
-        "prep_time_minutes": 15,
-        "difficulty": "Mudah",
-        "steps": [
-            "Panaskan minyak, lalu tumis bawang putih cincang hingga harum.",
-            "Masukkan telur dan aduk hingga matang.",
-            "Tambahkan nasi, kecap dan garam. Aduk sampai panas merata lalu taburi daun bawang."
-        ],
-        "slug": "nasi-goreng",
-        "photo": "/public/images/dish-13.jpg",
-        "description": "Nasi goreng kecap sederhana dengan telur orak-arik dan daun bawang.",
-        "ingredient_tags": [
-            "nasi",
-            "telur",
-            "daun bawang"
-        ],
-        "featured": true,
-        "servings": 2,
-        "ingredient_groups": {
-            "main": [
-                {
-                    "name": "nasi",
-                    "quantity": 350,
-                    "unit": "g",
-                    "notes": "nasi matang bertekstur pera"
-                },
-                {
-                    "name": "telur",
-                    "quantity": 2,
-                    "unit": "butir",
-                    "notes": null
-                },
-                {
-                    "name": "daun bawang",
-                    "quantity": 1,
-                    "unit": "batang",
-                    "notes": "iris tipis"
-                }
-            ],
-            "seasonings": [
-                {
-                    "name": "bawang putih",
-                    "quantity": 3,
-                    "unit": "siung",
-                    "notes": null
-                },
-                {
-                    "name": "kecap manis",
-                    "quantity": 2,
-                    "unit": "sdm",
-                    "notes": null
-                },
-                {
-                    "name": "minyak",
-                    "quantity": 2,
-                    "unit": "sdm",
-                    "notes": null
-                },
-                {
-                    "name": "garam",
-                    "quantity": 0.25,
-                    "unit": "sdt",
-                    "notes": null
-                }
-            ],
-            "aromatics": [],
-            "ground_spices": [],
-            "extras": []
-        },
-        "protein": null,
-        "nutrition_basis": null,
-        "nutrition_source": null,
-        "cooking_tips": [
-            "Uraikan gumpalan nasi sebelum menyalakan kompor."
-        ],
-        "substitutions": [
-            {
-                "ingredient": "daun bawang",
-                "alternatives": [
-                    "kucai"
-                ]
-            }
-        ],
-        "calories": null
-    },
-    {
-        "id": 14,
-        "title": "Opor Ayam",
-        "category": "Sup & Kuah",
-        "main_ingredients": [
-            "ayam",
-            "santan",
-            "serai"
-        ],
-        "seasonings": [
-            "bawang merah",
-            "bawang putih",
-            "kemiri",
-            "kunyit",
-            "daun salam",
-            "garam",
-            "minyak goreng",
-            "air"
-        ],
-        "prep_time_minutes": 50,
-        "difficulty": "Sedang",
-        "steps": [
-            "Haluskan bawang merah, bawang putih, kemiri sangrai, dan kunyit. Panaskan minyak lalu tumis bumbu bersama serai dan salam hingga matang.",
-            "Masukkan ayam dan aduk hingga terbalut bumbu. Tuang air, tutup, lalu masak hingga ayam matang sampai ke bagian dekat tulang.",
-            "Tuang santan, bumbui dengan garam lalu aduk perlahan sampai kuah mendidih."
-        ],
-        "slug": "opor-ayam",
-        "photo": "/public/images/dish-14.jpg",
-        "description": "Opor ayam berkuah kuning dengan bumbu kemiri dan serai.",
-        "ingredient_tags": [
-            "ayam",
-            "santan",
-            "serai"
-        ],
-        "featured": true,
-        "servings": 4,
-        "ingredient_groups": {
-            "main": [
-                {
-                    "name": "ayam",
-                    "quantity": 600,
-                    "unit": "g",
-                    "notes": "potong menjadi 8 bagian"
-                },
-                {
-                    "name": "santan",
-                    "quantity": 400,
-                    "unit": "ml",
-                    "notes": "kekentalan sedang"
-                },
-                {
-                    "name": "serai",
-                    "quantity": 1,
-                    "unit": "batang",
-                    "notes": "memarkan"
-                }
-            ],
-            "seasonings": [
-                {
-                    "name": "bawang merah",
-                    "quantity": 6,
-                    "unit": "butir",
-                    "notes": null
-                },
-                {
-                    "name": "bawang putih",
-                    "quantity": 3,
-                    "unit": "siung",
-                    "notes": null
-                },
-                {
-                    "name": "kemiri",
-                    "quantity": 3,
-                    "unit": "butir",
-                    "notes": "sangrai hingga matang"
-                },
-                {
-                    "name": "kunyit",
-                    "quantity": 2,
-                    "unit": "cm",
-                    "notes": null
-                },
-                {
-                    "name": "daun salam",
-                    "quantity": 2,
-                    "unit": "lembar",
-                    "notes": null
-                },
-                {
-                    "name": "garam",
-                    "quantity": 1,
-                    "unit": "sdt",
-                    "notes": null
-                }
-            ],
-            "aromatics": [],
-            "ground_spices": [],
-            "extras": [
-                {
-                    "name": "minyak goreng",
-                    "quantity": 2,
-                    "unit": "sdm",
-                    "notes": null
-                },
-                {
-                    "name": "air",
-                    "quantity": 400,
-                    "unit": "ml",
-                    "notes": null
-                }
-            ]
-        },
-        "protein": null,
-        "nutrition_basis": null,
-        "nutrition_source": null,
-        "cooking_tips": [
-            "Gunakan api kecil setelah santan masuk dan aduk hingga ke dasar panci."
-        ],
-        "substitutions": [
-            {
-                "ingredient": "kunyit",
-                "alternatives": [
-                    "kunyit bubuk"
-                ]
-            }
-        ],
-        "calories": null
-    },
-    {
-        "id": 15,
-        "title": "Telur Balado",
-        "category": "Lauk Pauk",
-        "main_ingredients": [
-            "telur",
-            "cabai merah",
-            "tomat"
-        ],
-        "seasonings": [
-            "bawang merah",
-            "garam",
-            "gula",
-            "minyak",
-            "air"
-        ],
-        "prep_time_minutes": 25,
-        "difficulty": "Mudah",
-        "steps": [
-            "Masukkan telur ke panci kecil, tuangi air hingga terendam. Rebus 10 menit sejak air mendidih, dinginkan lalu kupas.",
-            "Ulek cabai, bawang merah, dan tomat. Tumis dengan minyak hingga sambal mengental.",
-            "Tambahkan gula dan garam, lalu aduk telur bersama sambal."
-        ],
-        "slug": "telur-balado",
-        "photo": "/public/images/dish-15.jpg",
-        "description": "Telur rebus berbalut sambal merah dengan rasa manis dari tomat matang.",
-        "ingredient_tags": [
-            "telur",
-            "cabai merah",
-            "tomat"
-        ],
-        "featured": true,
-        "servings": 4,
-        "ingredient_groups": {
-            "main": [
-                {
-                    "name": "telur",
-                    "quantity": 4,
-                    "unit": "butir",
-                    "notes": null
-                },
-                {
-                    "name": "cabai merah",
-                    "quantity": 6,
-                    "unit": "buah",
-                    "notes": null
-                },
-                {
-                    "name": "tomat",
-                    "quantity": 1,
-                    "unit": "buah",
-                    "notes": null
-                }
-            ],
-            "seasonings": [
-                {
-                    "name": "bawang merah",
-                    "quantity": 5,
-                    "unit": "butir",
-                    "notes": null
-                },
-                {
-                    "name": "garam",
-                    "quantity": 0.5,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "gula",
-                    "quantity": 1,
-                    "unit": "sdt",
-                    "notes": null
-                },
-                {
-                    "name": "minyak",
-                    "quantity": 2,
-                    "unit": "sdm",
-                    "notes": null
-                }
-            ],
-            "aromatics": [],
-            "ground_spices": [],
-            "extras": [
-                {
-                    "name": "air",
-                    "quantity": 800,
-                    "unit": "ml",
-                    "notes": null
-                }
-            ]
-        },
-        "protein": null,
-        "nutrition_basis": null,
-        "nutrition_source": null,
-        "cooking_tips": [
-            "Belah telur saat disajikan lalu sendokkan sambal di atas kuningnya."
-        ],
-        "substitutions": [
-            {
-                "ingredient": "cabai merah",
-                "alternatives": [
-                    "cabai merah keriting"
-                ]
-            }
-        ],
-        "calories": null
     },
     {
         "id": 16,
@@ -2192,7 +978,7 @@
         "category": "Lauk Pauk",
         "description": "Telur membalut tahu dadu, dengan tauge renyah dan kuah kecap tipis.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/tahu-telur-toge-bumbu-kecap-gurih.webp",
         "slug": "tahu-telur-toge-bumbu-kecap-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -2308,7 +1094,7 @@
         "category": "Lauk Pauk",
         "description": "Telur puyuh menyerap kecap di sela potongan tempe yang kecokelatan.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/orek-tempe-telur-puyuh-orak-arik-kecap.webp",
         "slug": "orek-tempe-telur-puyuh-orak-arik-kecap",
         "protein": null,
         "nutrition_basis": null,
@@ -2424,7 +1210,7 @@
         "category": "Lauk Pauk",
         "description": "Balado tomat yang sedikit manis menempel pada tahu goreng dan telur rebus.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/telur-balado-tahu-goreng-pedas-manis.webp",
         "slug": "telur-balado-tahu-goreng-pedas-manis",
         "protein": null,
         "nutrition_basis": null,
@@ -2540,7 +1326,7 @@
         "category": "Lauk Pauk",
         "description": "Perkedel kentang lembut dengan butiran sapi cincang dan seledri.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/perkedel-kentang-daging-sapi-cincang-gurih.webp",
         "slug": "perkedel-kentang-daging-sapi-cincang-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -2656,7 +1442,7 @@
         "category": "Lauk Pauk",
         "description": "Serabut lengkuas goreng menjadi taburan renyah di atas ayam ungkep.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/ayam-goreng-lengkuas-gurih-renyah.webp",
         "slug": "ayam-goreng-lengkuas-gurih-renyah",
         "protein": null,
         "nutrition_basis": null,
@@ -2787,7 +1573,7 @@
         "category": "Lauk Pauk",
         "description": "Mentega dan kecap melapisi udang dengan saus mengilap beraroma bawang.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/udang-goreng-mentega-saus-manis-gurih.webp",
         "slug": "udang-goreng-mentega-saus-manis-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -2894,7 +1680,7 @@
         "category": "Lauk Pauk",
         "description": "Kentang dadu berkulit garing dipadukan dengan sambal merah daun jeruk.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/sambal-goreng-kentang-balado-pedas-gurih.webp",
         "slug": "sambal-goreng-kentang-balado-pedas-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -3009,7 +1795,7 @@
         "category": "Lauk Pauk",
         "description": "Ayam potong dimasak dengan cabai tumbuk, serai dan kemangi segar.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/ayam-rica-rica-kemangi-pedas.webp",
         "slug": "ayam-rica-rica-kemangi-pedas",
         "protein": null,
         "nutrition_basis": null,
@@ -3155,7 +1941,7 @@
         "category": "Lauk Pauk",
         "description": "Ayam tepung digeprek langsung di atas sambal rawit dan bawang putih.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/ayam-geprek-sambal-bawang-korek.webp",
         "slug": "ayam-geprek-sambal-bawang-korek",
         "protein": null,
         "nutrition_basis": null,
@@ -3269,7 +2055,7 @@
         "category": "Lauk Pauk",
         "description": "Semur tahu dan telur rebus berkuah kecap dengan aroma kayu manis.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/semur-telur-tahu-bumbu-kecap.webp",
         "slug": "semur-telur-tahu-bumbu-kecap",
         "protein": null,
         "nutrition_basis": null,
@@ -3391,7 +2177,7 @@
         "category": "Lauk Pauk",
         "description": "Kentang dan tahu goreng berbagi lapisan balado cabai tumbuk.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/sambal-goreng-kentang-tahu-balado.webp",
         "slug": "sambal-goreng-kentang-tahu-balado",
         "protein": null,
         "nutrition_basis": null,
@@ -3507,7 +2293,7 @@
         "category": "Lauk Pauk",
         "description": "Serat ayam menangkap bumbu Bali merah dengan rasa manis gula jawa.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/ayam-suwir-pedas-manis-bumbu-bali.webp",
         "slug": "ayam-suwir-pedas-manis-bumbu-bali",
         "protein": null,
         "nutrition_basis": null,
@@ -3637,7 +2423,7 @@
         "category": "Lauk Pauk",
         "description": "Pipilan jagung memberi rasa manis pada saus Padang yang pedas.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/tumis-udang-jagung-manis-saus-padang.webp",
         "slug": "tumis-udang-jagung-manis-saus-padang",
         "protein": null,
         "nutrition_basis": null,
@@ -3759,7 +2545,7 @@
         "category": "Lauk Pauk",
         "description": "Petai belah dan bawang merah memberi aroma kuat pada udang balado.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/udang-balado-petai-bawang-merah.webp",
         "slug": "udang-balado-petai-bawang-merah",
         "protein": null,
         "nutrition_basis": null,
@@ -3875,7 +2661,7 @@
         "category": "Lauk Pauk",
         "description": "Dadar udang dan kol yang tebal disajikan dengan saus tomat asam manis.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/fuyunghai-telur-udang-saus-asam-manis.webp",
         "slug": "fuyunghai-telur-udang-saus-asam-manis",
         "protein": null,
         "nutrition_basis": null,
@@ -4018,7 +2804,7 @@
         "category": "Lauk Pauk",
         "description": "Kentang utuh menyerap santan berbumbu yang dimasak hingga cokelat pekat.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/rendang-daging-sapi-kentang-bumbu-pekat.webp",
         "slug": "rendang-daging-sapi-kentang-bumbu-pekat",
         "protein": null,
         "nutrition_basis": null,
@@ -4164,7 +2950,7 @@
         "category": "Lauk Pauk",
         "description": "Oseng sapi dengan potongan rawit yang masih terasa di setiap suapan.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/oseng-mercon-daging-sapi-ekstra-pedas.webp",
         "slug": "oseng-mercon-daging-sapi-ekstra-pedas",
         "protein": null,
         "nutrition_basis": null,
@@ -4293,7 +3079,7 @@
         "category": "Lauk Pauk",
         "description": "Irisan sapi pipih digoreng garing lalu diberi sambal merah kasar.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/dendeng-sapi-balado-renyah-gurih.webp",
         "slug": "dendeng-sapi-balado-renyah-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -4409,7 +3195,7 @@
         "category": "Lauk Pauk",
         "description": "Pinggir telur ceplok yang keriting menahan sambal tomat manis pedas.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/telur-ceplok-balado-pedas-manis.webp",
         "slug": "telur-ceplok-balado-pedas-manis",
         "protein": null,
         "nutrition_basis": null,
@@ -4517,7 +3303,7 @@
         "category": "Lauk Pauk",
         "description": "Tahu menyerap air kelapa dan gula jawa sebelum dipanggang di wajan.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/tahu-bacem-manis-legit-khas-yogya.webp",
         "slug": "tahu-bacem-manis-legit-khas-yogya",
         "protein": null,
         "nutrition_basis": null,
@@ -4652,7 +3438,7 @@
         "category": "Lauk Pauk",
         "description": "Gula jawa dan asam membentuk lapisan tipis di permukaan tempe.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/tempe-bacem-legit-bumbu-gula-jawa.webp",
         "slug": "tempe-bacem-legit-bumbu-gula-jawa",
         "protein": null,
         "nutrition_basis": null,
@@ -4787,7 +3573,7 @@
         "category": "Lauk Pauk",
         "description": "Gulungan dadar berisi tahu lumat dan wortel parut.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/rolade-tahu-telur-kukus-goreng.webp",
         "slug": "rolade-tahu-telur-kukus-goreng",
         "protein": null,
         "nutrition_basis": null,
@@ -4903,7 +3689,7 @@
         "category": "Lauk Pauk",
         "description": "Nasi goreng kampung dengan suwiran ayam dan telur orak-arik.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/nasi-goreng-kampung-telur-ayam-suwir.webp",
         "slug": "nasi-goreng-kampung-telur-ayam-suwir",
         "protein": null,
         "nutrition_basis": null,
@@ -5027,7 +3813,7 @@
         "category": "Lauk Pauk",
         "description": "Mi kecap bertemu kol manis dan batang sawi yang masih renyah.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/mie-goreng-sayur-kol-sawi-telur.webp",
         "slug": "mie-goreng-sayur-kol-sawi-telur",
         "protein": null,
         "nutrition_basis": null,
@@ -5158,7 +3944,7 @@
         "category": "Lauk Pauk",
         "description": "Daun bawang segar memberi kontras pada saus mentega dan kecap.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/ayam-kecap-mentega-bawang-daun.webp",
         "slug": "ayam-kecap-mentega-bawang-daun",
         "protein": null,
         "nutrition_basis": null,
@@ -5273,7 +4059,7 @@
         "category": "Lauk Pauk",
         "description": "Ayam ungkep berwarna kuning kunyit dengan lengkuas parut yang ikut disajikan.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/ayam-ungkep-bumbu-kuning-lengkuas.webp",
         "slug": "ayam-ungkep-bumbu-kuning-lengkuas",
         "protein": null,
         "nutrition_basis": null,
@@ -5403,7 +4189,7 @@
         "category": "Lauk Pauk",
         "description": "Dadar tahu khas Surabaya disajikan dengan tauge dan saus petis kacang.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/tahu-telur-bumbu-petis-surabaya.webp",
         "slug": "tahu-telur-bumbu-petis-surabaya",
         "protein": null,
         "nutrition_basis": null,
@@ -5539,7 +4325,7 @@
         "category": "Lauk Pauk",
         "description": "Udang bersaus Padang dengan jahe dan irisan bawang bombai.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/udang-saus-padang-pedas-manis.webp",
         "slug": "udang-saus-padang-pedas-manis",
         "protein": null,
         "nutrition_basis": null,
@@ -5669,7 +4455,7 @@
         "category": "Lauk Pauk",
         "description": "Kentang goreng dan udang berbalut cabai merah beraroma jeruk.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/sambal-goreng-udang-kentang-balado.webp",
         "slug": "sambal-goreng-udang-kentang-balado",
         "protein": null,
         "nutrition_basis": null,
@@ -5785,7 +4571,7 @@
         "category": "Lauk Pauk",
         "description": "Kangkung tumis menjadi alas telur ceplok dengan sambal balado.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/kangkung-telur-ceplok-balado-pedas.webp",
         "slug": "kangkung-telur-ceplok-balado-pedas",
         "protein": null,
         "nutrition_basis": null,
@@ -5908,7 +4694,7 @@
         "category": "Lauk Pauk",
         "description": "Wortel korek api menambah rasa manis pada orek tempe.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/orek-tempe-wortel-manis-gurih.webp",
         "slug": "orek-tempe-wortel-manis-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -6023,7 +4809,7 @@
         "category": "Lauk Pauk",
         "description": "Tahu kukus lembut disiram saus udang cincang dan jahe.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/tahu-kukus-siram-udang-cincang-saus-gurih.webp",
         "slug": "tahu-kukus-siram-udang-cincang-saus-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -6138,7 +4924,7 @@
         "category": "Lauk Pauk",
         "description": "Tempe iris tipis dan udang goreng dicampur sambal yang dimasak kering.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/sambal-tempe-udang-goreng-garing.webp",
         "slug": "sambal-tempe-udang-goreng-garing",
         "protein": null,
         "nutrition_basis": null,
@@ -6255,7 +5041,7 @@
         "category": "Lauk Pauk",
         "description": "Dadar tebal dengan potongan udang dan daun bawang di setiap irisan.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/telur-dadar-udang-daun-bawang-spesial.webp",
         "slug": "telur-dadar-udang-daun-bawang-spesial",
         "protein": null,
         "nutrition_basis": null,
@@ -6356,7 +5142,7 @@
         "category": "Lauk Pauk",
         "description": "Semur ayam dan telur berkuah pekat dengan aroma cengkih.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/semur-ayam-telur-bumbu-pekat.webp",
         "slug": "semur-ayam-telur-bumbu-pekat",
         "protein": null,
         "nutrition_basis": null,
@@ -6478,7 +5264,7 @@
         "category": "Lauk Pauk",
         "description": "Rendang dengan telur utuh yang diselimuti bumbu santan kering.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/rendang-daging-telur-bulat.webp",
         "slug": "rendang-daging-telur-bulat",
         "protein": null,
         "nutrition_basis": null,
@@ -6616,7 +5402,7 @@
         "category": "Lauk Pauk",
         "description": "Potongan tempe menyerap kuah semur sapi berbumbu pala.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/semur-daging-sapi-tempe-bumbu-kecap.webp",
         "slug": "semur-daging-sapi-tempe-bumbu-kecap",
         "protein": null,
         "nutrition_basis": null,
@@ -6738,7 +5524,7 @@
         "category": "Lauk Pauk",
         "description": "Ayam ungkep kuning disajikan berdampingan dengan tempe mendoan hangat.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/ayam-ungkep-bumbu-tempe-mendoan.webp",
         "slug": "ayam-ungkep-bumbu-tempe-mendoan",
         "protein": null,
         "nutrition_basis": null,
@@ -6884,7 +5670,7 @@
         "category": "Lauk Pauk",
         "description": "Jagung manis dan tempe dadu dipadukan dengan sambal daun salam.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/sambal-goreng-tempe-jagung-manis.webp",
         "slug": "sambal-goreng-tempe-jagung-manis",
         "protein": null,
         "nutrition_basis": null,
@@ -7007,7 +5793,7 @@
         "category": "Lauk Pauk",
         "description": "Tahu goreng dan dadar bertemu gimbal udang di bawah saus kacang petis.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/tahu-gimbal-telur-dadar-renyah.webp",
         "slug": "tahu-gimbal-telur-dadar-renyah",
         "protein": null,
         "nutrition_basis": null,
@@ -7159,7 +5945,7 @@
         "category": "Lauk Pauk",
         "description": "Nugget ayam berlapis tepung roti dengan bintik wortel parut.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/nugget-ayam-wortel-rumahan.webp",
         "slug": "nugget-ayam-wortel-rumahan",
         "protein": null,
         "nutrition_basis": null,
@@ -7274,7 +6060,7 @@
         "category": "Lauk Pauk",
         "description": "Nugget udang lembut dengan wortel dan lapisan remah renyah.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/nugget-udang-wortel-lembut.webp",
         "slug": "nugget-udang-wortel-lembut",
         "protein": null,
         "nutrition_basis": null,
@@ -7389,7 +6175,7 @@
         "category": "Lauk Pauk",
         "description": "Sapi iris dan wortel berlapis saus mentega kecap sedikit asam.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/bistik-daging-sapi-wortel-saus-mentega.webp",
         "slug": "bistik-daging-sapi-wortel-saus-mentega",
         "protein": null,
         "nutrition_basis": null,
@@ -7511,7 +6297,7 @@
         "category": "Lauk Pauk",
         "description": "Kentang serut dan tempe tipis disatukan karamel cabai asam manis.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/kering-tempe-kentang-balado-mustofa.webp",
         "slug": "kering-tempe-kentang-balado-mustofa",
         "protein": null,
         "nutrition_basis": null,
@@ -7635,7 +6421,7 @@
         "category": "Lauk Pauk",
         "description": "Telur rebus dan kentang goreng menyerap sambal rawit merah.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/balado-telur-kentang-bumbu-pedas.webp",
         "slug": "balado-telur-kentang-bumbu-pedas",
         "protein": null,
         "nutrition_basis": null,
@@ -7758,7 +6544,7 @@
         "category": "Lauk Pauk",
         "description": "Tauge tumis dengan orak-arik telur dan aroma khas tauco.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/toge-goreng-telur-bumbu-tauco-kecap.webp",
         "slug": "toge-goreng-telur-bumbu-tauco-kecap",
         "protein": null,
         "nutrition_basis": null,
@@ -7874,7 +6660,7 @@
         "category": "Lauk Pauk",
         "description": "Ayam suwir dan tahu berkulit dipadukan bumbu Bali bercabai rawit.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-lauk.svg",
+        "photo": "/public/images/recipes/ayam-suwir-tahu-bumbu-bali-pedas.webp",
         "slug": "ayam-suwir-tahu-bumbu-bali-pedas",
         "protein": null,
         "nutrition_basis": null,
@@ -8011,7 +6797,7 @@
         "category": "Aneka Tumisan",
         "description": "Tahu berkulit menampung saus tiram dan sari udang.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-udang-tahu-toge-saus-tiram.webp",
         "slug": "tumis-udang-tahu-toge-saus-tiram",
         "protein": null,
         "nutrition_basis": null,
@@ -8113,7 +6899,7 @@
         "category": "Aneka Tumisan",
         "description": "Irisan sapi tipis berpadu dengan brokoli dan wortel berlapis saus bawang.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-daging-sapi-brokoli-wortel-saus-bawang-putih.webp",
         "slug": "tumis-daging-sapi-brokoli-wortel-saus-bawang-putih",
         "protein": null,
         "nutrition_basis": null,
@@ -8222,7 +7008,7 @@
         "category": "Aneka Tumisan",
         "description": "Capcay dengan dua jenis protein segar dan bakso yang ditumis hampir kering.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/capcay-goreng-udang-ayam-bakso-sayuran-udang-ayam-wortel-brokoli-kol.webp",
         "slug": "capcay-goreng-udang-ayam-bakso-sayuran-udang-ayam-wortel-brokoli-kol",
         "protein": null,
         "nutrition_basis": null,
@@ -8362,7 +7148,7 @@
         "category": "Aneka Tumisan",
         "description": "Sambal terasi menyelimuti batang kangkung dan tauge.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-kangkung-toge-sambal-terasi-gurih.webp",
         "slug": "tumis-kangkung-toge-sambal-terasi-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -8479,7 +7265,7 @@
         "category": "Aneka Tumisan",
         "description": "Kol manis dan wortel parut terselip di antara gumpalan telur.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-kol-telur-orak-arik-wortel-praktis.webp",
         "slug": "tumis-kol-telur-orak-arik-wortel-praktis",
         "protein": null,
         "nutrition_basis": null,
@@ -8588,7 +7374,7 @@
         "category": "Aneka Tumisan",
         "description": "Sawi putih yang berair dimasak bersama tahu berpinggir keemasan.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-sawi-putih-hijau-tahu-bawang-putih.webp",
         "slug": "tumis-sawi-putih-hijau-tahu-bawang-putih",
         "protein": null,
         "nutrition_basis": null,
@@ -8689,7 +7475,7 @@
         "category": "Aneka Tumisan",
         "description": "Irisan rawit menonjolkan aroma bawang putih pada kangkung.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-cah-kangkung-bawang-putih-pedas.webp",
         "slug": "tumis-cah-kangkung-bawang-putih-pedas",
         "protein": null,
         "nutrition_basis": null,
@@ -8782,7 +7568,7 @@
         "category": "Aneka Tumisan",
         "description": "Kuntum brokoli menahan saus tiram gurih di sela cabangnya.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-brokoli-bawang-putih-saus-tiram-gurih.webp",
         "slug": "tumis-brokoli-bawang-putih-saus-tiram-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -8875,7 +7661,7 @@
         "category": "Aneka Tumisan",
         "description": "Tempe dan tahu dadu berpadu dengan rasa segar cabai hijau.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-tahu-tempe-cabe-ijo-merah.webp",
         "slug": "tumis-tahu-tempe-cabe-ijo-merah",
         "protein": null,
         "nutrition_basis": null,
@@ -8991,7 +7777,7 @@
         "category": "Aneka Tumisan",
         "description": "Orak-arik lembut berpadu dengan sawi putih yang masih bertekstur.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-sawi-putih-telur-orak-arik.webp",
         "slug": "tumis-sawi-putih-telur-orak-arik",
         "protein": null,
         "nutrition_basis": null,
@@ -9092,7 +7878,7 @@
         "category": "Aneka Tumisan",
         "description": "Tahu sutra lembut dan brokoli disatukan kuah tumis ringan.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-brokoli-tahu-sutra-saus-tiram.webp",
         "slug": "tumis-brokoli-tahu-sutra-saus-tiram",
         "protein": null,
         "nutrition_basis": null,
@@ -9193,7 +7979,7 @@
         "category": "Aneka Tumisan",
         "description": "Udang dan brokoli dimasak cepat dengan bawang putih cincang.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/cah-brokoli-udang-bawang-putih.webp",
         "slug": "cah-brokoli-udang-bawang-putih",
         "protein": null,
         "nutrition_basis": null,
@@ -9294,7 +8080,7 @@
         "category": "Aneka Tumisan",
         "description": "Labu siam iris panjang dilapisi serat telur tipis.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-labu-siam-telur-orak-arik.webp",
         "slug": "tumis-labu-siam-telur-orak-arik",
         "protein": null,
         "nutrition_basis": null,
@@ -9396,7 +8182,7 @@
         "category": "Aneka Tumisan",
         "description": "Potongan ikan asin garing memberi rasa gurih pada tauge.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-toge-ikan-asin-bawang-putih.webp",
         "slug": "tumis-toge-ikan-asin-bawang-putih",
         "protein": null,
         "nutrition_basis": null,
@@ -9497,7 +8283,7 @@
         "category": "Aneka Tumisan",
         "description": "Jagung pipil memberi rasa manis alami pada sawi putih.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-sawi-putih-jagung-manis-pipil.webp",
         "slug": "tumis-sawi-putih-jagung-manis-pipil",
         "protein": null,
         "nutrition_basis": null,
@@ -9598,7 +8384,7 @@
         "category": "Aneka Tumisan",
         "description": "Saus tiram tipis menempel pada jagung dan kuntum brokoli.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-brokoli-jagung-manis-saus-tiram.webp",
         "slug": "tumis-brokoli-jagung-manis-saus-tiram",
         "protein": null,
         "nutrition_basis": null,
@@ -9692,7 +8478,7 @@
         "category": "Aneka Tumisan",
         "description": "Kunyit segar memberi warna kuning pada kol dan wortel.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-kol-wortel-bumbu-kuning.webp",
         "slug": "tumis-kol-wortel-bumbu-kuning",
         "protein": null,
         "nutrition_basis": null,
@@ -9809,7 +8595,7 @@
         "category": "Aneka Tumisan",
         "description": "Kangkung rebus dingin disajikan dengan sambal tomat dan jeruk nipis.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/kangkung-plecing-sambal-tomat-pedas.webp",
         "slug": "kangkung-plecing-sambal-tomat-pedas",
         "protein": null,
         "nutrition_basis": null,
@@ -9915,7 +8701,7 @@
         "category": "Aneka Tumisan",
         "description": "Daging sapi iris bertemu tauge dalam saus tiram dan bawang bombai.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-daging-sapi-toge-saus-tiram.webp",
         "slug": "tumis-daging-sapi-toge-saus-tiram",
         "protein": null,
         "nutrition_basis": null,
@@ -10016,7 +8802,7 @@
         "category": "Aneka Tumisan",
         "description": "Ayam fillet dan kuntum brokoli dimasak dengan bawang putih yang harum.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-ayam-fillet-cah-brokoli-bawang-putih.webp",
         "slug": "tumis-ayam-fillet-cah-brokoli-bawang-putih",
         "protein": null,
         "nutrition_basis": null,
@@ -10117,7 +8903,7 @@
         "category": "Aneka Tumisan",
         "description": "Suwiran ayam menangkap irisan rawit dan sari kangkung.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/cah-kangkung-ayam-suwir-pedas-gurih.webp",
         "slug": "cah-kangkung-ayam-suwir-pedas-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -10226,7 +9012,7 @@
         "category": "Aneka Tumisan",
         "description": "Sawi hijau dan ayam iris beraroma jahe dengan saus tiram.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-sawi-ayam-saus-tiram-gurih.webp",
         "slug": "tumis-sawi-ayam-saus-tiram-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -10328,7 +9114,7 @@
         "category": "Aneka Tumisan",
         "description": "Daun bawang memberi wangi segar pada tauge dan ayam suwir.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/ayam-suwir-tumis-toge-daun-bawang.webp",
         "slug": "ayam-suwir-tumis-toge-daun-bawang",
         "protein": null,
         "nutrition_basis": null,
@@ -10437,7 +9223,7 @@
         "category": "Aneka Tumisan",
         "description": "Irisan sapi tipis membumbui kangkung lewat sari tumisannya.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/cah-kangkung-daging-sapi-saus-tiram.webp",
         "slug": "cah-kangkung-daging-sapi-saus-tiram",
         "protein": null,
         "nutrition_basis": null,
@@ -10538,7 +9324,7 @@
         "category": "Aneka Tumisan",
         "description": "Cah sawi hijau dengan irisan sapi dan bawang putih keemasan.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-daging-sapi-sawi-hijau-bawang-putih.webp",
         "slug": "tumis-daging-sapi-sawi-hijau-bawang-putih",
         "protein": null,
         "nutrition_basis": null,
@@ -10639,7 +9425,7 @@
         "category": "Aneka Tumisan",
         "description": "Sawi dan udang dimasak dalam sedikit kuah beraroma wijen.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-sawi-udang-bumbu-bawang-putih.webp",
         "slug": "tumis-sawi-udang-bumbu-bawang-putih",
         "protein": null,
         "nutrition_basis": null,
@@ -10740,7 +9526,7 @@
         "category": "Aneka Tumisan",
         "description": "Manisnya kol iris tebal melengkapi gurihnya udang.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-kol-udang-bumbu-gurih.webp",
         "slug": "tumis-kol-udang-bumbu-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -10849,7 +9635,7 @@
         "category": "Aneka Tumisan",
         "description": "Brokoli cincang kasar tercampur dalam lipatan telur orak-arik.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/orak-arik-telur-brokoli-saus-gurih.webp",
         "slug": "orak-arik-telur-brokoli-saus-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -10950,7 +9736,7 @@
         "category": "Aneka Tumisan",
         "description": "Kemiri dan kunyit memberi lapisan bumbu kuning pada labu dan telur.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-labu-siam-telur-bumbu-kuning.webp",
         "slug": "tumis-labu-siam-telur-bumbu-kuning",
         "protein": null,
         "nutrition_basis": null,
@@ -11067,7 +9853,7 @@
         "category": "Aneka Tumisan",
         "description": "Tahu kecap dengan kol iris yang manis dan sedikit berkuah.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-tahu-kol-bumbu-kecap-gurih.webp",
         "slug": "tumis-tahu-kol-bumbu-kecap-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -11176,7 +9962,7 @@
         "category": "Aneka Tumisan",
         "description": "Bumbu ulek terasi melekat di sela tempe dan batang kangkung.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-kangkung-tempe-bumbu-ulek.webp",
         "slug": "tumis-kangkung-tempe-bumbu-ulek",
         "protein": null,
         "nutrition_basis": null,
@@ -11293,7 +10079,7 @@
         "category": "Aneka Tumisan",
         "description": "Potongan tempe dan kol menyerap kecap pedas rawit.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-tempe-kol-pedas-gurih.webp",
         "slug": "tumis-tempe-kol-pedas-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -11409,7 +10195,7 @@
         "category": "Aneka Tumisan",
         "description": "Kol dan brokoli dimasak singkat agar teksturnya tetap berbeda.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-kol-brokoli-bawang-putih-renyah.webp",
         "slug": "tumis-kol-brokoli-bawang-putih-renyah",
         "protein": null,
         "nutrition_basis": null,
@@ -11510,7 +10296,7 @@
         "category": "Aneka Tumisan",
         "description": "Dua jenis daun ditumis dengan irisan bawang merah dan putih.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-kol-sawi-bumbu-bawang-merah-putih.webp",
         "slug": "tumis-kol-sawi-bumbu-bawang-merah-putih",
         "protein": null,
         "nutrition_basis": null,
@@ -11612,7 +10398,7 @@
         "category": "Aneka Tumisan",
         "description": "Tahu putih lembut dipadukan dengan pipilan jagung manis.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/tumis-tahu-jagung-pipil-manis.webp",
         "slug": "tumis-tahu-jagung-pipil-manis",
         "protein": null,
         "nutrition_basis": null,
@@ -11720,7 +10506,7 @@
         "category": "Aneka Tumisan",
         "description": "Telur puyuh berbumbu saus tiram ditemani kangkung segar.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-tumis.svg",
+        "photo": "/public/images/recipes/cah-kangkung-telur-puyuh-ceplok-saus-tiram.webp",
         "slug": "cah-kangkung-telur-puyuh-ceplok-saus-tiram",
         "protein": null,
         "nutrition_basis": null,
@@ -11822,7 +10608,7 @@
         "category": "Sup & Kuah",
         "description": "Tahu dan tempe menyerap kuah kunyit dari ayam yang dimasak perlahan.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/opor-ayam-tahu-tempe-kuah-kuning.webp",
         "slug": "opor-ayam-tahu-tempe-kuah-kuning",
         "protein": null,
         "nutrition_basis": null,
@@ -11976,7 +10762,7 @@
         "category": "Sup & Kuah",
         "description": "Sup sapi bening dengan wortel dan kentang berukuran sekali suap.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sup-daging-sapi-wortel-kentang-gurih.webp",
         "slug": "sup-daging-sapi-wortel-kentang-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -12092,7 +10878,7 @@
         "category": "Sup & Kuah",
         "description": "Bayam lembut melengkapi jagung manis dan labu yang bening.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sayur-bening-bayam-labu-siam-jagung-manis.webp",
         "slug": "sayur-bening-bayam-labu-siam-jagung-manis",
         "protein": null,
         "nutrition_basis": null,
@@ -12201,7 +10987,7 @@
         "category": "Sup & Kuah",
         "description": "Kari ayam dengan kentang empuk dan tahu beraroma ketumbar.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/kari-ayam-tahu-kentang-kuah-gurih.webp",
         "slug": "kari-ayam-tahu-kentang-kuah-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -12378,7 +11164,7 @@
         "category": "Sup & Kuah",
         "description": "Serabut telur tipis mengikat jagung manis dan potongan ayam.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sup-ayam-jagung-manis-telur-serabut.webp",
         "slug": "sup-ayam-jagung-manis-telur-serabut",
         "protein": null,
         "nutrition_basis": null,
@@ -12479,7 +11265,7 @@
         "category": "Sup & Kuah",
         "description": "Labu siam dan tahu putih disajikan dalam lodeh beraroma daun salam.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sayur-lodeh-labu-siam-tahu-gurih-santan.webp",
         "slug": "sayur-lodeh-labu-siam-tahu-gurih-santan",
         "protein": null,
         "nutrition_basis": null,
@@ -12609,7 +11395,7 @@
         "category": "Sup & Kuah",
         "description": "Opor tanpa ayam dengan tahu lembut dan telur rebus berbumbu.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/opor-telur-tahu-kuah-santan-gurih.webp",
         "slug": "opor-telur-tahu-kuah-santan-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -12755,7 +11541,7 @@
         "category": "Sup & Kuah",
         "description": "Gulai ayam dan kentang dengan kuah cabai bersantan khas Padang.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/gulai-ayam-kentang-rempah-padang.webp",
         "slug": "gulai-ayam-kentang-rempah-padang",
         "protein": null,
         "nutrition_basis": null,
@@ -12932,7 +11718,7 @@
         "category": "Sup & Kuah",
         "description": "Bakso sapi dan telur puyuh melengkapi kuah sawi yang ringan.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sup-sawi-hijau-bakso-telur-puyuh.webp",
         "slug": "sup-sawi-hijau-bakso-telur-puyuh",
         "protein": null,
         "nutrition_basis": null,
@@ -13041,7 +11827,7 @@
         "category": "Sup & Kuah",
         "description": "Telur rebus berkuah kuning dengan wangi serai dan bawang.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/telur-bumbu-kuning-santan-gurih.webp",
         "slug": "telur-bumbu-kuning-santan-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -13179,7 +11965,7 @@
         "category": "Sup & Kuah",
         "description": "Kuah bening terasa manis dari jagung dan irisan wortel.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sayur-bening-jagung-manis-wortel-kol.webp",
         "slug": "sayur-bening-jagung-manis-wortel-kol",
         "protein": null,
         "nutrition_basis": null,
@@ -13288,7 +12074,7 @@
         "category": "Sup & Kuah",
         "description": "Lodeh labu siam dengan tempe yang memberi rasa gurih dan tahu bertekstur lembut.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sayur-lodeh-tahu-tempe-labu-siam.webp",
         "slug": "sayur-lodeh-tahu-tempe-labu-siam",
         "protein": null,
         "nutrition_basis": null,
@@ -13426,7 +12212,7 @@
         "category": "Sup & Kuah",
         "description": "Sup krim jagung dengan butiran utuh dan pita telur halus.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sup-krim-jagung-manis-telur-hangat.webp",
         "slug": "sup-krim-jagung-manis-telur-hangat",
         "protein": null,
         "nutrition_basis": null,
@@ -13527,7 +12313,7 @@
         "category": "Sup & Kuah",
         "description": "Kaldu ayam membumbui kentang dan kol tanpa perlu santan.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sup-kentang-kol-bening-kaldu-ayam.webp",
         "slug": "sup-kentang-kol-bening-kaldu-ayam",
         "protein": null,
         "nutrition_basis": null,
@@ -13628,7 +12414,7 @@
         "category": "Sup & Kuah",
         "description": "Sawi hijau dan jagung memberi perpaduan rasa sedikit pahit dan manis.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sayur-bening-sawi-hijau-jagung-manis.webp",
         "slug": "sayur-bening-sawi-hijau-jagung-manis",
         "protein": null,
         "nutrition_basis": null,
@@ -13729,7 +12515,7 @@
         "category": "Sup & Kuah",
         "description": "Potongan ayam dan jagung manis dalam kuah merica ringan.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sayur-sop-bening-ayam-jagung-manis.webp",
         "slug": "sayur-sop-bening-ayam-jagung-manis",
         "protein": null,
         "nutrition_basis": null,
@@ -13830,7 +12616,7 @@
         "category": "Sup & Kuah",
         "description": "Gulai ayam dengan labu siam bertekstur lembut dan kuah rempah.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/gulai-ayam-labu-siam-kuah-sedap.webp",
         "slug": "gulai-ayam-labu-siam-kuah-sedap",
         "protein": null,
         "nutrition_basis": null,
@@ -14007,7 +12793,7 @@
         "category": "Sup & Kuah",
         "description": "Kaldu sapi beraroma seledri dengan jagung manis pipil.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sup-daging-sapi-jagung-manis-gurih.webp",
         "slug": "sup-daging-sapi-jagung-manis-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -14115,7 +12901,7 @@
         "category": "Sup & Kuah",
         "description": "Labu siam menyerap kuah gulai sapi yang harum daun kunyit.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/gulai-daging-sapi-labu-siam-khas-padang.webp",
         "slug": "gulai-daging-sapi-labu-siam-khas-padang",
         "protein": null,
         "nutrition_basis": null,
@@ -14291,7 +13077,7 @@
         "category": "Sup & Kuah",
         "description": "Sari udang memberi rasa gurih pada kuah labu siam yang ringan.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sayur-bening-labu-siam-udang-segar.webp",
         "slug": "sayur-bening-labu-siam-udang-segar",
         "protein": null,
         "nutrition_basis": null,
@@ -14392,7 +13178,7 @@
         "category": "Sup & Kuah",
         "description": "Sup tahu dan wortel berkuah bening dengan aroma daun bawang.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sup-tahu-wortel-kuah-kaldu-bening.webp",
         "slug": "sup-tahu-wortel-kuah-kaldu-bening",
         "protein": null,
         "nutrition_basis": null,
@@ -14493,7 +13279,7 @@
         "category": "Sup & Kuah",
         "description": "Kentang yang empuk dan kol manis dimasak dalam rebusan bawang sederhana.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sayur-bening-kentang-kol-segar.webp",
         "slug": "sayur-bening-kentang-kol-segar",
         "protein": null,
         "nutrition_basis": null,
@@ -14594,7 +13380,7 @@
         "category": "Sup & Kuah",
         "description": "Seledri segar memberi aroma khas pada sup kentang wortel.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sup-kentang-wortel-bumbu-seledri.webp",
         "slug": "sup-kentang-wortel-bumbu-seledri",
         "protein": null,
         "nutrition_basis": null,
@@ -14695,7 +13481,7 @@
         "category": "Sup & Kuah",
         "description": "Labu siam dan wortel diiris serasi lalu dimasak dalam kuah bawang.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sayur-bening-labu-siam-wortel-kuah-bawang.webp",
         "slug": "sayur-bening-labu-siam-wortel-kuah-bawang",
         "protein": null,
         "nutrition_basis": null,
@@ -14796,7 +13582,7 @@
         "category": "Sup & Kuah",
         "description": "Telur rebus dan ayam berbagi kuah opor kuning yang lembut.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/opor-ayam-telur-kuah-kuning.webp",
         "slug": "opor-ayam-telur-kuah-kuning",
         "protein": null,
         "nutrition_basis": null,
@@ -14942,7 +13728,7 @@
         "category": "Sup & Kuah",
         "description": "Semur kentang dan tahu berkuah kecap dengan sentuhan pala.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/semur-tahu-kentang-kuah-gurih.webp",
         "slug": "semur-tahu-kentang-kuah-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -15065,7 +13851,7 @@
         "category": "Sup & Kuah",
         "description": "Tongseng ayam dengan tomat dan kol yang masih sedikit renyah.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/tongseng-ayam-kol-kuah-santan-gurih.webp",
         "slug": "tongseng-ayam-kol-kuah-santan-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -15233,7 +14019,7 @@
         "category": "Sup & Kuah",
         "description": "Sapi empuk dan kol berpadu dalam kuah tongseng santan yang kental.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/tongseng-sapi-kol-kuah-kental-gurih.webp",
         "slug": "tongseng-sapi-kol-kuah-kental-gurih",
         "protein": null,
         "nutrition_basis": null,
@@ -15402,7 +14188,7 @@
         "category": "Sup & Kuah",
         "description": "Tempe dan labu siam iris dimasak dalam santan dengan lengkuas memar.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sayur-gurih-labu-siam-tempe-santan.webp",
         "slug": "sayur-gurih-labu-siam-tempe-santan",
         "protein": null,
         "nutrition_basis": null,
@@ -15532,7 +14318,7 @@
         "category": "Sup & Kuah",
         "description": "Serabut telur halus tersangkut di sela kuntum brokoli hijau.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sup-telur-serabut-brokoli-bening.webp",
         "slug": "sup-telur-serabut-brokoli-bening",
         "protein": null,
         "nutrition_basis": null,
@@ -15626,7 +14412,7 @@
         "category": "Sup & Kuah",
         "description": "Bakso memberi rasa gurih pada sup tahu dan sawi hijau.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sup-tahu-sawi-kuah-bakso-hangat.webp",
         "slug": "sup-tahu-sawi-kuah-bakso-hangat",
         "protein": null,
         "nutrition_basis": null,
@@ -15735,7 +14521,7 @@
         "category": "Sup & Kuah",
         "description": "Sup tahu sutra dan udang dengan irisan jahe yang menghangatkan.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sup.svg",
+        "photo": "/public/images/recipes/sup-tahu-sutra-udang-kuah-jahe.webp",
         "slug": "sup-tahu-sutra-udang-kuah-jahe",
         "protein": null,
         "nutrition_basis": null,
@@ -15836,7 +14622,7 @@
         "category": "Aneka Gorengan",
         "description": "Bakwan jagung berpinggir renyah dengan potongan udang dan daun bawang.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-gorengan.svg",
+        "photo": "/public/images/recipes/bakwan-jagung-udang-daun-bawang-renyah.webp",
         "slug": "bakwan-jagung-udang-daun-bawang-renyah",
         "protein": null,
         "nutrition_basis": null,
@@ -15958,7 +14744,7 @@
         "category": "Aneka Gorengan",
         "description": "Tempe tipis khas Purwokerto dengan balutan tepung lentur berbintik daun bawang.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-gorengan.svg",
+        "photo": "/public/images/recipes/tempe-mendoan-purwokerto-daun-bawang.webp",
         "slug": "tempe-mendoan-purwokerto-daun-bawang",
         "protein": null,
         "nutrition_basis": null,
@@ -16072,7 +14858,7 @@
         "category": "Aneka Gorengan",
         "description": "Perkedel jagung dengan bagian tengah empuk dan aroma bawang merah.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-gorengan.svg",
+        "photo": "/public/images/recipes/perkedel-jagung-manis-daun-bawang.webp",
         "slug": "perkedel-jagung-manis-daun-bawang",
         "protein": null,
         "nutrition_basis": null,
@@ -16195,7 +14981,7 @@
         "category": "Aneka Gorengan",
         "description": "Remah tahu dan pipilan jagung dalam lapisan tipis tepung beras.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-gorengan.svg",
+        "photo": "/public/images/recipes/bakwan-jagung-tahu-renyah.webp",
         "slug": "bakwan-jagung-tahu-renyah",
         "protein": null,
         "nutrition_basis": null,
@@ -16317,7 +15103,7 @@
         "category": "Aneka Gorengan",
         "description": "Tahu berongga dengan isian tumis kol, wortel dan tauge berbalut tepung garing.",
         "difficulty": "Sedang",
-        "photo": "/public/images/resep-gorengan.svg",
+        "photo": "/public/images/recipes/tahu-isi-sayuran-kol-wortel-toge-krispi.webp",
         "slug": "tahu-isi-sayuran-kol-wortel-toge-krispi",
         "protein": null,
         "nutrition_basis": null,
@@ -16463,7 +15249,7 @@
         "category": "Aneka Gorengan",
         "description": "Perkedel tahu bertekstur lembut dengan irisan daun bawang dan selimut telur.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-gorengan.svg",
+        "photo": "/public/images/recipes/perkedel-tahu-telur-daun-bawang.webp",
         "slug": "perkedel-tahu-telur-daun-bawang",
         "protein": null,
         "nutrition_basis": null,
@@ -16571,7 +15357,7 @@
         "category": "Aneka Gorengan",
         "description": "Kol iris halus membentuk pinggiran bakwan yang tipis di antara jagung manis.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-gorengan.svg",
+        "photo": "/public/images/recipes/bakwan-jagung-kol-renyah-krispi.webp",
         "slug": "bakwan-jagung-kol-renyah-krispi",
         "protein": null,
         "nutrition_basis": null,
@@ -16693,7 +15479,7 @@
         "category": "Sambal & Pelengkap",
         "description": "Tahu pong menyerap kuah gula merah dan asam jawa dengan rawit tumbuk.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sambal.svg",
+        "photo": "/public/images/recipes/tahu-gejrot-bumbu-cabai-bawang-pedas-asam.webp",
         "slug": "tahu-gejrot-bumbu-cabai-bawang-pedas-asam",
         "protein": null,
         "nutrition_basis": null,
@@ -16808,7 +15594,7 @@
         "category": "Sambal & Pelengkap",
         "description": "Sambal bawang bertekstur kasar dengan aroma rawit dan minyak bawang panas.",
         "difficulty": "Mudah",
-        "photo": "/public/images/resep-sambal.svg",
+        "photo": "/public/images/recipes/sambal-bawang-goreng-pedas-gurih.webp",
         "slug": "sambal-bawang-goreng-pedas-gurih",
         "protein": null,
         "nutrition_basis": null,

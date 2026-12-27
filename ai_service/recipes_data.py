@@ -21,18 +21,19 @@ def read_catalog():
         raise ValueError("Katalog resep tidak valid")
     return rows
 
+def canonical(text):
+    aliases = {'toge':'tauge','kubis':'kol','cabe':'cabai','daging ayam':'ayam','mie':'mi','telur ayam':'telur'}
+    text = " ".join(text.split()).casefold()
+    return re.sub(r'\b(toge|kubis|cabe|daging ayam|telur ayam|mie)\b',lambda m:aliases[m[0]],text)
+
 def recommend(ingredients, catalog=None):
-    aliases={"toge":"tauge","kubis":"kol","daging ayam":"ayam","cabe":"cabai"}
-    def words(value):
-        name=value.lower().strip()
-        return set(re.findall(r"\w+",aliases.get(name,name)))
-    available=[words(name) for name in ingredients if name.strip()]
+    available={canonical(name) for name in ingredients if name.strip()}
     results=[]
     for recipe in (read_catalog() if catalog is None else catalog):
-        tags=recipe["ingredient_tags"]
-        matched=[tag for tag in tags if any(w and (w<=words(tag) or words(tag)<=w) for w in available)]
+        tags=list(dict.fromkeys(map(canonical,recipe["ingredient_tags"])))
+        matched=[tag for tag in tags if tag in available]
         if matched:
             results.append({**recipe,"match_score":{"matched_ingredients":matched,
-                "missing_ingredients":[t for t in tags if t not in matched],"matched_count":len(matched),
+                "missing_ingredients":[t for t in tags if t not in available],"matched_count":len(matched),
                 "total_required":len(tags),"percentage":round(100*len(matched)/len(tags))}})
-    return sorted(results,key=lambda r:-r["match_score"]["percentage"])
+    return sorted(results,key=lambda r:(-r["match_score"]["matched_count"],r["match_score"]["total_required"]))

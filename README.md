@@ -16,7 +16,7 @@ Sering kali kita membeli bahan baru karena belum tahu cara mengolah sisa sayur, 
 
 ## Fitur utama
 
-- **Katalog resep Indonesia.** Cari berdasarkan judul atau bahan, saring menurut kategori, lalu lihat takaran, porsi, tips, dan langkah memasak. Snapshot ini berisi 142 resep. Sebagian foto masih memakai ilustrasi sementara.
+- **Katalog resep Indonesia.** Cari berdasarkan judul atau bahan, saring menurut kategori, lalu lihat takaran, porsi, dan langkah memasak. Katalog ini berisi 132 resep.
 - **Pemindai bahan.** Ambil foto dengan kamera atau pilih gambar. Periksa label dan kotak deteksi sebelum meminta rekomendasi. Bahan juga bisa ditambahkan atau dihapus secara manual.
 - **Chef SikulKas.** Tanyakan menu berdasarkan stok, batas waktu, atau jumlah porsi. Jawaban yang bersumber langsung dari katalog diberi label.
 - **Akun dan favorit.** Favorit tersimpan di akun masing-masing. Jika tamu memilih resep untuk disimpan, aplikasi membuka formulir masuk dan melanjutkan penyimpanan setelah login.

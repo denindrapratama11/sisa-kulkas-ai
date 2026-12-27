@@ -7,6 +7,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const portal = $('#portal');
 const login = 'login.html';
 const pageSize = 6;
+let maxMinutes=0;
 let data, route, checked, busy=false, page=1, query='', filter='';
 const list = values=>(values || []).join(', ');
 const date = value=>value ? String(value).slice(0,10).split('-').reverse().join('/') : '—';
@@ -196,16 +197,44 @@ function table() {
   return `<section class="panel records"><div class="toolbar">
     <label>${icon('search')}<input type="search" aria-label="${label}" placeholder="${label}" value="${esc(query)}"></label>
     <select aria-label="Filter ${recipes?'kategori':'peran'}"><option value="">${recipes?'Semua kategori':'Semua peran'}</option>
-    ${options.map(v=>`<option ${filter===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>
+    ${options.map(v=>`<option ${filter===v?'selected':''}>${esc(v)}</option>`).join('')}</select>
+    ${recipes?`<select id="duration" aria-label="Batas waktu memasak"><option value="0">Semua durasi</option>
+      ${[15,30,45,60].map(n=>`<option value="${n}" ${maxMinutes===n?'selected':''}>Maks. ${n} menit</option>`).join('')}
+      </select>${preview?'':'<button id="export-recipes">Unduh CSV</button>'}`:''}</div>
     <div id="results"></div></section>`;
+}
+
+function exportRecipes(rows) {
+  const lines=[['ID','Nama resep','Kategori','Durasi (menit)','Kesulitan','Porsi'],
+    ...rows.map(r=>[r.id,r.title,r.category,r.prep_time_minutes,r.difficulty,r.servings])];
+  const cell=value=>{
+    const text=String(value??'').replace(/"/g,'""');
+    return '"'+(/^\s*[=+@-]/.test(text)?"'":'')+text+'"';
+  };
+  const csv=lines.map(row=>row.map(cell).join(',')).join('\r\n');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+  link.download='katalog-resep.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  $('#message').textContent='Laporan berisi '+rows.length+' resep. Unduhan CSV dimulai.';
 }
 
 function results() {
   const recipes=route==='resep';
+  const normalize=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
+  const term=normalize(query);
   const rows=(recipes?data.recipes:data.users||[]).filter(r=>{
+    if (recipes && maxMinutes && !(r.prep_time_minutes>0 && r.prep_time_minutes<=maxMinutes)) return false;
     const text=recipes?[r.title,list(r.main_ingredients),list(r.seasonings)]:[r.name,r.email];
-    return (!filter || filter===(recipes?r.category:r.role)) && text.join(' ').toLowerCase().includes(query.trim().toLowerCase());
+    return (!filter || filter===(recipes?r.category:r.role)) && normalize(text.join(' ')).includes(term);
   });
+  const download=$('#export-recipes');
+  if (download) {
+    download.disabled=!rows.length;
+    download.onclick=()=>exportRecipes(rows);
+    $('#message').textContent=term||filter||maxMinutes ? rows.length+' resep sesuai pencarian dan filter.' : '';
+  }
   const total=Math.max(1,Math.ceil(rows.length/pageSize));
   page=Math.min(page,total);
   const start=(page-1)*pageSize;
@@ -230,7 +259,7 @@ function render() {
   const hash=location.hash.slice(1);
   const next=Object.hasOwn(pages,hash)?hash:'dashboard';
   $('#view').classList.toggle('entering',route!==next);
-  if (next!==route) {page=1;query=filter='';}
+  if (next!==route) {page=1;query=filter='';maxMinutes=0;}
   route=next;
   $('h1').textContent=$('.crumb span').textContent=pages[route];
   document.title=pages[route]+' · Admin Sisa Kulkas';
@@ -258,6 +287,7 @@ function render() {
     results();
     $('.toolbar input').oninput=e=>{query=e.target.value;page=1;results();};
     $('.toolbar select').onchange=e=>{filter=e.target.value;page=1;results();};
+    if ($('#duration')) $('#duration').onchange=e=>{maxMinutes=Number(e.target.value);page=1;results();};
   }
   if (!reduced.matches && $('#view').classList.contains('entering')) document.querySelectorAll('[data-count]').forEach(el=>{
     const start=performance.now();

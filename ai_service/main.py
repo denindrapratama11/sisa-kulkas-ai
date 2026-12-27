@@ -59,22 +59,32 @@ def detect_ingredients(file: UploadFile = File(...)):
     detections = merge_detections(results)
     return {"success": True, "detected_ingredients": list(detections.values()), "recommended_recipes": recommend(list(detections))}
 
+def box_iou(a, b):
+    width = max(0, min(a[2], b[2]) - max(a[0], b[0]))
+    height = max(0, min(a[3], b[3]) - max(a[1], b[1]))
+    intersection = width * height
+    union = sum((x2-x1)*(y2-y1) for x1,y1,x2,y2 in (a,b)) - intersection
+    return intersection / union if union > 0 else 0
+
 def merge_detections(results):
-    """Retain strong detections or labels supported at both scales."""
+    """Require spatial agreement across scales for weaker detections."""
     aliases = {"beef": "daging sapi", "onion": "bawang bombai", "toge": "tauge"}
     detections = {}
-    support = {}
+    candidates = {}
     for scale, result in enumerate(results):
         boxes = result.boxes
         for cls, score, box in zip(boxes.cls.tolist(), boxes.conf.tolist(), boxes.xyxyn.tolist()):
             label = result.names[int(cls)].lower().replace("_", " ").replace("-", " ")
             name = "udang" if label.startswith("shrimp") else aliases.get(label, label)
             if score >= 0.35:
-                support.setdefault(name, set()).add(scale)
-            if name not in detections or score > detections[name]["confidence"]:
+                candidates.setdefault(name, []).append((score, scale, box))
+    for name, items in candidates.items():
+        for score, scale, box in sorted(items, reverse=True):
+            if score >= 0.60 or any(other != scale and box_iou(box, b) >= 0.30
+                                    for _, other, b in items):
                 detections[name] = {"name": name, "confidence": score, "box": box}
-    return {name: item for name, item in detections.items()
-            if item["confidence"] >= 0.60 or len(support.get(name, ())) >= 2}
+                break
+    return detections
 
 @app.post("/api/recommend")
 def smart_combo_matching(req: RecommendRequest):

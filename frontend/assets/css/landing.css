@@ -123,7 +123,7 @@ h1 {
   text-wrap: balance;
 }
 h1 span { display: inline-block; }
-.accent, h2, form button { color: var(--accent); }
+.accent { color: var(--accent); }
 .accent { position: relative; }
 .accent svg {
   position: absolute;
@@ -147,8 +147,40 @@ main p { margin: .55em auto 1.95em; max-width: min(90%, 41em); }
   font-size: max(14px, .84em);
   font-weight: 600;
 }
-dialog { width: min(24em, 75%); padding: 1.5em; border: none; border-radius: 1em; }
-dialog::backdrop { background: #10190855; }
+nav [aria-current] { color:var(--leaf); text-decoration:underline; text-underline-offset:.42em; text-decoration-thickness:1px }
+#info { width:min(90%,1140px); margin:clamp(40px,6vw,88px) auto 60px; text-align:center; font-size:clamp(14px,1.35vw,18px) }
+#info h2,#info strong { font:700 clamp(33px,3.4vw,46px)/1.18 Fredoka,sans-serif; letter-spacing:-.025em }
+#info h2 span { color:var(--leaf) }
+#info p { margin:.25em 0 1.35em }
+#info strong { display:block; font-size:clamp(21px,2.1vw,28px); margin-bottom:.2em }
+#info .cta { border-radius:14px; margin-top:1em }
+.steps { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:6%; margin:1.8em auto 1.6em; width:92%; counter-reset:step }
+.steps li { position:relative; counter-increment:step; text-wrap:balance }
+.steps li::before { content:counter(step); position:absolute; top:-.35em; left:-.2em; background:var(--leaf); color:white; width:1.6em; height:1.6em; border:2px solid white; border-radius:50%; font:700 1.35em Fredoka,sans-serif; display:grid; place-items:center }
+.picture { aspect-ratio:1; border-radius:14px; background:center/cover no-repeat }
+.steps .picture { margin-bottom:14px }
+.scan { background-image:url('../../../public/images/landing-scan.jpg'); background-position:center 52% }
+.choose { background-image:url('../../../public/images/landing-pilih-resep.jpg') }
+.cook { background-image:url('../../../public/images/landing-masak.jpg'); background-position:18% center }
+.favorite { background-image:url('../../../public/images/landing-favorit.jpg') }
+.chef { background-image:url('../../../public/images/landing-chef.jpg') }
+.feature-links { display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px,3vw,46px); text-align:left; margin:2em auto; width:94% }
+.feature-links a { display:grid; grid-template-columns:1fr 41%; gap:6%; padding:4% 6%; border-radius:16px; background:#d1efb2 }
+.feature-links a:nth-child(2),.feature-links a:nth-child(3) { background:#fcf0ce }
+.feature-links a:hover strong { color:var(--leaf) }
+.about { display:grid; grid-template-columns:48% 1fr; gap:4%; text-align:left; align-items:center; font-size:1.1em }
+.about .kitchen { aspect-ratio:199/218; background-image:url('../../../public/images/landing-tentang.jpg') }
+#info .about p { margin:1em 0 }
+@media(max-width:760px){
+  .steps,.feature-links,.about { grid-template-columns:1fr; gap:26px }
+  .steps { max-width:320px }
+  .feature-links { width:100%; max-width:480px }
+  .feature-links a { padding:16px; gap:12px; grid-template-columns:1fr 36% }
+  #info .feature-links strong { font-size:19px }
+  .about { max-width:480px; margin:auto }
+  .about .kitchen { aspect-ratio:1.4; background-position-y:51% }
+}
+@media(prefers-reduced-motion:no-preference){ #info:not([hidden]) { animation:fade .25s ease } }
 h2 { margin: 0; }
 .showcase {
   position: relative;
@@ -276,11 +308,7 @@ h2 { margin: 0; }
   .gallery > div { animation-delay: var(--delay, 125ms); }
   :where(.gallery.ready) .track { animation: slide var(--period) linear infinite; }
   .gallery > div:nth-child(even) .track { animation-direction: reverse; }
-  body:has(dialog[open]) :is(.gallery, .track, .garden svg),
-  body:has(dialog[open]) .garden::before,
-  body:has(dialog[open]) .garden::after {
-    animation-play-state: paused;
-  }
+
   .cta { transition: transform 160ms var(--ease), background-color 180ms ease; }
   @media (hover: hover) and (pointer: fine) {
     .gallery i::before { transition: transform 400ms var(--ease); }

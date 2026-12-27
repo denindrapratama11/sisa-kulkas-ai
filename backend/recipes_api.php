@@ -86,28 +86,17 @@ if ($matchIngredientsRaw !== null) {
         $userIngredients = [];
     }
 
+    $key=static fn($name)=>preg_replace_callback('/\b(toge|kubis|cabe|daging ayam|telur ayam|mie)\b/',
+        static fn($m)=>['toge'=>'tauge','kubis'=>'kol','cabe'=>'cabai','daging ayam'=>'ayam','telur ayam'=>'telur','mie'=>'mi'][$m[0]],
+        strtolower(trim(preg_replace('/\s+/', ' ', $name))));
+    $available=array_map($key,$userIngredients);
     $scoredRecipes = [];
     foreach ($recipes as $recipe) {
-        $recipeIngredients = array_map('strtolower', $recipe['ingredient_tags']);
+        $recipeIngredients = array_unique(array_map($key,$recipe['ingredient_tags']));
         $totalRequired = count($recipeIngredients);
-        $matched = [];
-        $missing = [];
-
-        foreach ($recipeIngredients as $req) {
-            $isFound = false;
-            foreach ($userIngredients as $userIng) {
-                if (str_contains($req, $userIng) || str_contains($userIng, $req)) {
-                    $isFound = true;
-                    break;
-                }
-            }
-            if ($isFound) {
-                $matched[] = $req;
-            } else {
-                $missing[] = $req;
-            }
-        }
-
+        $matched = array_values(array_intersect($recipeIngredients,$available));
+        $missing = array_values(array_diff($recipeIngredients,$available));
+        if (!$matched) continue;
         $matchCount = count($matched);
         $matchPercentage = $totalRequired > 0 ? round(($matchCount / $totalRequired) * 100) : 0;
 
@@ -123,9 +112,10 @@ if ($matchIngredientsRaw !== null) {
         $scoredRecipes[] = $recipeCopy;
     }
 
-    // Urutkan resep berdasarkan persentase kecocokan tertinggi
+    // Dahulukan kombinasi terbanyak, lalu bahan tambahan paling sedikit.
     usort($scoredRecipes, function($a, $b) {
-        return $b['match_score']['percentage'] <=> $a['match_score']['percentage'];
+        return ($b['match_score']['matched_count'] <=> $a['match_score']['matched_count'])
+            ?: ($a['match_score']['total_required'] <=> $b['match_score']['total_required']);
     });
 
     echo json_encode([
@@ -139,7 +129,7 @@ if ($matchIngredientsRaw !== null) {
 
 // 4. ENDPOINT STANDAR: SEARCH & CATEGORY FILTER
 // Contoh: /backend/recipes_api.php?category=Aneka+Tumisan&search=kangkung
-$search = strtolower(trim($_GET['search'] ?? ''));
+$search = strtolower(trim(preg_replace('/\s+/', ' ', $_GET['search'] ?? '')));
 $category = trim($_GET['category'] ?? 'Semua');
 
 $filtered = array_filter($recipes, function ($item) use ($search, $category) {
@@ -175,6 +165,11 @@ $filtered = array_filter($recipes, function ($item) use ($search, $category) {
     return $matchCategory && $matchSearch;
 });
 
+// Compress the public list only when PHP isn't already compressing responses.
+if (function_exists('ob_gzhandler') && !ini_get('zlib.output_compression')
+    && !in_array('ob_gzhandler', ob_list_handlers(), true)) {
+    ob_start('ob_gzhandler');
+}
 echo json_encode([
     'success' => true,
     'total'   => count($filtered),

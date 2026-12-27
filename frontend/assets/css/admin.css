@@ -137,6 +137,9 @@ li i,.status:before,[data-status]:before{width:9px;height:9px;background:#a2aa9f
 
 .records{padding:0}
 .toolbar,footer{padding:18px 22px}
+.toolbar{flex-wrap:wrap}
+.toolbar label{min-width:min(205px,100%)}
+#export-recipes{color:var(--green);font-weight:700}
 .toolbar label{position:relative;flex:1;max-width:400px}
 .toolbar svg{position:absolute;top:12px;left:14px;color:var(--muted)}
 .toolbar input{width:100%;padding-left:44px}

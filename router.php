@@ -6,6 +6,7 @@ if (PHP_SAPI !== 'cli-server') {
 }
 $path=rawurldecode(explode('?',$_SERVER['REQUEST_URI'],2)[0]);
 $routes=[
+    '~^/public/images/recipes/[a-z0-9-]+\.webp$~D',
     '~^/(?:index\.php)?$~D',
     '~^/backend/(?:login|register|logout|check_email|forgot_password|user_session|profile|csrf|admin_api|recipes_api|favorites_api|scan_api|chat_api|substitute_api)\.php$~D',
     '~^/frontend/views/(?:admin\.php|dashboard\.php|[a-z_-]+\.html)$~D',

@@ -95,7 +95,7 @@ function catalogUpdate($file,$input) {
             if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$r['slug'])) reject(422,'Slug tidak valid.');
             foreach ($rows as $i=>$other) if ($i!==$index && $other['slug']===$r['slug']) reject(409,'Slug sudah digunakan.');
             $placeholder = preg_match('~^/public/images/resep-(?:lauk|tumis|sup|gorengan|sambal)\.svg$~D', $r['photo'] ?? '');
-            if (!empty($r['photo']) && ((!$placeholder && !preg_match('~^/public/images/[\w.-]+\.(?:png|webp|jpe?g)$~iD',$r['photo'])) || !is_file(dirname(__DIR__).$r['photo']))) reject(422,'Foto harus tersedia di public/images.');
+            if (!empty($r['photo']) && ((!$placeholder && !preg_match('~^/public/images/(?:recipes/[a-z0-9-]+\.webp|[\w.-]+\.(?:png|webp|jpe?g))$~iD',$r['photo'])) || !is_file(dirname(__DIR__).$r['photo']))) reject(422,'Foto harus tersedia di public/images.');
             foreach (['prep_time_minutes','servings','calories'] as $k) {
                 $v=array_key_exists($k,$input)?$input[$k]:($r[$k]??null);
                 if ($v===null || $v==='') { $r[$k]=null; continue; }

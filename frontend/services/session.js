@@ -27,7 +27,7 @@ document.addEventListener('click',async event=>{
     await closed;
     modal.remove();
     if(modal.returnValue!=='logout'){
-      document.querySelector('#profile-menu summary')?.focus();
+      link.focus();
       return;
     }
   }
@@ -36,7 +36,7 @@ document.addEventListener('click',async event=>{
     if (!response.ok) throw new Error();
     window.accountUpdates?.postMessage('changed');
     window.dispatchEvent(new Event('sisa-logout'));
-    location.replace('/frontend/views/login.html');
+    location.replace('/frontend/views/recipes.html');
   } catch {
     alert('Gagal keluar. Silakan coba lagi.');
   }

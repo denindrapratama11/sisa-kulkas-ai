@@ -2,6 +2,11 @@
 
 const standaloneAuth = document.querySelector('form#login,form#register,form#forgot_password');
 if (standaloneAuth) {
+  if (standaloneAuth.id === 'forgot_password') {
+    window.addEventListener('hashchange', () => {
+      if (/^#reset=[0-9a-f]{64}$/.test(location.hash)) location.reload();
+    });
+  }
   window.addEventListener('pagereveal',event=>{
     if (event.viewTransition) document.body.classList.add('switching');
   });

@@ -19,3 +19,18 @@ CREATE TABLE IF NOT EXISTS favorites (
     UNIQUE KEY unique_user_recipe (user_id, recipe_id),
     CONSTRAINT fk_favorites_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS auth_limits (
+    key_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+    hits INT UNSIGNED NOT NULL,
+    expiry BIGINT UNSIGNED NOT NULL,
+    INDEX (expiry)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS auth_recovery (
+    digest CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+    uid INT NOT NULL UNIQUE,
+    binding CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    expiry BIGINT UNSIGNED NOT NULL,
+    INDEX (expiry)
+) ENGINE=InnoDB;

@@ -8,6 +8,50 @@ main:has(#chef:not([hidden])){padding-block:0}
 #chef-new{margin-left:auto;border-radius:40px;border:1px solid #c9dabd;font-size:14px;background:white;padding:0 18px;gap:5px}
 .chef-scroll{display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cfddc4 transparent}
 .chef-start,.chef-log,#chef-form{width:min(100%,790px);margin-inline:auto}
+#ask-chef{position:fixed;right:24px;bottom:24px;z-index:5;display:grid;place-items:center;width:54px;height:54px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--green,#587d36);background:#f5faee;box-shadow:0 4px 14px #23451c26;touch-action:none;user-select:none;cursor:grab}
+#ask-chef:active{cursor:grabbing}
+#ask-chef .chef-face{width:80%;pointer-events:none}
+#ask-chef:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:960px){
+  #ask-chef{width:48px;height:48px;right:16px;bottom:calc(94px + env(safe-area-inset-bottom))}
+  main:has(#ask-chef:not([hidden])){padding-bottom:calc(164px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference){
+  #ask-chef{transition:transform .2s ease,box-shadow .2s ease}
+  #ask-chef:enabled:hover{box-shadow:0 6px 18px #23451c36}
+}
+body:has(#chef-popup[open]){overflow:hidden}
+#chef-popup{position:fixed;inset:auto 16px 16px auto;margin:0;padding:0;border:1px solid #dae5d3;border-radius:22px;width:min(414px,100vw - 32px);height:min(610px,100dvh - 32px);max-height:none;max-width:none;background:#f8faf5;box-shadow:0 14px 50px #193d182b;overflow:hidden}
+#chef-popup.left-side{left:16px;right:auto}
+#chef-popup.top-side{top:16px;bottom:auto}
+#chef-popup::backdrop{background:#162e192e}
+#chef-dismiss{position:absolute;top:9px;right:8px;z-index:2;background:transparent;border:0;color:#23451c;width:38px;height:38px;min-height:0;padding:0;font:26px/1 Arial;cursor:pointer}
+#chef-frame{width:100%;height:100%;display:block;border:0}
+.chef-embedded aside,.chef-embedded .skip{display:none}
+.chef-embedded main#home{padding:0;margin:0}
+:is(#chef-popup,.chef-embedded) #chef{height:min(100%,var(--view-height,100dvh));margin:0;padding:0 14px 12px;font-size:14px}
+.chef-embedded #home #chef{height:100dvh}
+:is(#chef-popup,.chef-embedded) .chef-bar{padding:10px 34px 10px 0;gap:6px}
+:is(#chef-popup,.chef-embedded) .chef-bar b{font-size:14px}
+:is(#chef-popup,.chef-embedded) .chef-bar .chef-face{width:32px}
+:is(#chef-popup,.chef-embedded) .chef-bar p,:is(#chef-popup,.chef-embedded) .chef-ideas small{display:none}
+:is(#chef-popup,.chef-embedded) #chef-new{font-size:12px;min-height:36px;padding:0 9px;white-space:nowrap}
+:is(#chef-popup,.chef-embedded) .chef-start{padding:12px 2px}
+:is(#chef-popup,.chef-embedded) .chef-start .chef-face{width:68px}
+:is(#chef-popup,.chef-embedded) .chef-start h1{font-size:21px}
+:is(#chef-popup,.chef-embedded) .chef-start>p{font-size:13px}
+:is(#chef-popup,.chef-embedded) .chef-ideas{grid-template-columns:1fr;gap:7px;margin-top:15px}
+:is(#chef-popup,.chef-embedded) .chef-ideas button{display:flex;flex-direction:row;align-items:center;min-height:48px;padding:7px 12px;font-size:13px;gap:10px}
+:is(#chef-popup,.chef-embedded) .chef-ideas i{padding:5px}
+:is(#chef-popup,.chef-embedded) .chef-row .chef-face{display:none}
+:is(#chef-popup,.chef-embedded) .chef-text{max-width:96%;padding:10px}
+:is(#chef-popup,.chef-embedded) #chef-form{padding:4px 6px 4px 14px}
+:is(#chef-popup,.chef-embedded) #chef-form textarea::placeholder{font-size:12px}
+.chef-compose{min-width:0}
+#chef-stock:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:0 14px;width:min(100%,790px);margin:8px auto 0;padding:0 12px;font-size:14px;color:var(--deep)}
+#chef-stock span{flex:1 1 145px;min-width:0;max-height:3.2em;overflow:auto;overflow-wrap:anywhere}
+#chef-stock button{color:var(--green);font-size:13px}
+.chef-recipe div{overflow-wrap:anywhere;min-width:0}
 .chef-start{margin-block:auto;text-align:center;padding:26px 6px 34px}
 .chef-start .chef-face{width:clamp(86px,15vh,144px)}
 .chef-start h1{font-size:clamp(29px,3vw,46px);margin:12px 0}

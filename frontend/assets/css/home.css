@@ -38,22 +38,14 @@ header,.line { justify-content:space-between }
 header { margin-bottom:26px }
 #account { font-size:14px; flex-shrink:0 }
 #account #profile-menu{position:relative;z-index:2;padding:0}
-#profile-menu summary{display:grid;place-items:center;list-style:none;cursor:pointer;width:46px;height:46px;border-radius:50%;background:var(--green);color:white;font-size:18px}
-#profile-menu summary::-webkit-details-marker{display:none}
-#profile-menu summary:hover,#profile-menu[open] summary{background:var(--deep)}
-#profile-menu>div{position:absolute;right:0;top:calc(100% + 9px);width:min(272px,88vw);max-height:calc(100dvh - 100px);overflow:auto;background:white;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 8px 28px #23451c1a}
-#profile-menu summary{font-weight:700}
-#profile-menu summary img{width:46px;height:46px;border-radius:50%;object-fit:cover}
-#profile-menu .owner{padding:10px 12px 16px;border-bottom:1px solid var(--line);margin-bottom:4px;overflow-wrap:anywhere}
-#profile-menu small{display:block;color:#536350;font-size:13px}
-#profile-menu a:last-child{border-top:1px solid var(--line);color:#933e32;border-radius:0}
+#account #profile-menu{display:grid;place-items:center;list-style:none;cursor:pointer;width:46px;height:46px;border-radius:50%;background:var(--green);color:white;font-size:18px}
+#account #profile-menu:hover{background:var(--deep)}
+#account #profile-menu{font-weight:700}
+#account #profile-menu img{width:46px;height:46px;border-radius:50%;object-fit:cover}
 @media(prefers-reduced-motion:no-preference){
-  #profile-menu[open]>div{animation:appear .2s var(--ease)}
-  #profile-menu summary{transition:transform .18s var(--ease)}
-  #profile-menu summary:hover{transform:scale(1.04)}
+  #account #profile-menu{transition:transform .18s var(--ease)}
+  #account #profile-menu:hover{transform:scale(1.04)}
 }
-#profile-menu a{display:flex;justify-content:flex-start;padding:0 12px;border-radius:10px;font-weight:600;color:var(--deep)}
-#profile-menu a:hover,#profile-menu a:focus-visible{background:var(--soft)}
 .search { width:min(58%,640px); background:white; border:1px solid var(--line); border-radius:100px; height:50px; padding:0 20px; color:var(--muted) }
 .search input { border:0; outline:none; width:100%; min-width:0; background:transparent; color:#171717; font-size:14px }
 .search:focus-within { border-color:var(--green); box-shadow:0 0 0 4px var(--soft) }
@@ -67,11 +59,11 @@ h1>span:last-child { color:var(--green) }
 h1>span span { display:block }
 .copy p { max-width:31em; color:#414c38; margin:16px 0 22px; font-size:clamp(14px,1.12vw,17px) }
 .copy button { min-height:48px; font-size:14px }
-.scene { position:absolute; inset:0 0 0 49%; mask-image:linear-gradient(90deg,transparent,#000 35%) }
+.scene { position:absolute; inset:0 0 0 53%; mask-image:linear-gradient(90deg,transparent,#0001 6%,#0008 19%,#000e 30%,#000 36%) }
 .scene { container-type:size }
-.photo { position:absolute; top:50%; left:50%; translate:-50% -50%; width:max(100%,159cqh); aspect-ratio:1.5 }
+.photo { position:absolute; top:20%; left:50%; translate:-50% -20%; width:max(100%,159cqh); aspect-ratio:3/2 }
 .photo img { width:100%; height:100%; object-fit:cover; display:block }
-.focus { position:absolute; inset:31% 39% 32%; overflow:hidden; border-radius:3px }
+.focus { position:absolute; inset:20% 29% 37% 54%; rotate:-5deg; overflow:hidden; border-radius:3px }
 .focus::after { content:""; position:absolute; inset:0; --corner:linear-gradient(white,white); background:
   var(--corner) left top, var(--corner) right top, var(--corner) left bottom, var(--corner) right bottom,
   var(--corner) left top, var(--corner) right top, var(--corner) left bottom, var(--corner) right bottom;
@@ -126,6 +118,8 @@ h2 i { font-size:.64em; color:var(--green); vertical-align:middle }
 #koleksi { margin-top:24px; scroll-margin-top:22px; outline:none }
 #sub,#status { margin:7px 0 18px; font-size:14px }
 .filters { gap:10px; padding:5px; margin:-5px -5px 17px }
+#koleksi:not(.collection) .filters { position:sticky; top:0; z-index:3; background:var(--paper) }
+#koleksi:not(.collection) #grid button { scroll-margin-top:68px }
 .filters button { flex:none; font-size:14px; border-radius:30px; padding:0 18px; min-height:42px; font-weight:600; color:var(--deep); background:var(--soft) }
 #grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px }
 article { border:1px solid var(--line); background:white; border-radius:var(--radius); overflow:hidden; box-shadow:0 5px 18px #23451c08; display:flex; flex-direction:column }
@@ -211,7 +205,7 @@ li+li { margin-top:7px }
   .copy { width:100%; padding:24px 20px 0 }
   h1 { font-size:clamp(27px,8vw,41px) }
   .copy p { margin:12px 0 16px }
-  .scene { position:relative; inset:auto; height:clamp(200px,60vw,305px); margin-top:2px; mask-image:linear-gradient(transparent,black 22%) }
+  .scene { position:relative; inset:auto; height:clamp(200px,60vw,305px); margin-top:2px; mask-image:linear-gradient(transparent,#0007 8%,#000 19%) }
   .leaf { left:auto; right:5%; top:5%; font-size:14px }
   .leaf:last-child { display:none }
   .vegetable { left:auto; right:10%; top:40%; width:17% }
@@ -244,7 +238,7 @@ li+li { margin-top:7px }
   .heart.added i { animation:pop .36s var(--spring) }
   button:active,a:active { transform:scale(.97) }
   @supports(animation-timeline:view()){ .photo { animation:depth linear both; animation-timeline:view(); animation-range:exit 0% exit 100% } }
-  @view-transition { navigation:auto }
+  /* Keep cross-document transitions inside the standalone auth pages. */
 }
 @media(hover:hover) and (pointer:fine){
   nav>:hover:not([aria-current]),.outline:hover,.heart:hover,.close:hover { background:var(--soft) }

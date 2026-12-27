@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
-  const root=$('#chef');
+  const root=document.querySelector('#chef');
   const avatar=`<svg class="chef-face" aria-hidden="true" viewBox="0 0 120 116" stroke="#23451c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <ellipse cx="60" cy="104" rx="36" ry="5" fill="#dce9cf" stroke="none"/>
     <path d="M29 68H15q-8 12 16 14M91 68h14q8 12-16 14" fill="#e3a442"/>
@@ -14,6 +14,82 @@
     <path d="M37 78h6m34 0h6" stroke="#ef9967" stroke-width="5"/>
   </svg>`;
   const glyph=d=>`<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="${d}"/></svg>`;
+  const launcher=document.querySelector('#ask-chef');
+  launcher.innerHTML=avatar;
+  launcher.setAttribute('aria-haspopup','dialog');
+  const popup=document.createElement('dialog');
+  popup.id='chef-popup';
+  popup.setAttribute('aria-label','Chef SikulKas AI');
+  popup.innerHTML='<button type="button" aria-label="Tutup Chef AI" id="chef-dismiss">×</button>';
+  document.body.append(popup);
+  const close=()=>popup.close();
+  popup.firstChild.onclick=close;
+  popup.onclick=e=>{if(e.target===popup) close();};
+  const key='sisa:chef-position';
+  let position,drag,skipClick=false;
+  try{
+    const saved=JSON.parse(localStorage.getItem(key));
+    if(Array.isArray(saved)&&saved.length===2&&saved.every(Number.isFinite)) position=saved;
+  }catch{}
+  const clamp=n=>Math.min(1,Math.max(0,n));
+  function bounds(){
+    const nav=document.querySelector('aside nav');
+    const bottom=nav && getComputedStyle(nav).position==='fixed'?nav.getBoundingClientRect().top:innerHeight;
+    return [Math.max(1,innerWidth-launcher.offsetWidth-16),Math.max(1,bottom-launcher.offsetHeight-16)];
+  }
+  function place(){
+    if(!position || !launcher.offsetWidth) return;
+    const [w,h]=bounds();
+    launcher.style.inset=(8+h*clamp(position[1]))+'px auto auto '+(8+w*clamp(position[0]))+'px';
+  }
+  launcher.onpointerdown=e=>{
+    if(!e.isPrimary || e.button!==0) return;
+    skipClick=false;
+    const box=launcher.getBoundingClientRect();
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:box.left,top:box.top};
+    launcher.setPointerCapture(e.pointerId);
+  };
+  launcher.onpointermove=e=>{
+    if(!drag || e.pointerId!==drag.id) return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!skipClick && Math.hypot(dx,dy)<6) return;
+    skipClick=true;
+    const [w,h]=bounds();
+    position=[clamp((drag.left+dx-8)/w),clamp((drag.top+dy-8)/h)];
+    place();
+  };
+  launcher.onlostpointercapture=()=>{
+    drag=null;
+    if(skipClick) try{localStorage.setItem(key,JSON.stringify(position));}catch{}
+  };
+  window.addEventListener('resize',place);
+  new ResizeObserver(place).observe(launcher);
+  function openPopup(){
+    const rect=launcher.getBoundingClientRect();
+    popup.classList.toggle('left-side',rect.left<innerWidth/2);
+    popup.classList.toggle('top-side',rect.top<innerHeight/2);
+    popup.showModal();
+  }
+  if(!root){
+    launcher.onclick=e=>{
+      if(skipClick && e.detail) return;
+      if(!popup.querySelector('iframe')){
+        const frame=document.createElement('iframe');
+        frame.title='Chef SikulKas AI';
+        frame.id='chef-frame';
+        frame.src='recipes.html#chef';
+        popup.append(frame);
+      }
+      openPopup();
+    };
+    return;
+  }
+  if(window.frameElement?.id==='chef-frame'){
+    document.body.classList.add('chef-embedded');
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape' && !document.querySelector('dialog[open]')) window.frameElement.closest('dialog').close();
+    });
+  }
   const prompts=[
     ['Masak dari Sisa Bahan','Manfaatkan isi kulkasmu','Aku punya telur dan tahu. Bisa dimasak jadi apa?', 'M3 12h18q-1 8-9 8t-9-8M9 22h6M12 12Q11 3 20 3q0 8-8 8Q3 11 4 5q7 0 8 6'],
     ['Menu Hemat Hari Ini','Ide lezat untuk bujet terbatas','Apa ide menu hemat untuk dua orang hari ini?', 'M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12q0 2 2 2h15V8M21 12h-5a2 2 0 0 0 0 4h5Z'],
@@ -33,14 +109,18 @@
       </div>
       <div class="chef-log" role="log" aria-label="Percakapan" hidden></div>
     </div>
+    <div class="chef-compose">
+    <div id="chef-stock" hidden><span></span><button type="button" id="chef-edit">Ubah bahan</button><button type="button" id="chef-clear">Lepas bahan</button></div>
     <form id="chef-form">
       <textarea rows="1" aria-label="Pesan untuk Chef" placeholder="Tanyakan apa saja tentang masakan..."></textarea>
       <button aria-label="Kirim pesan" disabled>${glyph('M12 20V4m-7 7 7-7 7 7')}</button>
-    </form>`;
+    </form></div>`;
   const form=$('#chef-form'), input=form.querySelector('textarea'), send=form.querySelector('button');
   const welcome=$('.chef-start'), log=$('.chef-log'), scroll=$('.chef-scroll');
   let pending=null;
   const history=[];
+  let memory=null;
+  let stock=[];
   function resize(){
     input.style.height='auto';
     input.style.height=input.scrollHeight+'px';
@@ -54,14 +134,63 @@
     }
   };
   root.querySelectorAll('.chef-ideas button').forEach((button,i)=>button.onclick=()=>{
-    input.value=i===0 && ingredients.size?'Aku punya '+[...ingredients].join(', ')+'. Bisa dimasak jadi apa?':prompts[i][2];
+    input.value=i===0 && stock.length?'Aku punya '+stock.join(', ')+'. Bisa dimasak jadi apa?':prompts[i][2];
     resize();
     input.focus();
   });
-  $('#chef-new').onclick=()=>{
-    pending?.abort();
+  function resetContext(items=[]){
+    if(pending){
+      pending.abort();
+      log.lastElementChild?.remove();
+    }
+    log.querySelectorAll('.chef-retry').forEach(button=>button.remove());
     history.length=0;
+    memory=null;
     pending=null;
+    stock=items;
+    $('#chef-stock').hidden=!stock.length;
+    $('#chef-stock span').textContent=stock.join(', ');
+  }
+  const home=root.parentElement;
+  popup.onclose=()=>{
+    if(popup.open) return;
+    root.hidden=location.hash!=='#chef';
+    home.prepend(root);
+    viewport();
+  };
+  window.addEventListener('hashchange',()=>{if(popup.open) close();});
+  popup.addEventListener('click',e=>{
+    if(e.target.closest('[data-detail]')){
+      close();
+      if(recipePage.open) showRecipe(find(e.target.closest('[data-detail]').dataset.detail),recipePage.origin);
+    }
+  });
+  launcher.onclick=e=>{
+    if(skipClick && e.detail) return;
+    if(!user) return panel('login');
+    popup.append(root);
+    root.hidden=false;
+    openPopup();
+    viewport();
+    if($('#scanner').hidden || !ingredients.size || busy ||
+        (stock.length===ingredients.size && stock.every(item=>ingredients.has(item)))) return;
+    resetContext([...ingredients]);
+    input.value='Dari bahan ini bisa masak apa?';
+    resize();
+    form.requestSubmit();
+  };
+  $('#chef-edit').onclick=()=>{
+    if(popup.open) close();
+    panel('scan');
+    $('#ingredients').scrollIntoView({block:'center'});
+  };
+  $('#chef-clear').onclick=()=>{
+    resetContext();
+    resize();
+    input.focus();
+  };
+  $('#chef-new').onclick=()=>{
+    resetContext();
     log.replaceChildren();
     log.hidden=true;
     welcome.hidden=false;
@@ -103,9 +232,14 @@
       const recipe=find(String(item?.id??item));
       if(!recipe) continue;
       const id=escapeHTML(recipe.id);
+      const available=new Set(stock.map(ingredientKey));
+      const tags=recipe.ingredient_tags||[];
+      const have=tags.filter(t=>available.has(ingredientKey(t)));
+      const need=tags.filter(t=>!available.has(ingredientKey(t)));
       node.insertAdjacentHTML('beforeend',`<div class="chef-recipe">
         <img src="${image(recipe)}" alt=""><div><b>${escapeHTML(recipe.title)}</b>
-        <p>${escapeHTML(recipe.main_ingredients.join(', '))} · ${escapeHTML(recipe.prep_time_minutes)} menit</p>
+        <p>${stock.length?'Tersedia: '+escapeHTML(have.join(', ')||'belum cocok'):escapeHTML(recipe.main_ingredients.join(', '))} · ${escapeHTML(recipe.prep_time_minutes)} menit</p>
+        ${stock.length?'<p>'+escapeHTML(need.length?'Perlu disiapkan: '+need.join(', '):'Cek bumbu di detail resep.')+'</p>':''}
         <button data-detail="${id}">Lihat Resep</button>
         <button class="heart" data-save="${id}" aria-label="Favoritkan ${escapeHTML(recipe.title)}" aria-pressed="${saved.has(String(recipe.id))}"><i>${icon('heart')}</i></button></div></div>`);
     }
@@ -150,7 +284,7 @@
     try{
       const response=await sessionPost('/backend/chat_api.php',{
         method:'POST',signal:request.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({message,ingredients:[...ingredients].slice(0,30),history,stream:true})
+        body:JSON.stringify({message,ingredients:stock,history,memory,stream:true})
       });
       const result=await readReply(response,node,request);
       if(pending!==request) return;
@@ -160,6 +294,7 @@
           response.status===422?'Pesan terlalu panjang atau tidak valid. Coba ringkas pertanyaanmu.':
           result?.message || 'Chef belum bisa menjawab. Coba lagi sebentar.');
       }
+      memory=result.memory??null;
       history.push({role:'user',content:[...message].slice(0,1000).join('')},
         {role:'assistant',content:[...result.reply].slice(0,1200).join('')});
       if(history.length>6) history.splice(0,2);
@@ -206,7 +341,7 @@
     welcome.hidden=true;
     log.hidden=false;
     const node=bubble(true);
-    node.textContent=message;
+    node.textContent=stock.length && !history.length ? stock.join(', ')+'. '+message : message;
     stamp(node);
     input.value='';
     ask(message);
@@ -214,6 +349,11 @@
   function viewport(){
     if(root.hidden) return;
     const view=window.visualViewport;
+    if(popup.open && view){
+      popup.style.height=Math.min(610,view.height-32)+'px';
+      popup.style.top=(view.offsetTop+(popup.classList.contains('top-side')?16:Math.max(16,view.height-626)))+'px';
+      popup.style.bottom='auto';
+    }
     root.style.setProperty('--view-height',(view?.height||innerHeight)+'px');
     root.style.setProperty('--nav-height',$('nav').offsetHeight+'px');
     root.classList.toggle('typing',innerHeight-view?.height>140 && document.activeElement===input);
@@ -221,6 +361,7 @@
     resize();
   }
   window.visualViewport?.addEventListener('resize',viewport);
+  window.visualViewport?.addEventListener('scroll',()=>{if(popup.open) viewport();});
   window.addEventListener('resize',viewport);
   new MutationObserver(viewport).observe(root,{attributes:true,attributeFilter:['hidden']});
   viewport();

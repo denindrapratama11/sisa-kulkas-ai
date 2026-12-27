@@ -31,13 +31,13 @@ html:has(#recipe-page[open]) {overflow:hidden}
 #recipe-page h1 {font-size:clamp(32px,2.75vw,38px);line-height:1.16;margin:13px 0}
 #recipe-page h2 {font-size:23px}
 .recipe-category {display:inline-block;background:var(--soft);color:#426329;padding:4px 13px;border-radius:30px;font-weight:700;font-size:13px}
-.recipe-stats,.recipe-stats>span,.serving,.serving div,.recipe-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.recipe-stats {margin:20px 0;gap:16px;font-size:14px;font-weight:600}
-.recipe-stats>span {gap:7px}
-.recipe-stats i {padding:8px;background:var(--soft);color:var(--green);border-radius:50%}
-.serving div {border:1px solid #cedac5;background:white;border-radius:30px;gap:0}
-.serving button {font-size:22px;width:44px;border-radius:50%}
-.serving output {min-width:78px;text-align:center;font-weight:700;font-size:15px}
+.recipe-actions {display:flex;align-items:center;flex-wrap:wrap}
+.recipe-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0;font-size:clamp(12px,1.05vw,14px);font-weight:600}
+.recipe-stats>span {display:grid;grid-template-rows:2em 36px auto;justify-items:center;align-items:center;text-align:center;line-height:1.25}
+.portion-controls {display:flex;align-items:center;justify-content:center}
+.serving button {min-height:30px;width:30px;border-radius:50%;background:var(--soft);color:var(--deep);font-size:18px}
+.serving output {min-width:2em;font-variant-numeric:tabular-nums}
+#recipe-page #restore:not([hidden]) {display:flex;margin:-10px auto 0;min-height:28px;font-size:13px;text-decoration:underline}
 #restore,#clear-prep {color:#466d29;font-size:14px;width:auto}
 #recipe-page button:disabled {cursor:default}
 .recipe-actions {margin-top:20px;gap:8px}
@@ -51,7 +51,7 @@ html:has(#recipe-page[open]) {overflow:hidden}
 .track {display:block;grid-column:1/-1;background:var(--soft);height:5px;border-radius:4px;margin-top:12px;overflow:hidden}
 .track i {display:block;background:var(--green);height:100%;transform-origin:left}
 .recipe-copy fieldset {margin:0 0 20px;padding:0;border:0;min-width:0}
-.recipe-copy legend,#recipe-page .recipe-notes h2 {font-weight:750;font-size:20px;letter-spacing:-.025em;margin-bottom:8px}
+.recipe-copy legend {font-weight:750;font-size:20px;letter-spacing:-.025em;margin-bottom:8px}
 #recipe-page label {position:relative;display:flex;align-items:flex-start;gap:12px;cursor:pointer;min-height:44px;padding:9px 6px;border-radius:10px}
 #recipe-page input {position:absolute;opacity:0;width:20px;height:20px;margin:0;padding:0;cursor:pointer}
 .recipe-copy small {color:var(--muted);font-size:14px}
@@ -62,9 +62,7 @@ html:has(#recipe-page[open]) {overflow:hidden}
 .recipe-copy :checked+i svg {stroke-dashoffset:0}
 #recipe-page input:checked ~ span {color:#697463}
 #recipe-page input:focus-visible + :is(b,i) {outline:2px solid var(--green);outline-offset:3px}
-.recipe-notes section,.recipe-copy section:not(.prep) {border-bottom:1px solid var(--line);padding:21px 0;font-size:15px}
-.recipe-notes section:last-child {border:0}
-.recipe-notes p+p {margin-top:5px}
+.recipe-copy section:not(.prep) {border-bottom:1px solid var(--line);padding:21px 0;font-size:15px}
 .method {margin-top:18px}
 .method ol {list-style:none;padding:0;margin:18px 0 0}
 .method li {position:relative}
@@ -79,23 +77,102 @@ html:has(#recipe-page[open]) {overflow:hidden}
 @media(max-width:1000px){
   #recipe-page {--space:24px;font-size:15px}
   .recipe-actions .outline {flex:auto}
-  .recipe-stats {gap:8px}
 }
 @media(max-width:740px){
-  #recipe-page {--space:18px;width:100%;height:94dvh;max-height:94dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
+  #recipe-page {--space:18px}
   .recipe-bar {padding:17px 16px 8px}
-  .recipe-bar::before {content:"";position:absolute;top:8px;left:calc(50% - 21px);width:42px;height:4px;background:#c8d5c0;border-radius:3px}
   .recipe-bar img {width:132px}
   #recipe-back span {display:none}
   #recipe-back {width:44px}
   .recipe-columns,.recipe-side {display:contents}
-  .recipe-body {display:flex;flex-direction:column;}
+  .recipe-body {display:flex;flex-direction:column;padding-bottom:84px}
+  #recipe-page .prep {padding-right:44px;column-gap:6px}
+  .prep :is(output,#clear-prep) {font-size:12px}
   .recipe-photo {flex:none;margin-bottom:20px}
   .recipe-copy {padding:0}
-  .recipe-notes {order:2}
   .recipe-stats {font-size:13px}
-  .recipe-stats i {padding:5px}
   #recipe-page h2 {font-size:20px}
+}
+/* Lembar resep */
+#recipe-page {
+  width:100%;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;
+  background:#f8faf5;color:#111;font-family:"Plus Jakarta Sans",sans-serif;
+  font-weight:500;line-height:1.55;
+}
+.recipe-bar {border:0;padding:8px 0}
+.recipe-bar,.recipe-body {width:min(100%,1380px);margin-inline:auto}
+#recipe-name:focus {outline:none}
+.recipe-body #recipe-close {margin:12px auto}
+.recipe-body #recipe-close:not(:focus-visible) {position:absolute;width:1px;height:1px;min-height:0;overflow:hidden}
+.recipe-body:not(:has(fieldset :checked)) .prep,
+.method:not(:has(:checked)) :is(output,.track,#method-next) {display:none}
+.recipe-body>.prep {margin-top:20px}
+.recipe-bar img {width:clamp(118px,13vw,164px)}
+#recipe-back span,.recipe-category {display:none}
+#recipe-back,#recipe-close {width:44px;color:inherit;background:none}
+.recipe-body {padding-top:16px}
+#recipe-page :is(h1,h2,legend) {color:#131711;font-weight:700;line-height:1.25;letter-spacing:-.025em}
+#recipe-page h1 {text-align:center;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.04em;text-wrap:balance;margin:0 0 18px}
+.recipe-copy>p {font-size:.96em;line-height:1.6;text-wrap:pretty}
+.recipe-stats .recipe-rating {display:flex;grid-column:1/-1;justify-content:center;gap:6px;margin-top:12px}
+#recipe-page .recipe-stats small {align-self:start;font-size:clamp(10px,.95vw,12px);color:#60685b;font-weight:500}
+.recipe-stats svg {width:1.8em;height:1.8em}
+.serving button:enabled:hover {background:#dceacc}
+.recipe-rating i {color:#efdf00;clip-path:inset(0 calc(100% - var(--score)) 0 0)}
+.recipe-rating svg {fill:#fff500}
+#share-recipe svg {fill:currentColor}
+.recipe-actions {justify-content:center}
+.recipe-actions {margin-top:14px;gap:14px}
+.recipe-actions .outline {flex:0 1 132px;min-height:42px;border-radius:12px;box-shadow:0 2px 4px #23371320;color:#171c15}
+.recipe-actions [data-save] {background:var(--green);border-color:var(--green);color:white}
+.recipe-photo {border-radius:0;box-shadow:none}
+.recipe-photo i {opacity:0}
+.recipe-photo:is(:hover,:focus-visible) i {opacity:1}
+.prep,.method {border:none;padding:0 0 16px}
+.prep h2 {display:none}
+.prep output {grid-area:1/1}
+#clear-prep {justify-self:end}
+#recipe-page .recipe-copy label {min-height:30px;padding:2px 0;gap:6px}
+.recipe-copy label i {flex:none;border:0;background:currentColor;color:#191d17;width:6px;height:6px;margin:10px 7px 0;border-radius:50%}
+.recipe-copy :checked+i {width:20px;height:20px;margin:3px 0 0;color:white;background:var(--green)}
+.recipe-copy .measure {font-weight:600;font-variant-numeric:tabular-nums}
+.recipe-copy legend {margin-bottom:5px}
+.recipe-copy legend::after,.method h2::after {content:":"}
+.method li:not(:last-child)::before {display:none}
+.method b,.method .current b {background:none;color:inherit;font-size:1em;display:block;width:auto;height:auto;min-width:20px}
+.method b::after {content:"."}
+.method input:checked+b {height:20px;margin-top:3px}
+.method input:checked+b::after {left:7px;top:3px}
+.method span {padding:0}
+.method .current span {font-weight:500}
+#recipe-page .method h2 {font-size:21px}
+#recipe-page .method label {padding:5px 0;gap:6px}
+@media(min-width:741px){
+  #recipe-page {--space:clamp(18px,2.4vw,34px);font-size:clamp(14px,1.25vw,17px);line-height:1.45}
+  .recipe-body {padding:16px 2.4% var(--space);scrollbar-width:none}
+  .recipe-bar {height:60px;flex:none;grid-template-rows:44px}
+  .recipe-bar img {width:clamp(165px,20vw,220px)}
+  .recipe-columns {grid-template-columns:55% 44%}
+  #recipe-page h1 {font-size:clamp(23px,2.8vw,38px);line-height:1.22;letter-spacing:-.035em;margin:0 -5% 14px 0}
+  .recipe-copy>p {font-size:clamp(13px,1.18vw,16px);font-weight:400;line-height:1.5;color:#111}
+  .recipe-rating svg {width:1.5em;height:1.5em}
+  .recipe-actions {gap:1vw}
+  .recipe-actions .outline {flex:0 1 clamp(78px,9.6vw,132px);font-size:clamp(11px,1.05vw,14px);min-height:clamp(24px,2.9vw,42px);padding:0 6px;gap:4px;border-radius:1em}
+  #share-recipe {border-color:#c1d3b5}
+  #recipe-feedback {min-height:clamp(16px,2vw,26px)}
+  #recipe-page .recipe-copy label {min-height:0;padding:0 0 0 .7em;line-height:1.45}
+  .recipe-copy label i {margin:.46em 0 0;width:.35em;height:.35em}
+  .recipe-copy label:has(:checked) i {margin-top:0}
+  .recipe-copy small {font:inherit;color:inherit}
+  #recipe-page :is(legend,.method h2) {font-size:1.18em;margin-bottom:2px}
+  .recipe-copy fieldset {margin-bottom:1.2em}
+  #recipe-page .method label {padding:0;min-height:0;gap:4px;line-height:1.5}
+  .method b {min-width:1em}
+  .method input {max-height:1.2em}
+  .method {margin-top:0}
+  .method ol {margin:1.2em 0}
+  .recipe-copy {padding-right:clamp(26px,4vw,58px)}
+  .recipe-photo {aspect-ratio:1;margin-top:9px}
 }
 @media(prefers-reduced-motion:no-preference){
   #recipe-page[open] {animation:float-in .4s var(--in)}
@@ -104,7 +181,6 @@ html:has(#recipe-page[open]) {overflow:hidden}
   #recipe-page[open].closing::backdrop {animation:veil-out .2s both}
   .recipe-copy>h1,.recipe-copy>p,.recipe-stats,.serving {animation:rise .28s var(--ease) backwards}
   .recipe-copy>p {animation-delay:45ms}
-  .recipe-stats {animation-delay:90ms}
   .serving {animation-delay:135ms}
   .track i {transition:transform .26s var(--ease)}
   .recipe-copy label svg {transition:stroke-dashoffset .18s ease}
@@ -113,7 +189,6 @@ html:has(#recipe-page[open]) {overflow:hidden}
   .recipe-actions [aria-pressed=true]:focus svg {animation:pop .28s var(--ease)}
   @media(hover:hover) and (pointer:fine){
     #recipe-page button:enabled:not(:active,.recipe-photo):hover {transform:translateY(-2px)}
-    .serving div button:enabled:hover,#recipe-close:hover {background:#dceacc}
   }
 }
 @media(prefers-reduced-motion:reduce){#recipe-page[open]{animation:none}}

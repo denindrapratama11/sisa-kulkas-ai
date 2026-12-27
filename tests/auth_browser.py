@@ -8,7 +8,7 @@ def sign_in(page, role, secret):
     page.fill('#login [name=password]', secret)
     page.click('#login [type=submit]')
     page.wait_for_url('**/admin.php' if role=='admin' else '**/recipes.html')
-    page.wait_for_selector('nav a[aria-current]' if role=='admin' else '#profile-menu summary')
+    page.wait_for_selector('nav a[aria-current]' if role=='admin' else '#profile-menu')
 
 
 def run():
@@ -44,18 +44,17 @@ def run():
                 if role=='user':
                     for width in (390,1366):
                         page.set_viewport_size({'width':width,'height':780})
-                        page.click('#profile-menu summary')
-                        assert page.is_visible('#account a[href="dashboard.php"]')
-                        page.keyboard.press('Escape')
-                        assert not page.is_visible('#account a[href="dashboard.php"]')
-                    page.click('#profile-menu summary')
-                    page.click('#query')
-                    assert not page.is_visible('#account a[href="dashboard.php"]')
-                    page.click('#profile-menu summary')
+                        page.click('#profile-menu')
+                        page.wait_for_url('**/dashboard.php')
+                        page.wait_for_selector('#info .menu-list')
+                        if width==390:
+                            page.click('header a[href="recipes.html"]')
+                    page.click('a[href="#pengaturan"]')
                 page.click('a[href="/backend/logout.php"]')
                 if role=='user':
                     page.click('#confirm-exit')
-                page.wait_for_url('**/login.html')
+                page.wait_for_url('**/recipes.html')
+                page.wait_for_selector('#account [data-panel=login]')
                 page.goto(url+'admin.php',wait_until='networkidle')
                 assert page.url.endswith('login.html')
                 sign_in(page, role, secret)
@@ -72,7 +71,7 @@ def run():
             page.check('#register #terms',force=True)
             page.click('#register [type=submit]')
             page.wait_for_selector('#login')
-            assert db.execute("SELECT role FROM users WHERE name='Member'").fetchone()==('user',)
+            assert db("SELECT role FROM users WHERE name='Member'")==('user',)
             print('PASS register modal')
             assert not errors, errors
             print('PASS no JS or console errors')
